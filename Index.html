@@ -8113,6 +8113,215 @@
       color: #ff92a7 !important;
     }
 
+  
+    .btn-wa.is-loading {
+      opacity: .65 !important;
+      pointer-events: none !important;
+      cursor: progress !important;
+    }
+
+  
+    /* =====================================================================
+       LEGALITAS KESEHATAN — modular dashboard, theme-aware, long-table safe
+       ===================================================================== */
+    .legalitas-page { min-width:0; padding-bottom:28px; }
+    .legalitas-hero {
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      padding:22px 24px; margin:0 0 14px; border-radius:20px;
+      color:#f3fbff; background:linear-gradient(112deg,#123a54 0%,#116777 55%,#253b72 100%);
+      border:1px solid rgba(137,209,208,.24); box-shadow:0 14px 34px rgba(13,42,71,.17);
+    }
+    .legalitas-hero-copy { display:flex; align-items:center; gap:15px; min-width:0; }
+    .legalitas-hero-icon {
+      flex:0 0 52px; width:52px; height:52px; border-radius:16px; display:grid; place-items:center;
+      background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .legalitas-hero-icon svg { width:27px;height:27px;fill:none;stroke:#baf8ea;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+    .legalitas-eyebrow { color:#85d8cc; font-size:9px; font-weight:900; letter-spacing:.17em; margin-bottom:5px; }
+    .legalitas-hero h2 { margin:0 0 5px; font-size:clamp(20px,2vw,26px); font-weight:900; color:#fff; letter-spacing:-.035em; }
+    .legalitas-hero p { margin:0; color:rgba(236,248,255,.77); font-size:11px; line-height:1.55; }
+    .legalitas-hero-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; flex:0 0 auto; }
+    .legalitas-hero-actions .btn { white-space:nowrap; min-height:36px; }
+    .legalitas-source-note {
+      display:flex; align-items:center; gap:9px; padding:10px 13px; margin:0 0 14px;
+      border-radius:12px; border:1px solid rgba(75,156,140,.20); background:rgba(239,250,247,.85);
+      color:#55716e; font-size:10px; line-height:1.45;
+    }
+    .legalitas-source-dot { width:7px;height:7px;border-radius:50%;background:#24aa8a;box-shadow:0 0 0 4px rgba(36,170,138,.12);flex:0 0 7px; }
+    .legalitas-source-note.is-error { background:#fff0f2; border-color:#f1c4d0; color:#b7425d; }
+    .legalitas-source-note.is-error .legalitas-source-dot { background:#d4546b; box-shadow:0 0 0 4px rgba(212,84,107,.12); }
+    .legalitas-kpi-grid { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 14px; }
+    .legalitas-kpi {
+      min-width:0; min-height:82px; padding:13px 14px; border-radius:15px;
+      background:rgba(255,255,255,.93);border:1px solid #dfe8f0;box-shadow:0 6px 18px rgba(37,57,93,.055);
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .legalitas-kpi span { color:#748497;font-size:9px;font-weight:850;letter-spacing:.075em;text-transform:uppercase;line-height:1.3; }
+    .legalitas-kpi strong { color:#17344b;font-size:25px;line-height:1.1;font-weight:900;margin-top:7px; }
+    .legalitas-kpi small { color:#8c9aaa;font-size:9px;margin-top:4px; }
+    .legalitas-kpi.is-warning { background:linear-gradient(145deg,#fff9ed,#fff1d9);border-color:#f0d7a9; }
+    .legalitas-kpi.is-warning strong { color:#b17a27; }
+    .legalitas-kpi.is-danger { background:linear-gradient(145deg,#fff2f4,#ffe7ec);border-color:#f1c4d0; }
+    .legalitas-kpi.is-danger strong { color:#c24f69; }
+    .legalitas-kpi.is-info { background:linear-gradient(145deg,#eff5ff,#e6eeff);border-color:#cad9f4; }
+    .legalitas-kpi.is-info strong { color:#5273b5; }
+    .legalitas-filter-panel,.legalitas-table-panel,.legalitas-rekap-panel {
+      min-width:0;margin:0 0 14px;padding:15px;border-radius:17px;
+      background:rgba(255,255,255,.92);border:1px solid #e0e8f1;
+      box-shadow:0 8px 24px rgba(35,54,96,.055);
+    }
+    .legalitas-filter-heading,.legalitas-table-heading {
+      display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-width:0;
+    }
+    .legalitas-filter-heading strong,.legalitas-table-heading h3 {
+      display:block;margin:0;color:#1f3d4d;font-size:13px;font-weight:900;
+    }
+    .legalitas-filter-heading small,.legalitas-table-heading p {
+      display:block;margin:4px 0 0;color:#8493a0;font-size:10px;line-height:1.45;
+    }
+    .legalitas-result-count,.legalitas-data-pill {
+      display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+      border-radius:999px;padding:6px 10px;font-size:9px;font-weight:850;
+      color:#167d77;background:#e7f6f2;border:1px solid #d1eee6;
+    }
+    .legalitas-filter-grid { display:grid;grid-template-columns:1.5fr repeat(3,minmax(125px,1fr));gap:10px;align-items:end; }
+    .legalitas-filter-grid label,.legalitas-form-grid label { display:flex;flex-direction:column;gap:5px;min-width:0; }
+    .legalitas-filter-grid label>span,.legalitas-form-grid label>span { color:#748497;font-size:9px;font-weight:850;letter-spacing:.06em;text-transform:uppercase; }
+    .legalitas-filter-grid input,.legalitas-filter-grid select,.legalitas-form-grid input,.legalitas-form-grid select,.legalitas-form-grid textarea {
+      min-width:0;width:100%;box-sizing:border-box;border:1px solid #dce5ef;border-radius:10px;
+      background:#fbfdff;color:#243a4e;padding:9px 10px;font:600 11px/1.35 Inter,Arial,sans-serif;outline:none;
+    }
+    .legalitas-filter-grid input:focus,.legalitas-filter-grid select:focus,.legalitas-form-grid input:focus,.legalitas-form-grid select:focus,.legalitas-form-grid textarea:focus {
+      border-color:#65bcb2;box-shadow:0 0 0 3px rgba(75,174,158,.12);
+    }
+    .legalitas-reset-btn { min-height:36px;white-space:nowrap; }
+    .legalitas-table-heading { margin-bottom:11px; }
+    .legalitas-table-scroll {
+      max-height:65vh;min-height:220px;overflow:auto;overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(97,145,143,.45) rgba(225,237,235,.55);
+      border:1px solid #e0e8f0;border-radius:12px;isolation:isolate;
+    }
+    .legalitas-group-block { border-bottom:1px solid #e8edf3; }
+    .legalitas-group-block:last-child { border-bottom:0; }
+    .legalitas-group-title {
+      position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:9px 12px;background:#edf6f5;border-bottom:1px solid #dceae7;color:#234b4b;
+      font-size:10px;font-weight:900;letter-spacing:.03em;
+    }
+    .legalitas-group-title small { color:#6d8b88;font-size:9px;font-weight:750; }
+    .legalitas-table { width:100%;min-width:1750px;border-collapse:separate;border-spacing:0;font-size:10px; }
+    .legalitas-table th {
+      position:sticky;top:0;z-index:3;padding:10px 9px;text-align:left;white-space:nowrap;
+      background:#f0f6f7;color:#637886;border-bottom:1px solid #dfe8ef;font-size:8px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+    }
+    .legalitas-table td { padding:9px;border-bottom:1px solid #edf1f5;color:#526477;vertical-align:middle;white-space:nowrap; }
+    .legalitas-table tbody tr:nth-child(even) td { background:rgba(246,249,252,.7); }
+    .legalitas-table tbody tr:hover td { background:#eef8f6; }
+    .legalitas-table .legalitas-name { color:#203b4b;font-weight:850; }
+    .legalitas-table .legalitas-muted { color:#91a0ad; }
+    .legalitas-status {
+      display:inline-flex;align-items:center;justify-content:center;padding:4px 7px;border-radius:999px;
+      font-size:8px;line-height:1.2;font-weight:900;border:1px solid transparent;white-space:nowrap;
+    }
+    .legalitas-status.status-active { background:#e8f8f0;color:#168263;border-color:#cceedd; }
+    .legalitas-status.status-soon { background:#fff5df;color:#a36b1e;border-color:#f2dfb7; }
+    .legalitas-status.status-expired { background:#ffebef;color:#bd4663;border-color:#f3cbd4; }
+    .legalitas-status.status-missing { background:#edf1f6;color:#718096;border-color:#dfe5ec; }
+    .legalitas-table .btn { min-height:28px;padding:5px 9px;font-size:9px; }
+    .legalitas-table-footer { display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;color:#8795a3;font-size:9px; }
+    .legalitas-pagination { display:flex;align-items:center;gap:7px; }
+    .legalitas-pagination .btn { min-height:30px;padding:5px 10px;font-size:9px; }
+    .legalitas-empty { padding:32px 14px;text-align:center;color:#8b99a8;font-size:11px; }
+    .legalitas-recap-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px; }
+    .legalitas-recap-item { display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 11px;border-radius:11px;background:#f6f9fc;border:1px solid #e6edf4; }
+    .legalitas-recap-item strong { display:block;color:#334d5e;font-size:10px; }
+    .legalitas-recap-item small { display:block;color:#8a98a6;font-size:8px;margin-top:3px; }
+    .legalitas-recap-item b { color:#137f78;font-size:18px;font-weight:900; }
+    .legalitas-recap-footnote { margin-top:9px;color:#8c9aa7;font-size:9px;line-height:1.5; }
+    .legalitas-modal-backdrop { z-index:1600 !important;align-items:center !important;justify-content:center !important;padding:20px !important;overflow-y:auto !important; }
+    .legalitas-modal-box { width:min(840px,96vw) !important;max-width:840px !important;max-height:calc(100dvh - 40px) !important;overflow:auto !important;padding:20px !important; }
+    .legalitas-modal-header { display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px; }
+    .legalitas-modal-header h3 { margin:0;color:#1c394a;font-size:18px;font-weight:900; }
+    .legalitas-modal-header p { margin:5px 0 0;color:#8593a2;font-size:10px;line-height:1.5; }
+    .legalitas-form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+    .legalitas-form-divider { grid-column:1/-1;padding:8px 0 2px;border-bottom:1px solid #e5ecf2;color:#237e7b;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase; }
+    .legalitas-wide { grid-column:1/-1; }
+    .legalitas-form-grid input[type="checkbox"] { width:auto;accent-color:#168d83; }
+    .legalitas-check { display:flex;align-items:center;gap:7px;color:#536b7a;font-size:10px; }
+    .legalitas-lifetime-field { justify-content:flex-end; }
+    .legalitas-modal-actions { display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:13px;border-top:1px solid #e8edf2; }
+    #legalitasFormStatus { margin-right:auto;color:#7b8b98;font-size:10px; }
+    #legalitasFormStatus.is-error { color:#c34f68; }
+    #legalitasFormStatus.is-success { color:#16876e; }
+
+    html[data-theme="dark"] .legalitas-source-note { background:rgba(20,35,56,.86);border-color:rgba(116,190,178,.2);color:#9db9c7; }
+    html[data-theme="dark"] .legalitas-kpi,
+    html[data-theme="dark"] .legalitas-filter-panel,
+    html[data-theme="dark"] .legalitas-table-panel,
+    html[data-theme="dark"] .legalitas-rekap-panel {
+      background:linear-gradient(145deg,rgba(21,32,54,.97),rgba(14,24,43,.98))!important;
+      border-color:rgba(143,164,211,.19)!important;box-shadow:0 12px 30px rgba(0,0,0,.2)!important;
+    }
+    html[data-theme="dark"] .legalitas-kpi span,
+    html[data-theme="dark"] .legalitas-filter-heading small,
+    html[data-theme="dark"] .legalitas-table-heading p { color:#92a5c1; }
+    html[data-theme="dark"] .legalitas-kpi strong,
+    html[data-theme="dark"] .legalitas-filter-heading strong,
+    html[data-theme="dark"] .legalitas-table-heading h3 { color:#eef4ff; }
+    html[data-theme="dark"] .legalitas-kpi small { color:#8194b1; }
+    html[data-theme="dark"] .legalitas-kpi.is-warning { background:linear-gradient(145deg,rgba(109,76,31,.35),rgba(54,46,36,.55))!important;border-color:rgba(234,185,102,.28)!important; }
+    html[data-theme="dark"] .legalitas-kpi.is-warning strong { color:#ffd18a; }
+    html[data-theme="dark"] .legalitas-kpi.is-danger { background:linear-gradient(145deg,rgba(113,39,72,.39),rgba(56,28,51,.6))!important;border-color:rgba(239,117,150,.3)!important; }
+    html[data-theme="dark"] .legalitas-kpi.is-danger strong { color:#ff9aad; }
+    html[data-theme="dark"] .legalitas-kpi.is-info { background:linear-gradient(145deg,rgba(44,69,121,.4),rgba(28,42,78,.6))!important;border-color:rgba(126,158,229,.3)!important; }
+    html[data-theme="dark"] .legalitas-kpi.is-info strong { color:#a9c6ff; }
+    html[data-theme="dark"] .legalitas-result-count,html[data-theme="dark"] .legalitas-data-pill { background:rgba(59,151,138,.17);border-color:rgba(92,202,182,.2);color:#7fe0ca; }
+    html[data-theme="dark"] .legalitas-filter-grid label>span,html[data-theme="dark"] .legalitas-form-grid label>span { color:#95a8c4; }
+    html[data-theme="dark"] .legalitas-filter-grid input,html[data-theme="dark"] .legalitas-filter-grid select,
+    html[data-theme="dark"] .legalitas-form-grid input,html[data-theme="dark"] .legalitas-form-grid select,html[data-theme="dark"] .legalitas-form-grid textarea {
+      background:#0d192d;color:#e7efff;border-color:rgba(143,164,211,.25);
+    }
+    html[data-theme="dark"] .legalitas-table-scroll { border-color:rgba(139,160,207,.2);scrollbar-color:rgba(111,145,194,.58) rgba(20,32,54,.9); }
+    html[data-theme="dark"] .legalitas-group-title { background:#1a2b47;color:#dce9fa;border-color:rgba(143,164,211,.18); }
+    html[data-theme="dark"] .legalitas-group-title small { color:#91a7c4; }
+    html[data-theme="dark"] .legalitas-table th { background:#1c2b47;color:#bccce4;border-color:rgba(143,164,211,.18); }
+    html[data-theme="dark"] .legalitas-table td { color:#bdcbe0;border-color:rgba(143,164,211,.11); }
+    html[data-theme="dark"] .legalitas-table tbody tr:nth-child(even) td { background:rgba(22,35,59,.95); }
+    html[data-theme="dark"] .legalitas-table tbody tr:hover td { background:rgba(44,75,99,.7); }
+    html[data-theme="dark"] .legalitas-table .legalitas-name { color:#f1f5ff; }
+    html[data-theme="dark"] .legalitas-recap-item { background:rgba(27,42,67,.75);border-color:rgba(143,164,211,.17); }
+    html[data-theme="dark"] .legalitas-recap-item strong { color:#e1eafa; }
+    html[data-theme="dark"] .legalitas-recap-item small,html[data-theme="dark"] .legalitas-recap-footnote { color:#899bb7; }
+    html[data-theme="dark"] .legalitas-modal-box { background:#142039;color:#eaf0ff;border:1px solid rgba(143,164,211,.24); }
+    html[data-theme="dark"] .legalitas-modal-header h3 { color:#eff4ff; }
+    html[data-theme="dark"] .legalitas-modal-header p { color:#91a2bf; }
+    html[data-theme="dark"] .legalitas-form-divider { border-color:rgba(143,164,211,.18);color:#7ed8cc; }
+    html[data-theme="dark"] .legalitas-check { color:#c5d3e7; }
+    html[data-theme="dark"] .legalitas-modal-actions { border-color:rgba(143,164,211,.18); }
+    html[data-theme="dark"] .legalitas-table .btn { background:rgba(45,61,90,.9);border-color:rgba(143,164,211,.22);color:#e2eafb; }
+
+    @media (max-width:1200px) {
+      .legalitas-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .legalitas-filter-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width:760px) {
+      .legalitas-hero { flex-direction:column;align-items:stretch;padding:16px; }
+      .legalitas-hero-actions { justify-content:flex-start; }
+      .legalitas-hero-actions .btn { flex:1 1 auto; }
+      .legalitas-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .legalitas-filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .legalitas-search-field { grid-column:1/-1; }
+      .legalitas-filter-heading,.legalitas-table-heading,.legalitas-table-footer { align-items:flex-start;flex-direction:column; }
+      .legalitas-table-scroll { max-height:58vh; }
+      .legalitas-modal-backdrop { padding:8px!important; }
+      .legalitas-modal-box { width:100%!important;max-height:calc(100dvh - 16px)!important;padding:14px!important; }
+      .legalitas-form-grid { grid-template-columns:1fr; }
+      .legalitas-form-divider,.legalitas-wide { grid-column:1; }
+      .legalitas-lifetime-field { justify-content:flex-start; }
+      .legalitas-pagination { width:100%;justify-content:space-between; }
+    }
+
   </style>
 </head>
 <body>
@@ -8190,6 +8399,14 @@
             <svg viewBox="0 0 24 24"><path d="m4 8 8-4 8 4-8 4-8-4Z"></path><path d="m4 12 8 4 8-4M4 16l8 4 8-4"></path></svg>
           </span>
           <span class="sidebar-link-copy"><strong>Stok Baju</strong><small>Inventaris &amp; distribusi</small></span>
+          <span class="sidebar-link-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="legalitas" onclick="switchMainTab('legalitas')" title="Legalitas Kesehatan" aria-label="Legalitas Kesehatan">
+          <span class="sidebar-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"></path><path d="M12 8v8M8 12h8"></path></svg>
+          </span>
+          <span class="sidebar-link-copy"><strong>Legalitas Kesehatan</strong><small>Monitoring STR &amp; SIP</small></span>
           <span class="sidebar-link-arrow" aria-hidden="true">›</span>
         </button>
 </nav>
@@ -8721,6 +8938,114 @@
             <div class="resign-table-footer" id="resignTableFooter">Sumber data: Google Spreadsheet Monitoring Resign.</div>
           </article>
         </section>
+
+        <section id="sectionLegalitasKesehatan" class="legalitas-page" style="display:none;" aria-label="Legalitas Kesehatan">
+          <div class="legalitas-hero">
+            <div class="legalitas-hero-copy">
+              <div class="legalitas-hero-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"></path><path d="M12 8v8M8 12h8"></path></svg>
+              </div>
+              <div>
+                <div class="legalitas-eyebrow">HUMAN CAPITAL · LICENSE COMPLIANCE</div>
+                <h2>Legalitas Kesehatan</h2>
+                <p>Monitoring STR dan SIP tenaga kesehatan berdasarkan rumah sakit, jabatan/profesi, dan unit kerja.</p>
+              </div>
+            </div>
+            <div class="legalitas-hero-actions">
+              <button type="button" class="btn" onclick="loadLegalitasData(true)">↻ Muat Ulang</button>
+              <a class="btn" href="https://docs.google.com/spreadsheets/d/1EnkIhlXY5dtUbjBM5aF5__sEouM1Yh5r/edit?gid=401382898#gid=401382898" target="_blank" rel="noopener noreferrer">Buka Spreadsheet ↗</a>
+              <button type="button" class="btn btn-primary" onclick="openLegalitasCreate()">＋ Tambah Pegawai</button>
+            </div>
+          </div>
+
+          <div class="legalitas-source-note" id="legalitasSourceNote">
+            <span class="legalitas-source-dot"></span>
+            <span id="legalitasSourceStatus">Menghubungkan ke spreadsheet Legalitas Kesehatan...</span>
+          </div>
+
+          <div class="legalitas-kpi-grid" id="legalitasKpiGrid">
+            <article class="legalitas-kpi"><span>Total Tenaga Kesehatan</span><strong>—</strong><small>Memuat data...</small></article>
+            <article class="legalitas-kpi"><span>STR Aktif</span><strong>—</strong><small>Memuat data...</small></article>
+            <article class="legalitas-kpi"><span>SIP Aktif</span><strong>—</strong><small>Memuat data...</small></article>
+            <article class="legalitas-kpi is-warning"><span>Segera Berakhir</span><strong>—</strong><small>Memuat data...</small></article>
+            <article class="legalitas-kpi is-danger"><span>Expired</span><strong>—</strong><small>Memuat data...</small></article>
+            <article class="legalitas-kpi is-info"><span>Belum Lengkap</span><strong>—</strong><small>Memuat data...</small></article>
+          </div>
+
+          <div class="legalitas-filter-panel">
+            <div class="legalitas-filter-heading">
+              <div><strong>Filter &amp; Pengelompokan</strong><small>Kelompokkan pegawai berdasarkan jabatan/profesi dan unit kerja.</small></div>
+              <span class="legalitas-result-count" id="legalitasResultCount">Menunggu data...</span>
+            </div>
+            <div class="legalitas-filter-grid">
+              <label class="legalitas-search-field">
+                <span>Pencarian</span>
+                <input id="legalitasSearch" type="search" placeholder="Cari NIK, nama, nomor STR/SIP, PIC..." oninput="onLegalitasFilterChange()">
+              </label>
+              <label><span>Rumah Sakit</span><select id="legalitasHospitalFilter" onchange="onLegalitasFilterChange()"><option value="">Semua rumah sakit</option></select></label>
+              <label><span>Jabatan / Profesi</span><select id="legalitasProfessionFilter" onchange="onLegalitasFilterChange()"><option value="">Semua profesi</option></select></label>
+              <label><span>Unit / Departemen</span><select id="legalitasUnitFilter" onchange="onLegalitasFilterChange()"><option value="">Semua unit</option></select></label>
+              <label><span>Status STR / SIP</span>
+                <select id="legalitasStatusFilter" onchange="onLegalitasFilterChange()">
+                  <option value="">Semua status</option>
+                  <option value="Aktif">Aktif</option>
+                  <option value="≤180 Hari">≤180 Hari</option>
+                  <option value="≤90 Hari">≤90 Hari</option>
+                  <option value="≤30 Hari">≤30 Hari</option>
+                  <option value="Expired">Expired</option>
+                  <option value="Belum Lengkap">Belum Lengkap</option>
+                </select>
+              </label>
+              <label><span>Sumber Tab</span>
+                <select id="legalitasSheetFilter" onchange="onLegalitasFilterChange()">
+                  <option value="">Semua tab</option>
+                  <option value="STR-SIP AYN">STR-SIP AYN</option>
+                  <option value="TOL">TOL</option>
+                </select>
+              </label>
+              <label><span>Kelompokkan</span>
+                <select id="legalitasGroupBy" onchange="onLegalitasFilterChange()">
+                  <option value="jabatan-unit">Jabatan / Profesi → Unit</option>
+                  <option value="unit">Unit → Jabatan / Profesi</option>
+                  <option value="jabatan">Jabatan / Profesi saja</option>
+                </select>
+              </label>
+              <button type="button" class="btn legalitas-reset-btn" onclick="resetLegalitasFilters()">Reset Filter</button>
+            </div>
+          </div>
+
+          <div class="legalitas-table-panel">
+            <div class="legalitas-table-heading">
+              <div><h3>Daftar Legalitas Tenaga Kesehatan</h3><p>Data mengikuti kolom pada spreadsheet sumber: STR, SIP, tanggal penerbitan, masa berlaku, PIC, dan keterangan.</p></div>
+              <span class="legalitas-data-pill" id="legalitasDataPill">— data</span>
+            </div>
+            <div class="legalitas-table-scroll" tabindex="0" role="region" aria-label="Daftar legalitas tenaga kesehatan, gulir pada area tabel">
+              <div id="legalitasGroupedTables" class="legalitas-grouped-tables">
+                <div class="legalitas-empty">Mengambil data dari Google Spreadsheet...</div>
+              </div>
+            </div>
+            <div class="legalitas-table-footer">
+              <span id="legalitasPaginationInfo">Menunggu data...</span>
+              <div class="legalitas-pagination">
+                <button type="button" class="btn" id="legalitasPrevPage" onclick="changeLegalitasPage(-1)" disabled>‹ Sebelumnya</button>
+                <span id="legalitasPageLabel">Halaman 1</span>
+                <button type="button" class="btn" id="legalitasNextPage" onclick="changeLegalitasPage(1)" disabled>Berikutnya ›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="legalitas-rekap-panel">
+            <div class="legalitas-table-heading">
+              <div><h3>Rekap per Jabatan / Profesi</h3><p>Ringkasan dihitung dari dua tab data detail, bukan dari angka rekap yang mungkin belum diperbarui.</p></div>
+              <span class="legalitas-data-pill">REKAP</span>
+            </div>
+            <div id="legalitasProfessionRecap" class="legalitas-recap-grid">
+              <div class="legalitas-empty">Memuat rekap profesi...</div>
+            </div>
+            <div class="legalitas-recap-footnote" id="legalitasRecapNote"></div>
+          </div>
+        </section>
+
 </main>
     </div><!-- /.main-shell -->
   </div><!-- /.app-shell -->
@@ -9394,9 +9719,9 @@
 
     function switchMainTab(tab) {
       document.querySelectorAll('.sidebar-link').forEach(btn => {
-        const isActive = btn.dataset.tab === tab;
-        btn.classList.toggle('active', isActive);
-        if (isActive) btn.setAttribute('aria-current', 'page');
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('active', active);
+        if (active) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
 
@@ -9405,14 +9730,17 @@
 
       const isTracking = tab === 'tracking';
       const isStock = tab === 'stok';
+      const isLegalitas = tab === 'legalitas';
 
       const trackingSection = document.getElementById('sectionTracking');
       const stockSection = document.getElementById('sectionStokBaju');
       const resignSection = document.getElementById('sectionResignMonitoring');
+      const legalitasSection = document.getElementById('sectionLegalitasKesehatan');
 
       if (trackingSection) trackingSection.style.display = isTracking ? 'block' : 'none';
       if (stockSection) stockSection.style.display = isStock ? 'block' : 'none';
       if (resignSection) resignSection.style.display = 'none';
+      if (legalitasSection) legalitasSection.style.display = isLegalitas ? 'block' : 'none';
 
       const toolbarTracking = document.getElementById('toolbarTracking');
       const toolbarStock = document.getElementById('toolbarStock');
@@ -9421,13 +9749,19 @@
 
       const heading = document.getElementById('pageHeading');
       const subheading = document.getElementById('pageSubheading');
-      if (heading) heading.textContent = isTracking ? 'Tracking Hiring' : 'Stok Baju';
-      if (subheading) subheading.textContent = isTracking
-        ? 'Kelola proses seleksi, monitoring bulanan, dan data karyawan keluar.'
-        : 'Pantau ketersediaan, distribusi, dan pergerakan inventaris.';
+      if (heading) {
+        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : 'Legalitas Kesehatan');
+      }
+      if (subheading) {
+        subheading.textContent = isTracking
+          ? 'Kelola proses seleksi dan perjalanan kandidat.'
+          : (isStock
+            ? 'Pantau ketersediaan, distribusi, dan pergerakan inventaris.'
+            : 'Monitoring kepatuhan STR dan SIP tenaga kesehatan berdasarkan jabatan dan unit kerja.');
+      }
 
       replayNavPulse(document.querySelector(`.sidebar-link[data-tab="${tab}"]`));
-      const activeSection = isTracking ? trackingSection : stockSection;
+      const activeSection = isTracking ? trackingSection : (isStock ? stockSection : legalitasSection);
       replayPortalView(activeSection);
       toggleAppSidebar(false);
 
@@ -9438,7 +9772,12 @@
       } else if (isTracking) {
         document.body.classList.remove('monitoring-mode');
         switchTrackingSubView('candidates');
+      } else if (isLegalitas) {
+        document.body.classList.remove('monitoring-mode');
+        if (typeof loadLegalitasData === 'function') loadLegalitasData(false);
+        if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
       }
+
       if (window.refreshPortalInteractions) {
         requestAnimationFrame(window.refreshPortalInteractions);
       }
@@ -9658,10 +9997,137 @@
         .withSuccessHandler(function (tplMap) {
           waTemplatesMap = (tplMap && typeof tplMap === 'object') ? tplMap : {};
           renderCurrentView();
+          console.info('Template WhatsApp dimuat:', Object.keys(waTemplatesMap).length, 'template.');
         })
-        .withFailureHandler(function () {})
+        .withFailureHandler(function (error) {
+          console.error('Template WhatsApp gagal dimuat:', error);
+          showBanner('Template WhatsApp belum dapat dibaca. Tombol Kirim WA akan memeriksa ulang saat digunakan.', 'error');
+        })
         .getWhatsAppTemplates();
     }
+
+    function findWhatsAppTemplateForCandidate(candidate) {
+      const normalizedStage = normalizeStageKey(normalizeStageName(candidate && candidate.tahap));
+      if (!normalizedStage) return '';
+
+      const entries = Object.entries(waTemplatesMap || {});
+      const exact = entries.find(([key, value]) =>
+        normalizeStageKey(key) === normalizedStage && String(value || '').trim()
+      );
+      if (exact) return String(exact[1]);
+
+      const aliases = {
+        'tidak lolos psikotes': ['tidak lolos psikotest', 'tidak lulus psikotes', 'tidak lulus psikotest'],
+        'tidak lolos interview': ['tidak lulus interview', 'tidak lolos wawancara', 'tidak lulus wawancara'],
+        'interview lanjutan user': ['interview user', 'interview lanjutan']
+      };
+      const aliasKeys = aliases[normalizedStage] || [];
+      const alias = entries.find(([key, value]) =>
+        aliasKeys.includes(normalizeStageKey(key)) && String(value || '').trim()
+      );
+      return alias ? String(alias[1]) : '';
+    }
+
+    function sendWhatsAppUsingLatestTemplate(event, rowNumber) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      const candidate = candidatesData.find(c => Number(c.rowNumber) === Number(rowNumber));
+      if (!candidate) {
+        showBanner('Data kandidat tidak ditemukan. Muat ulang daftar kandidat.', 'error');
+        return false;
+      }
+
+      const cleanWa = String(candidate.wa || '').replace(/\D/g, '');
+      const formattedWa = cleanWa.startsWith('0') ? '62' + cleanWa.slice(1) : cleanWa;
+      if (!formattedWa) {
+        showBanner('Nomor WhatsApp kandidat belum tersedia.', 'error');
+        return false;
+      }
+
+      // Buka tab kosong secara sinkron pada gesture klik agar tidak diblokir browser.
+      const waWindow = window.open('about:blank', '_blank');
+      if (!waWindow) {
+        showBanner('Pop-up diblokir browser. Izinkan pop-up untuk portal HRD lalu klik Kirim WA kembali.', 'error');
+        return false;
+      }
+
+      try {
+        waWindow.document.title = 'Menyiapkan pesan WhatsApp...';
+        waWindow.document.body.innerHTML =
+          '<p style="font:14px Arial,sans-serif;padding:24px;color:#31465b">Mengambil template WhatsApp terbaru...</p>';
+      } catch (e) {}
+
+      const button = event && event.currentTarget ? event.currentTarget : null;
+      if (button) {
+        button.setAttribute('aria-busy', 'true');
+        button.classList.add('is-loading');
+      }
+
+      function restoreButton() {
+        if (button) {
+          button.removeAttribute('aria-busy');
+          button.classList.remove('is-loading');
+        }
+      }
+
+      function fail(message) {
+        restoreButton();
+        try { waWindow.close(); } catch (e) {}
+        showBanner(message, 'error');
+      }
+
+      if (!isAppsScriptEnv()) {
+        restoreButton();
+        try { waWindow.close(); } catch (e) {}
+        showBanner('Fitur Kirim WA harus dibuka dari Web App Google Apps Script.', 'error');
+        return false;
+      }
+
+      // Selalu ambil ulang dari spreadsheet saat tombol ditekan.
+      // Ini mencegah template lama tertahan di waTemplatesMap ketika tab dibiarkan terbuka.
+      google.script.run
+        .withSuccessHandler(function (latestTemplates) {
+          restoreButton();
+          waTemplatesMap = (latestTemplates && typeof latestTemplates === 'object')
+            ? latestTemplates
+            : {};
+
+          const stageName = normalizeStageName(candidate.tahap);
+          const isFailedStage = FAILED_STAGES.some(stage =>
+            normalizeStageKey(stage) === normalizeStageKey(stageName)
+          );
+
+          if (isFailedStage && !findWhatsAppTemplateForCandidate(candidate)) {
+            fail(
+              'Template WhatsApp untuk status "' + stageName +
+              '" tidak ditemukan atau tidak aktif pada spreadsheet. Pesan cadangan lama tidak dikirim.'
+            );
+            return;
+          }
+
+          try {
+            const encodedMessage = buildWhatsAppTemplate(candidate);
+            // buildWhatsAppTemplate returns one UTF-8 percent-encoded string.
+            // encodeURIComponent encodes emoji as UTF-8 bytes for wa.me.
+            const whatsappUrl = 'https://wa.me/' + formattedWa + '?text=' + encodedMessage;
+            waWindow.location.replace(whatsappUrl);
+          } catch (error) {
+            fail('Pesan WhatsApp tidak dapat disiapkan: ' +
+              (error && error.message ? error.message : String(error)));
+          }
+        })
+        .withFailureHandler(function (error) {
+          fail('Gagal mengambil template WhatsApp terbaru: ' +
+            (error && error.message ? error.message : String(error)));
+        })
+        .getWhatsAppTemplates();
+
+      return false;
+    }
+
 
     function applyTemplatePlaceholders(rawText, c) {
       const nama = c.nama || 'Kandidat';
@@ -9688,19 +10154,23 @@
 
     function buildWhatsAppTemplate(c) {
       const tahapNorm = normalizeStageName(c.tahap);
-      const keyExact = tahapNorm.toLowerCase();
-      const keyRaw = String(c.tahap || '').trim().toLowerCase();
-
-      let matchedTemplate = waTemplatesMap[keyExact] || waTemplatesMap[keyRaw];
-
-      if (!matchedTemplate) {
-        const keys = Object.keys(waTemplatesMap);
-        const partialKey = keys.find(k => k.includes(keyExact) || keyExact.includes(k));
-        if (partialKey) matchedTemplate = waTemplatesMap[partialKey];
-      }
+      const matchedTemplate = findWhatsAppTemplateForCandidate(c);
 
       if (matchedTemplate) {
-        return encodeURIComponent(applyTemplatePlaceholders(matchedTemplate, c));
+        const readyText = applyTemplatePlaceholders(matchedTemplate, c)
+          .replace(/\r\n?/g, '\n')
+          .normalize('NFC');
+        return encodeURIComponent(readyText);
+      }
+
+      const isFailedStage = FAILED_STAGES.some(stage =>
+        normalizeStageKey(stage) === normalizeStageKey(tahapNorm)
+      );
+      if (isFailedStage) {
+        throw new Error(
+          'Template untuk status "' + tahapNorm +
+          '" belum tersedia. Periksa tab Template WA di spreadsheet.'
+        );
       }
 
       const nama = c.nama || 'Kandidat';
@@ -9713,13 +10183,11 @@
         pesan = `Halo ${nama},\n\nSelamat! Anda dinyatakan lolos ke tahap *${tahapNorm}* untuk posisi *${posisi}* di RS Awal Bros.\n\nMohon konfirmasi kehadiran Anda untuk jadwal interview yang akan segera kami informasikan. Terima kasih.`;
       } else if (tahapNorm === 'Offering Letter & MCU' || tahapNorm === 'Administrasi' || tahapNorm === 'Onboarding') {
         pesan = `Halo ${nama},\n\nSelamat! Anda dinyatakan lolos tahapan seleksi untuk posisi *${posisi}* di RS Awal Bros dan masuk ke tahap *${tahapNorm}*.\n\nTim HC kami akan segera menghubungi Anda terkait detail kelengkapan berkas/jadwal berikutnya. Terima kasih.`;
-      } else if (FAILED_STAGES.includes(c.tahap)) {
-        pesan = `Halo ${nama},\n\nTerima kasih telah mengikuti proses seleksi rekrutmen untuk posisi *${posisi}* di RS Awal Bros.\n\nBerdasarkan hasil evaluasi pada tahap *${tahapNorm}*, mohon maaf saat ini Anda belum dapat melanjutkan ke tahap berikutnya. Terima kasih atas partisipasinya.`;
       } else {
         pesan = `Halo ${nama},\n\nKami dari Tim Human Capital RS Awal Bros ingin mengonfirmasi lamaran Anda untuk posisi *${posisi}*. Apakah saat ini Anda masih bersedia melanjutkan proses seleksi? Terima kasih.`;
       }
 
-      return encodeURIComponent(pesan);
+      return encodeURIComponent(pesan.replace(/\r\n?/g, '\n').normalize('NFC'));
     }
 
     function parseDateToMidnight(val) {
@@ -11085,9 +11553,7 @@
 
         const cleanWa = String(c.wa || '').replace(/\D/g, '');
         const formattedWa = cleanWa.startsWith('0') ? '62' + cleanWa.slice(1) : cleanWa;
-        const waHref = formattedWa
-          ? `https://wa.me/${formattedWa}?text=${buildWhatsAppTemplate(c)}`
-          : '#';
+        const waHref = formattedWa ? '#' : '#';
 
         return `
           <tr>
@@ -11136,7 +11602,7 @@
             </td>
             <td>
               <div class="action-group">
-                <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener">Kirim WA</a>
+                <a class="btn btn-wa" href="${waHref}" data-wa-row="${c.rowNumber}" onclick="return sendWhatsAppUsingLatestTemplate(event, ${c.rowNumber})" target="_blank" rel="noopener">Kirim WA</a>
                 <button class="btn" onclick="openCandidateModal(${c.rowNumber})">Edit</button>
                 <button class="btn btn-danger-soft" onclick="deleteCandidateFromSpreadsheet(${c.rowNumber})">Hapus</button>
               </div>
@@ -13431,6 +13897,591 @@ function addMagnetic() {
 </script>
 
 
+
+
+
+  <div class="modal-backdrop legalitas-modal-backdrop" id="legalitasModal" style="display:none;" onclick="if(event.target===this)closeLegalitasModal()">
+    <div class="modal-box legalitas-modal-box" role="dialog" aria-modal="true" aria-labelledby="legalitasModalTitle">
+      <div class="legalitas-modal-header">
+        <div>
+          <div class="legalitas-eyebrow">DATA PEGAWAI &amp; PERIZINAN</div>
+          <h3 id="legalitasModalTitle">Tambah Pegawai</h3>
+          <p>Data pegawai tetap dapat disimpan walaupun STR dan/atau SIP belum dimiliki. Nomor dokumen disimpan sebagai teks.</p>
+        </div>
+        <button type="button" class="btn" onclick="closeLegalitasModal()" aria-label="Tutup formulir">✕</button>
+      </div>
+      <form id="legalitasForm" onsubmit="submitLegalitasForm(event)">
+        <input type="hidden" id="legalitasEditRow">
+        <input type="hidden" id="legalitasEditSheet">
+        <input type="hidden" id="legalitasOriginalNik">
+        <div class="legalitas-form-grid">
+
+          <label class="legalitas-wide">
+            <span>Ambil data awal dari kandidat berstatus Onboarding (opsional)</span>
+            <select id="legalitasCandidatePicker" onchange="prefillLegalitasCandidate()">
+              <option value="">Pilih kandidat Onboarding...</option>
+            </select>
+          </label>
+
+          <label><span>Tab Spreadsheet</span>
+            <select id="legalitasFormSheet">
+              <option value="STR-SIP AYN">STR-SIP AYN</option>
+              <option value="TOL">TOL</option>
+            </select>
+          </label>
+          <label><span>Rumah Sakit</span><input id="legalitasFormHospital" value="RSAB A. Yani (AYN)" required></label>
+          <label><span>NIK <b>*</b></span><input id="legalitasFormNik" required maxlength="40" placeholder="NIK pegawai"></label>
+          <label><span>Nama Karyawan <b>*</b></span><input id="legalitasFormName" required placeholder="Nama lengkap pegawai"></label>
+          <label><span>Jabatan / Profesi <b>*</b></span><input id="legalitasFormProfession" required list="legalitasProfessionOptions" placeholder="Contoh: Perawat, Apoteker" oninput="suggestLegalitasSheet()"></label>
+          <label><span>Unit / Departemen <b>*</b></span><input id="legalitasFormUnit" required list="legalitasUnitOptions" placeholder="Contoh: Farmasi, Rawat Inap" oninput="suggestLegalitasSheet()"></label>
+          <div class="legalitas-form-divider"><span>Surat Tanda Registrasi (STR)</span></div>
+          <label><span>Nomor STR</span><input id="legalitasFormSTRNo" placeholder="Nomor STR"></label>
+          <label><span>Tanggal Terbit STR</span><input id="legalitasFormSTRIssue" type="date"></label>
+          <label><span>Tanggal Berakhir STR</span><input id="legalitasFormSTRExpiry" type="date"></label>
+          <label class="legalitas-lifetime-field"><span>&nbsp;</span><span class="legalitas-check"><input id="legalitasFormSTRLife" type="checkbox" checked onchange="toggleLegalitasLifetime('STR')"> Jika diterbitkan: STR seumur hidup (default WNI)</span></label>
+          <div class="legalitas-field-hint">Jika pegawai belum memiliki STR, nomor dan tanggal dapat dikosongkan. STR WNI pada umumnya berlaku seumur hidup; nonaktifkan pilihan ini untuk STR lama yang masih memiliki masa berlaku atau STR khusus pendidikan, internship, fellowship, atau adaptasi.</div>
+          <div class="legalitas-form-divider"><span>Surat Izin Praktik (SIP)</span></div>
+          <label><span>Nomor SIP</span><input id="legalitasFormSIPNo" placeholder="Nomor SIP" oninput="legalitasAutofillSipExpiry()"></label>
+          <label><span>Tanggal Terbit SIP</span><input id="legalitasFormISIPssue" type="date" onchange="legalitasAutofillSipExpiry()"></label>
+          <label><span>Tanggal Berakhir SIP</span><input id="legalitasFormSIPExpiry" type="date" oninput="this.dataset.manual='true'"></label>
+          <div class="legalitas-field-hint">Jika pegawai belum memiliki SIP, nomor dan tanggal dapat dikosongkan. Jika nomor SIP dan tanggal terbit diisi tetapi tanggal berakhir dikosongkan, sistem mengisi default 5 tahun setelah tanggal terbit. Ubah bila tanggal pada dokumen berbeda.</div>
+          <div class="legalitas-form-divider"><span>Administrasi</span></div>
+          <label><span>PIC</span><input id="legalitasFormPIC" placeholder="Nama PIC"></label>
+          <label class="legalitas-wide"><span>Keterangan</span><textarea id="legalitasFormNote" rows="3" placeholder="Catatan tambahan..."></textarea></label>
+        </div>
+        <div class="legalitas-modal-actions">
+          <span id="legalitasFormStatus" aria-live="polite"></span>
+          <button type="button" class="btn" onclick="closeLegalitasModal()">Batal</button>
+          <button type="submit" class="btn btn-primary" id="legalitasSaveButton">Simpan ke Spreadsheet</button>
+        </div>
+      </form>
+      <datalist id="legalitasProfessionOptions"></datalist>
+      <datalist id="legalitasUnitOptions"></datalist>
+    </div>
+  </div>
+
+
+
+<script>
+/* =====================================================================
+   LEGALITAS KESEHATAN — frontend dashboard & form CRUD
+   ===================================================================== */
+var legalitasAllRecords = [];
+var legalitasFilteredRecords = [];
+var legalitasSummary = {};
+var legalitasLoaded = false;
+var legalitasLoading = false;
+var legalitasCurrentPage = 1;
+var legalitasPageSize = 50;
+
+function legalitasEscape(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) {
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+  });
+}
+function legalitasStatusClass(status) {
+  if (status === 'Aktif') return 'status-active';
+  if (status === 'Expired') return 'status-expired';
+  if (status === 'Belum Ada' || status === 'Belum Lengkap') return 'status-missing';
+  if (status === 'Perlu Verifikasi') return 'status-review';
+  return 'status-soon';
+}
+function legalitasStatusBadge(status) {
+  var label = status || 'Belum Ada';
+  if (label === 'Belum Ada') label = 'Belum Memiliki';
+  return '<span class="legalitas-status ' + legalitasStatusClass(status) + '">' +
+    legalitasEscape(label) + '</span>';
+}
+function legalitasSetSource(message, isError) {
+  var box = document.getElementById('legalitasSourceNote');
+  var text = document.getElementById('legalitasSourceStatus');
+  if (text) text.textContent = message;
+  if (box) box.classList.toggle('is-error', !!isError);
+}
+function loadLegalitasData(force) {
+  if (legalitasLoading) return;
+  if (legalitasLoaded && !force) {
+    renderLegalitasDashboard();
+    return;
+  }
+  if (!(window.google && google.script && google.script.run)) {
+    legalitasSetSource('Buka dashboard melalui Google Apps Script Web App untuk membaca dan menyimpan spreadsheet.', true);
+    return;
+  }
+  legalitasLoading = true;
+  legalitasSetSource('Mengambil data STR/SIP dari spreadsheet Legalitas Kesehatan...', false);
+  var table = document.getElementById('legalitasGroupedTables');
+  if (table) table.innerHTML = '<div class="legalitas-empty">Mengambil data legalitas tenaga kesehatan...</div>';
+
+  google.script.run
+    .withSuccessHandler(function(res) {
+      legalitasLoading = false;
+      if (!res || res.success !== true) {
+        legalitasSetSource((res && res.message) || 'Gagal membaca data Legalitas Kesehatan.', true);
+        if (table) table.innerHTML = '<div class="legalitas-empty">Data belum dapat dimuat. Periksa akses spreadsheet.</div>';
+        return;
+      }
+      legalitasAllRecords = Array.isArray(res.records) ? res.records : [];
+      legalitasAllRecords.forEach(function(record, index) { record._uiIndex = index; });
+      legalitasSummary = res.summary || {};
+      legalitasLoaded = true;
+      legalitasUpdateFilterOptions();
+      legalitasUpdateDatalists();
+      renderLegalitasDashboard();
+
+      var stamp = res.generatedAt ? new Date(res.generatedAt).toLocaleString('id-ID') : '';
+      legalitasSetSource(
+        'Sinkronisasi berhasil · ' + legalitasAllRecords.length + ' data dari tab ' +
+        (res.sourceTabs || []).join(' dan ') + (stamp ? ' · diperbarui ' + stamp : ''),
+        false
+      );
+      if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
+    })
+    .withFailureHandler(function(err) {
+      legalitasLoading = false;
+      var message = err && err.message ? err.message : String(err || 'Kesalahan tidak diketahui');
+      legalitasSetSource('Gagal terhubung ke spreadsheet Legalitas Kesehatan: ' + message, true);
+      if (table) table.innerHTML = '<div class="legalitas-empty">Gagal memuat data: ' + legalitasEscape(message) + '</div>';
+    })
+    .getLegalitasData();
+}
+
+function legalitasFillSelect(id, values, firstLabel) {
+  var select = document.getElementById(id);
+  if (!select) return;
+  var current = select.value;
+  select.innerHTML = '<option value="">' + legalitasEscape(firstLabel) + '</option>' +
+    (values || []).map(function(value) {
+      return '<option value="' + legalitasEscape(value) + '">' + legalitasEscape(value) + '</option>';
+    }).join('');
+  if (values && values.indexOf(current) >= 0) select.value = current;
+}
+function legalitasUpdateFilterOptions() {
+  legalitasFillSelect('legalitasHospitalFilter', legalitasSummary.hospitals || [], 'Semua rumah sakit');
+  legalitasFillSelect('legalitasProfessionFilter', legalitasSummary.professions || [], 'Semua profesi');
+  legalitasFillSelect('legalitasUnitFilter', legalitasSummary.units || [], 'Semua unit');
+}
+function legalitasUpdateDatalists() {
+  var p = document.getElementById('legalitasProfessionOptions');
+  var u = document.getElementById('legalitasUnitOptions');
+  if (p) p.innerHTML = (legalitasSummary.professions || []).map(v => '<option value="' + legalitasEscape(v) + '"></option>').join('');
+  if (u) u.innerHTML = (legalitasSummary.units || []).map(v => '<option value="' + legalitasEscape(v) + '"></option>').join('');
+}
+function onLegalitasFilterChange() {
+  legalitasCurrentPage = 1;
+  renderLegalitasDashboard();
+}
+function resetLegalitasFilters() {
+  ['legalitasSearch','legalitasHospitalFilter','legalitasProfessionFilter','legalitasUnitFilter',
+   'legalitasStatusFilter','legalitasSheetFilter'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  var group = document.getElementById('legalitasGroupBy');
+  if (group) group.value = 'jabatan-unit';
+  legalitasCurrentPage = 1;
+  renderLegalitasDashboard();
+}
+function getLegalitasFilteredRecords() {
+  var q = (document.getElementById('legalitasSearch') || {}).value || '';
+  q = q.toLocaleLowerCase('id-ID').trim();
+  var hospital = (document.getElementById('legalitasHospitalFilter') || {}).value || '';
+  var profession = (document.getElementById('legalitasProfessionFilter') || {}).value || '';
+  var unit = (document.getElementById('legalitasUnitFilter') || {}).value || '';
+  var status = (document.getElementById('legalitasStatusFilter') || {}).value || '';
+  var sheet = (document.getElementById('legalitasSheetFilter') || {}).value || '';
+
+  return legalitasAllRecords.filter(function(r) {
+    if (hospital && r.rumahSakit !== hospital) return false;
+    if (profession && r.jabatan !== profession) return false;
+    if (unit && r.unit !== unit) return false;
+    if (sheet && r.sheetName !== sheet) return false;
+    if (status && r.statusSTR !== status && r.statusSIP !== status && r.statusOverall !== status) return false;
+    if (q) {
+      var haystack = [r.nik,r.nama,r.jabatan,r.unit,r.noSTR,r.noSIP,r.rumahSakit,r.pic,r.keterangan]
+        .join(' ').toLocaleLowerCase('id-ID');
+      if (haystack.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+function legalitasRenderKpis(rows) {
+  var total = rows.length;
+  var strActive = rows.filter(r => r.statusSTR === 'Aktif').length;
+  var sipActive = rows.filter(r => r.statusSIP === 'Aktif').length;
+  var expiring = rows.filter(r =>
+    ['≤30 Hari','≤90 Hari','≤180 Hari'].includes(r.statusSTR) ||
+    ['≤30 Hari','≤90 Hari','≤180 Hari'].includes(r.statusSIP)
+  ).length;
+  var expired = rows.filter(r => r.statusSTR === 'Expired' || r.statusSIP === 'Expired').length;
+  var missing = rows.filter(r => r.statusSTR === 'Belum Ada' || r.statusSIP === 'Belum Ada').length;
+
+  var cards = [
+    ['Total Tenaga Kesehatan',total,'Pegawai pada filter aktif',''],
+    ['STR Aktif',strActive,'Dokumen STR berstatus aktif',''],
+    ['SIP Aktif',sipActive,'Dokumen SIP berstatus aktif',''],
+    ['Segera Berakhir',expiring,'Dokumen dalam ≤180 hari','is-warning'],
+    ['Expired',expired,'STR atau SIP telah kedaluwarsa','is-danger'],
+    ['Belum Lengkap',missing,'STR atau SIP belum tercatat','is-info']
+  ];
+  var el = document.getElementById('legalitasKpiGrid');
+  if (el) el.innerHTML = cards.map(function(c) {
+    return '<article class="legalitas-kpi ' + c[3] + '"><span>' + legalitasEscape(c[0]) +
+      '</span><strong>' + c[1] + '</strong><small>' + legalitasEscape(c[2]) + '</small></article>';
+  }).join('');
+}
+function legalitasGroupLabel(r, mode) {
+  if (mode === 'unit') return r.unit || 'Unit belum ditentukan';
+  if (mode === 'jabatan') return r.jabatan || 'Profesi belum ditentukan';
+  return (r.jabatan || 'Profesi belum ditentukan') + '||' + (r.unit || 'Unit belum ditentukan');
+}
+function legalitasRenderTableGroup(groupLabel, rows, mode) {
+  var title = mode === 'unit' ? groupLabel :
+    (mode === 'jabatan' ? groupLabel : groupLabel.split('||')[0]);
+  var subtitle = mode === 'jabatan-unit' ? groupLabel.split('||')[1] : '';
+  var body = rows.map(function(r) {
+    return '<tr>' +
+      '<td>' + legalitasEscape(r.no) + '</td>' +
+      '<td>' + legalitasEscape(r.nik) + '</td>' +
+      '<td class="legalitas-name">' + legalitasEscape(r.nama) + '</td>' +
+      '<td>' + legalitasEscape(r.jabatan) + '</td>' +
+      '<td>' + legalitasEscape(r.unit) + '</td>' +
+      '<td>' + (r.noSTR ? legalitasEscape(r.noSTR) : '<span class="legalitas-muted">Belum ada</span>') + '</td>' +
+      '<td>' + legalitasEscape(r.terbitSTR || '—') + '</td>' +
+      '<td>' + legalitasEscape(r.berakhirSTR || '—') + '</td>' +
+      '<td>' + legalitasEscape(r.sisaSTR) + '</td>' +
+      '<td>' + legalitasStatusBadge(r.statusSTR) + '</td>' +
+      '<td>' + (r.noSIP ? legalitasEscape(r.noSIP) : '<span class="legalitas-muted">Belum ada</span>') + '</td>' +
+      '<td>' + legalitasEscape(r.terbitSIP || '—') + '</td>' +
+      '<td>' + legalitasEscape(r.berakhirSIP || '—') + '</td>' +
+      '<td>' + legalitasEscape(r.sisaSIP) + '</td>' +
+      '<td>' + legalitasStatusBadge(r.statusSIP) + '</td>' +
+      '<td>' + legalitasStatusBadge(r.statusOverall) + '</td>' +
+      '<td>' + legalitasEscape(r.pic || '—') + '</td>' +
+      '<td>' + legalitasEscape(r.lastUpdate || '—') + '</td>' +
+      '<td>' + legalitasEscape(r.keterangan || '—') + '</td>' +
+      '<td><button type="button" class="btn" onclick="openLegalitasEdit(' + r._uiIndex + ')">Edit</button></td>' +
+      '</tr>';
+  }).join('');
+  return '<div class="legalitas-group-block">' +
+    '<div class="legalitas-group-title"><span>' + legalitasEscape(title) +
+    (subtitle ? ' <small>· ' + legalitasEscape(subtitle) + '</small>' : '') +
+    '</span><small>' + rows.length + ' pegawai</small></div>' +
+    '<table class="legalitas-table"><thead><tr>' +
+    '<th>No.</th><th>NIK</th><th>Nama Karyawan</th><th>Jabatan / Profesi</th><th>Unit</th>' +
+    '<th>No. STR</th><th>Terbit STR</th><th>Berakhir STR</th><th>Sisa STR</th><th>Status STR</th>' +
+    '<th>No. SIP</th><th>Terbit SIP</th><th>Berakhir SIP</th><th>Sisa SIP</th><th>Status SIP</th>' +
+    '<th>Status Overall</th><th>PIC</th><th>Last Update</th><th>Keterangan</th><th>Aksi</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div>';
+}
+function legalitasRenderRecap(rows) {
+  var map = {};
+  rows.forEach(function(r) {
+    var key = r.jabatan || 'Profesi belum ditentukan';
+    if (!map[key]) map[key] = {total:0,strActive:0,sipActive:0,expired:0,missing:0,units:{}};
+    var x = map[key]; x.total++;
+    if (r.statusSTR === 'Aktif') x.strActive++;
+    if (r.statusSIP === 'Aktif') x.sipActive++;
+    if (r.statusSTR === 'Expired' || r.statusSIP === 'Expired') x.expired++;
+    if (r.statusSTR === 'Belum Ada' || r.statusSIP === 'Belum Ada') x.missing++;
+    x.units[r.unit || 'Unit belum ditentukan'] = true;
+  });
+  var list = Object.keys(map).sort((a,b)=>a.localeCompare(b,'id')).map(function(key) {
+    var x = map[key];
+    return '<div class="legalitas-recap-item"><div><strong>' + legalitasEscape(key) +
+      '</strong><small>' + Object.keys(x.units).length + ' unit · STR aktif ' + x.strActive +
+      ' · SIP aktif ' + x.sipActive + ' · Expired ' + x.expired + ' · Belum lengkap ' + x.missing +
+      '</small></div><b>' + x.total + '</b></div>';
+  }).join('');
+  var el = document.getElementById('legalitasProfessionRecap');
+  if (el) el.innerHTML = list || '<div class="legalitas-empty">Tidak ada data untuk ditampilkan.</div>';
+
+  var note = document.getElementById('legalitasRecapNote');
+  if (note) {
+    var ayn = rows.filter(r => r.sheetName === 'STR-SIP AYN').length;
+    var tol = rows.filter(r => r.sheetName === 'TOL').length;
+    var recapTotal = Number(legalitasSummary.rekapSheetTotal);
+    var hasRecap = legalitasSummary.rekapSheetTotal !== null && legalitasSummary.rekapSheetTotal !== undefined && isFinite(recapTotal);
+    var difference = hasRecap ? Number(legalitasSummary.rekapDifference) : null;
+    note.textContent = 'Sumber rincian: STR-SIP AYN (' + ayn + ') dan TOL (' + tol +
+      '). Ringkasan pada dashboard dihitung langsung dari baris detail. ' +
+      (hasRecap ? ('Tab REKAP PER PROFESI mencatat total ' + recapTotal +
+        '; periksa konsistensinya karena selisih terhadap seluruh detail sumber adalah ' +
+        (Number(legalitasSummary.rekapDifference) >= 0 ? '+' : '') + legalitasSummary.rekapDifference + ' data.') :
+        'Tab rekap belum memiliki baris Total yang dapat dibaca.');
+  }
+}
+function renderLegalitasDashboard() {
+  var rows = getLegalitasFilteredRecords();
+  legalitasFilteredRecords = rows;
+  legalitasRenderKpis(rows);
+
+  var meta = document.getElementById('legalitasResultCount');
+  var pill = document.getElementById('legalitasDataPill');
+  if (meta) meta.textContent = 'Menampilkan ' + rows.length + ' pegawai';
+  if (pill) pill.textContent = rows.length + ' data';
+
+  var pageCount = Math.max(1, Math.ceil(rows.length / legalitasPageSize));
+  if (legalitasCurrentPage > pageCount) legalitasCurrentPage = pageCount;
+  var start = (legalitasCurrentPage - 1) * legalitasPageSize;
+  var pageRows = rows.slice(start, start + legalitasPageSize);
+  var mode = (document.getElementById('legalitasGroupBy') || {}).value || 'jabatan-unit';
+  var groups = {};
+  pageRows.forEach(function(r) {
+    var key = legalitasGroupLabel(r, mode);
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(r);
+  });
+
+  var htmlGroups = Object.keys(groups).sort((a,b)=>a.localeCompare(b,'id'))
+    .map(key => legalitasRenderTableGroup(key, groups[key], mode)).join('');
+  var table = document.getElementById('legalitasGroupedTables');
+  if (table) table.innerHTML = htmlGroups || '<div class="legalitas-empty">Tidak ada data yang sesuai dengan filter.</div>';
+
+  var from = rows.length ? start + 1 : 0;
+  var to = Math.min(start + pageRows.length, rows.length);
+  var info = document.getElementById('legalitasPaginationInfo');
+  var label = document.getElementById('legalitasPageLabel');
+  var prev = document.getElementById('legalitasPrevPage');
+  var next = document.getElementById('legalitasNextPage');
+  if (info) info.textContent = 'Menampilkan ' + from + '–' + to + ' dari ' + rows.length + ' pegawai';
+  if (label) label.textContent = 'Halaman ' + legalitasCurrentPage + ' dari ' + pageCount;
+  if (prev) prev.disabled = legalitasCurrentPage <= 1;
+  if (next) next.disabled = legalitasCurrentPage >= pageCount;
+  legalitasRenderRecap(rows);
+}
+function changeLegalitasPage(delta) {
+  var max = Math.max(1, Math.ceil(legalitasFilteredRecords.length / legalitasPageSize));
+  legalitasCurrentPage = Math.min(max, Math.max(1, legalitasCurrentPage + delta));
+  renderLegalitasDashboard();
+  var panel = document.querySelector('#sectionLegalitasKesehatan .legalitas-table-panel');
+  if (panel) panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+
+function suggestLegalitasSheet() {
+  if (document.getElementById('legalitasEditRow').value) return;
+  var role = (document.getElementById('legalitasFormProfession').value || '').toLowerCase();
+  var unit = (document.getElementById('legalitasFormUnit').value || '').toLowerCase();
+  var select = document.getElementById('legalitasFormSheet');
+  if (select && (role.indexOf('tol') >= 0 || /^gt[\s-]/.test(unit))) select.value = 'TOL';
+  else if (select) select.value = 'STR-SIP AYN';
+}
+
+
+function legalitasPopulateCandidatePicker() {
+  var select = document.getElementById('legalitasCandidatePicker');
+  if (!select) return;
+  var current = select.value;
+  var eligible = (typeof candidatesData !== 'undefined' && Array.isArray(candidatesData))
+    ? candidatesData.filter(function(c) {
+        return String(c.tahap || '').toLocaleLowerCase('id-ID').indexOf('onboarding') >= 0;
+      })
+    : [];
+  select.innerHTML = '<option value="">Pilih kandidat Onboarding...</option>' +
+    eligible.map(function(c) {
+      return '<option value="' + Number(c.rowNumber) + '">' +
+        legalitasEscape(c.nama) + ' · ' + legalitasEscape(c.jabatan || c.unit || 'Jabatan belum diisi') +
+        '</option>';
+    }).join('');
+  if (eligible.some(c => String(c.rowNumber) === current)) select.value = current;
+  if (!eligible.length) select.innerHTML = '<option value="">Belum ada kandidat berstatus Onboarding</option>';
+}
+function prefillLegalitasCandidate() {
+  var select = document.getElementById('legalitasCandidatePicker');
+  var row = select ? Number(select.value) : 0;
+  if (!row || typeof candidatesData === 'undefined') return;
+  var c = candidatesData.find(item => Number(item.rowNumber) === row);
+  if (!c) return;
+
+  document.getElementById('legalitasFormName').value = c.nama || '';
+  document.getElementById('legalitasFormProfession').value = c.jabatan || '';
+  document.getElementById('legalitasFormUnit').value = c.unit || c.divisi || '';
+  suggestLegalitasSheet();
+
+  var note = document.getElementById('legalitasFormStatus');
+  if (note) {
+    note.textContent = 'Data nama, jabatan, dan unit diambil dari kandidat Onboarding. NIK, STR, dan SIP tetap perlu dilengkapi.';
+    note.className = '';
+  }
+}
+
+function openLegalitasCreate() {
+  var form = document.getElementById('legalitasForm');
+  if (form) form.reset();
+  document.getElementById('legalitasModalTitle').textContent = 'Tambah Pegawai Baru';
+  document.getElementById('legalitasEditRow').value = '';
+  document.getElementById('legalitasFormNik').readOnly = false;
+  document.getElementById('legalitasEditSheet').value = '';
+  document.getElementById('legalitasOriginalNik').value = '';
+  document.getElementById('legalitasFormHospital').value =
+    (legalitasSummary.hospitals && legalitasSummary.hospitals[0]) || 'RSAB A. Yani (AYN)';
+  document.getElementById('legalitasFormSheet').value = 'STR-SIP AYN';
+  legalitasPopulateCandidatePicker();
+
+  var strLife = document.getElementById('legalitasFormSTRLife');
+  if (strLife) strLife.checked = true;
+
+  var sipExpiry = document.getElementById('legalitasFormSIPExpiry');
+  if (sipExpiry) {
+    sipExpiry.value = '';
+    sipExpiry.dataset.manual = 'false';
+  }
+
+  document.getElementById('legalitasFormStatus').textContent = '';
+  document.getElementById('legalitasFormStatus').className = '';
+  toggleLegalitasLifetime('STR');
+  document.getElementById('legalitasModal').style.display = 'flex';
+}
+function openLegalitasEdit(index) {
+  var r = legalitasAllRecords[Number(index)];
+  if (!r) return;
+  openLegalitasCreate();
+  document.getElementById('legalitasModalTitle').textContent = 'Edit Legalitas Pegawai';
+  document.getElementById('legalitasEditRow').value = r.rowNumber;
+  document.getElementById('legalitasEditSheet').value = r.sheetName;
+  document.getElementById('legalitasOriginalNik').value = r.nik;
+  document.getElementById('legalitasFormSheet').value = r.sheetName;
+  document.getElementById('legalitasFormHospital').value = r.rumahSakit || '';
+  document.getElementById('legalitasFormNik').value = r.nik || '';
+  document.getElementById('legalitasFormNik').readOnly = true;
+  document.getElementById('legalitasFormName').value = r.nama || '';
+  document.getElementById('legalitasFormProfession').value = r.jabatan || '';
+  document.getElementById('legalitasFormUnit').value = r.unit || '';
+  document.getElementById('legalitasFormSTRNo').value = r.noSTR || '';
+  document.getElementById('legalitasFormSTRIssue').value = r.terbitSTRIso || '';
+  document.getElementById('legalitasFormSTRExpiry').value = r.berakhirSTRIso || '';
+  document.getElementById('legalitasFormSTRLife').checked = /seumur\s*hidup/i.test(r.berakhirSTR || '');
+  document.getElementById('legalitasFormSIPNo').value = r.noSIP || '';
+  document.getElementById('legalitasFormISIPssue').value = r.terbitSIPIso || '';
+  document.getElementById('legalitasFormSIPExpiry').value = r.berakhirSIPIso || '';
+  document.getElementById('legalitasFormPIC').value = r.pic || '';
+  document.getElementById('legalitasFormNote').value = r.keterangan || '';
+  toggleLegalitasLifetime('STR');
+}
+function toggleLegalitasLifetime(type) {
+  if (type !== 'STR') return;
+  var check = document.getElementById('legalitasFormSTRLife');
+  var input = document.getElementById('legalitasFormSTRExpiry');
+  if (!check || !input) return;
+  input.disabled = check.checked;
+  if (check.checked) input.value = '';
+}
+
+function legalitasAddYearsToIsoDate(isoValue, years) {
+  var match = String(isoValue || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return '';
+  var year = Number(match[1]) + Number(years || 5);
+  var month = Number(match[2]) - 1;
+  var day = Number(match[3]);
+  var result = new Date(year, month, day);
+  if (result.getMonth() !== month) result = new Date(year, month + 1, 0);
+  return result.getFullYear() + '-' +
+    String(result.getMonth() + 1).padStart(2, '0') + '-' +
+    String(result.getDate()).padStart(2, '0');
+}
+
+function legalitasAutofillSipExpiry() {
+  var noSIP = document.getElementById('legalitasFormSIPNo');
+  var issue = document.getElementById('legalitasFormISIPssue');
+  var expiry = document.getElementById('legalitasFormSIPExpiry');
+  if (!noSIP || !issue || !expiry) return;
+  if (!String(noSIP.value || '').trim() || !issue.value) return;
+  if (expiry.dataset.manual === 'true') return;
+  if (!expiry.value) {
+    expiry.value = legalitasAddYearsToIsoDate(issue.value, 5);
+  }
+}
+function closeLegalitasModal() {
+  var modal = document.getElementById('legalitasModal');
+  if (modal) modal.style.display = 'none';
+  var nik = document.getElementById('legalitasFormNik');
+  if (nik) nik.readOnly = false;
+}
+function submitLegalitasForm(event) {
+  if (event) event.preventDefault();
+  var btn = document.getElementById('legalitasSaveButton');
+  var status = document.getElementById('legalitasFormStatus');
+  var payload = {
+    sheetName: document.getElementById('legalitasFormSheet').value,
+    editingSheetName: document.getElementById('legalitasEditSheet').value,
+    rowNumber: document.getElementById('legalitasEditRow').value,
+    originalNik: document.getElementById('legalitasOriginalNik').value,
+    rumahSakit: document.getElementById('legalitasFormHospital').value.trim(),
+    nik: document.getElementById('legalitasFormNik').value.trim(),
+    nama: document.getElementById('legalitasFormName').value.trim(),
+    jabatan: document.getElementById('legalitasFormProfession').value.trim(),
+    unit: document.getElementById('legalitasFormUnit').value.trim(),
+    noSTR: document.getElementById('legalitasFormSTRNo').value.trim(),
+    terbitSTR: document.getElementById('legalitasFormSTRIssue').value,
+    berakhirSTR: document.getElementById('legalitasFormSTRExpiry').value,
+    strLifetime: document.getElementById('legalitasFormSTRLife').checked,
+    noSIP: document.getElementById('legalitasFormSIPNo').value.trim(),
+    terbitSIP: document.getElementById('legalitasFormISIPssue').value,
+    berakhirSIP: document.getElementById('legalitasFormSIPExpiry').value,
+    pic: document.getElementById('legalitasFormPIC').value.trim(),
+    keterangan: document.getElementById('legalitasFormNote').value
+  };
+
+  // Identity fields are mandatory. STR and SIP fields can remain entirely blank.
+  if (!payload.nik || !payload.nama || !payload.jabatan || !payload.unit) {
+    if (status) {
+      status.textContent = 'NIK, nama, jabatan, dan unit wajib diisi. STR/SIP boleh dikosongkan jika belum dimiliki.';
+      status.className = 'is-error';
+    }
+    return;
+  }
+
+  if (payload.noSTR && !payload.terbitSTR) {
+    if (status) { status.textContent = 'Tanggal terbit STR wajib diisi jika nomor STR sudah tersedia.'; status.className = 'is-error'; }
+    return;
+  }
+  if (payload.noSTR && !payload.strLifetime && !payload.berakhirSTR) {
+    if (status) { status.textContent = 'Isi tanggal berakhir STR atau aktifkan pilihan Seumur Hidup.'; status.className = 'is-error'; }
+    return;
+  }
+  if (payload.noSIP && !payload.terbitSIP) {
+    if (status) { status.textContent = 'Tanggal terbit SIP wajib diisi jika nomor SIP sudah tersedia.'; status.className = 'is-error'; }
+    return;
+  }
+  if (payload.noSIP && payload.terbitSIP && !payload.berakhirSIP) {
+    payload.berakhirSIP = legalitasAddYearsToIsoDate(payload.terbitSIP, 5);
+  }
+
+  if (!(window.google && google.script && google.script.run)) {
+    if (status) { status.textContent = 'Simpan hanya tersedia melalui Web App Google Apps Script.'; status.className = 'is-error'; }
+    return;
+  }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+  if (status) { status.textContent = 'Menulis data pegawai dan legalitas ke spreadsheet...'; status.className = ''; }
+
+  google.script.run
+    .withSuccessHandler(function(res) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Simpan ke Spreadsheet'; }
+      if (!res || !res.success) {
+        if (status) { status.textContent = (res && res.message) || 'Data gagal disimpan.'; status.className = 'is-error'; }
+        return;
+      }
+      closeLegalitasModal();
+      showBanner(res.message || 'Data legalitas berhasil disimpan.', 'success');
+      legalitasLoaded = false;
+      loadLegalitasData(true);
+    })
+    .withFailureHandler(function(err) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Simpan ke Spreadsheet'; }
+      if (status) {
+        status.textContent = err && err.message ? err.message : String(err);
+        status.className = 'is-error';
+      }
+    })
+    .saveLegalitasRecord(payload);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
+});
+</script>
 
 </body>
 </html>
