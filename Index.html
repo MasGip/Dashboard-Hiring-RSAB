@@ -9016,7 +9016,7 @@
 
           <div class="legalitas-table-panel">
             <div class="legalitas-table-heading">
-              <div><h3>Daftar Legalitas Tenaga Kesehatan</h3><p>Data mengikuti kolom pada spreadsheet sumber: STR, SIP, tanggal penerbitan, masa berlaku, PIC, dan keterangan.</p></div>
+              <div><h3>Daftar Legalitas Tenaga Kesehatan</h3><p>Data dikelompokkan dan diurutkan berdasarkan Jabatan/Profesi → Unit → Nama, mengikuti struktur spreadsheet sumber.</p></div>
               <span class="legalitas-data-pill" id="legalitasDataPill">— data</span>
             </div>
             <div class="legalitas-table-scroll" tabindex="0" role="region" aria-label="Daftar legalitas tenaga kesehatan, gulir pada area tabel">
@@ -14130,6 +14130,25 @@ function legalitasRenderKpis(rows) {
       '</span><strong>' + c[1] + '</strong><small>' + legalitasEscape(c[2]) + '</small></article>';
   }).join('');
 }
+function legalitasUiSortText(value) {
+  return String(value == null ? '' : value)
+    .normalize('NFKC')
+    .replace(/[\s\u00A0]+/g, ' ')
+    .trim();
+}
+function legalitasCompareUiRecords(a, b) {
+  var compared = legalitasUiSortText(a.jabatan).localeCompare(
+    legalitasUiSortText(b.jabatan), 'id', { sensitivity: 'base', numeric: true }
+  );
+  if (compared) return compared;
+  compared = legalitasUiSortText(a.unit).localeCompare(
+    legalitasUiSortText(b.unit), 'id', { sensitivity: 'base', numeric: true }
+  );
+  if (compared) return compared;
+  return legalitasUiSortText(a.nama).localeCompare(
+    legalitasUiSortText(b.nama), 'id', { sensitivity: 'base', numeric: true }
+  );
+}
 function legalitasGroupLabel(r, mode) {
   if (mode === 'unit') return r.unit || 'Unit belum ditentukan';
   if (mode === 'jabatan') return r.jabatan || 'Profesi belum ditentukan';
@@ -14212,7 +14231,9 @@ function legalitasRenderRecap(rows) {
   }
 }
 function renderLegalitasDashboard() {
-  var rows = getLegalitasFilteredRecords();
+  var rows = getLegalitasFilteredRecords().slice().sort(function(a, b) {
+    return legalitasCompareUiRecords(a, b);
+  });
   legalitasFilteredRecords = rows;
   legalitasRenderKpis(rows);
 
@@ -14233,8 +14254,12 @@ function renderLegalitasDashboard() {
     groups[key].push(r);
   });
 
-  var htmlGroups = Object.keys(groups).sort((a,b)=>a.localeCompare(b,'id'))
-    .map(key => legalitasRenderTableGroup(key, groups[key], mode)).join('');
+  var htmlGroups = Object.keys(groups).sort(function(a, b) {
+    return a.localeCompare(b, 'id', { sensitivity: 'base', numeric: true });
+  }).map(function(key) {
+    return legalitasRenderTableGroup(key, groups[key], mode);
+  }).join('');
+
   var table = document.getElementById('legalitasGroupedTables');
   if (table) table.innerHTML = htmlGroups || '<div class="legalitas-empty">Tidak ada data yang sesuai dengan filter.</div>';
 
