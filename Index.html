@@ -9286,6 +9286,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
                         <input id="phkNIK" required placeholder="Masukkan NIK" autocomplete="off">
                         <button type="button" class="btn" onclick="phkLookupEmployee()">Cari</button>
                       </div>
+                      <small>Pencarian otomatis terhubung ke Master Data Karyawan RSAB. Jabatan, tanggal masuk, dan komponen upah hanya terisi jika kolom tersebut tersedia di database.</small>
                     </div>
                     <div class="phk-field"><label for="phkNama">Nama Karyawan *</label><input id="phkNama" required placeholder="Nama lengkap"></div>
                     <div class="phk-field"><label for="phkJabatan">Jabatan *</label><input id="phkJabatan" required placeholder="Jabatan karyawan"></div>
@@ -15032,26 +15033,68 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function phkLookupEmployee() {
-      const nik=(document.getElementById('phkNIK')||{}).value||'';
-      if(!nik.trim()){showBanner('Masukkan NIK untuk mencari data pegawai.','error');return;}
+      const nikEl = document.getElementById('phkNIK');
+      const nik = (nikEl || {}).value || '';
+      if (!nik.trim()) {
+        showBanner('Masukkan NIK terlebih dahulu untuk mencari pada Master Data Karyawan.','error');
+        return;
+      }
+
+      const button = nikEl && nikEl.parentElement
+        ? nikEl.parentElement.querySelector('button')
+        : null;
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Cari...';
+      }
+
       google.script.run
-        .withSuccessHandler(function(res){
-          if(res&&res.found){
-            document.getElementById('phkNama').value=res.nama||'';
-            document.getElementById('phkJabatan').value=res.jabatan||'';
-            document.getElementById('phkUnit').value=res.unit||'';
-            if(res.tanggalMasuk){
-              const d=String(res.tanggalMasuk).match(/^\d{4}-\d{2}-\d{2}$/) ? String(res.tanggalMasuk) : '';
-              if(d)document.getElementById('phkTanggalMasuk').value=d;
+        .withSuccessHandler(function(res) {
+          if (button) {
+            button.disabled = false;
+            button.textContent = 'Cari';
+          }
+
+          if (res && res.found) {
+            const setIfPresent = function(id, value) {
+              const el = document.getElementById(id);
+              if (el && value !== undefined && value !== null && String(value).trim() !== '') {
+                el.value = value;
+              }
+            };
+            setIfPresent('phkNIK', res.nik || nik);
+            setIfPresent('phkNama', res.nama);
+            setIfPresent('phkJabatan', res.jabatan);
+            setIfPresent('phkUnit', res.unit);
+            setIfPresent('phkTanggalMasuk', res.tanggalMasuk);
+            setIfPresent('phkWhatsApp', res.whatsapp);
+
+            if (res.gajiPokok !== '' && res.gajiPokok !== null && res.gajiPokok !== undefined) {
+              setIfPresent('phkGajiPokok', res.gajiPokok);
             }
-            if(res.gajiPokok)document.getElementById('phkGajiPokok').value=String(res.gajiPokok).replace(/[^0-9.]/g,'');
-            if(res.tunjanganTetap)document.getElementById('phkTunjanganMakan').value=String(res.tunjanganTetap).replace(/[^0-9.]/g,'');
-            if(res.whatsapp)document.getElementById('phkWhatsApp').value=res.whatsapp;
+            if (res.tunjanganMakan !== '' && res.tunjanganMakan !== null && res.tunjanganMakan !== undefined) {
+              setIfPresent('phkTunjanganMakan', res.tunjanganMakan);
+            }
+            if (res.tunjanganTransport !== '' && res.tunjanganTransport !== null && res.tunjanganTransport !== undefined) {
+              setIfPresent('phkTunjanganTransport', res.tunjanganTransport);
+            }
+            if (res.tunjanganJabatan !== '' && res.tunjanganJabatan !== null && res.tunjanganJabatan !== undefined) {
+              setIfPresent('phkTunjanganJabatan', res.tunjanganJabatan);
+            }
+
             phkUpdatePreview();
-            showBanner('Data pegawai ditemukan. Periksa kembali tanggal masuk, upah, jabatan, dan unit sebelum mengajukan.','success');
-          }else showBanner((res&&res.message)||'Data pegawai tidak ditemukan. Isi identitas secara manual.','info');
+            showBanner(res.message || 'Data pegawai ditemukan. Periksa kembali identitas dan lengkapi data yang belum tersedia.','success');
+          } else {
+            showBanner((res && res.message) || 'Data pegawai tidak ditemukan. Isi identitas secara manual.','info');
+          }
         })
-        .withFailureHandler(err=>showBanner('Pencarian pegawai gagal: '+(err&&err.message?err.message:String(err)),'error'))
+        .withFailureHandler(function(err) {
+          if (button) {
+            button.disabled = false;
+            button.textContent = 'Cari';
+          }
+          showBanner('Pencarian pegawai gagal: '+(err&&err.message?err.message:String(err)),'error');
+        })
         .getPHKEmployeeByNIK(nik);
     }
 
