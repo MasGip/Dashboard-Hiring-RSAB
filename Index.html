@@ -8322,7 +8322,55 @@
       .legalitas-pagination { width:100%;justify-content:space-between; }
     }
 
-  </style>
+  
+
+    /* RESIGN HERO — restore contrast in Dark Mode while keeping the Light glass style */
+    html[data-theme="dark"] #sectionResignMonitoring .resign-hero {
+      background:
+        radial-gradient(ellipse at 88% 12%, rgba(26,146,151,.20) 0%, rgba(26,146,151,0) 38%),
+        linear-gradient(128deg, rgba(22,39,65,.98) 0%, rgba(17,48,67,.97) 55%, rgba(16,59,73,.96) 100%) !important;
+      border: 1px solid rgba(113,190,190,.24) !important;
+      box-shadow:
+        0 14px 36px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.055) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+      backdrop-filter: blur(18px) saturate(145%) !important;
+    }
+    html[data-theme="dark"] #sectionResignMonitoring .resign-hero h2 {
+      color: #f2f7ff !important;
+      opacity: 1 !important;
+      text-shadow: 0 1px 12px rgba(3,12,27,.18);
+    }
+    html[data-theme="dark"] #sectionResignMonitoring .resign-hero p {
+      color: #b4c4da !important;
+      opacity: 1 !important;
+    }
+    html[data-theme="dark"] #sectionResignMonitoring .resign-eyebrow {
+      color: #73d7c7 !important;
+      opacity: 1 !important;
+    }
+    html[data-theme="dark"] #sectionResignMonitoring .resign-hero-actions .btn {
+      background: rgba(31,49,76,.92) !important;
+      border-color: rgba(145,178,211,.28) !important;
+      color: #e5efff !important;
+    }
+    html[data-theme="dark"] #sectionResignMonitoring .resign-hero-actions .btn.btn-primary {
+      background: linear-gradient(135deg,#137f80,#176c82) !important;
+      border-color: rgba(108,220,205,.38) !important;
+      color: #f4fffd !important;
+    }
+
+    /* Light Mode explicitly retains a bright glass card with dark readable copy. */
+    html[data-theme="light"] #sectionResignMonitoring .resign-hero h2,
+    html:not([data-theme="dark"]) #sectionResignMonitoring .resign-hero h2 {
+      color: #183f43 !important;
+    }
+    html[data-theme="light"] #sectionResignMonitoring .resign-hero p,
+    html:not([data-theme="dark"]) #sectionResignMonitoring .resign-hero p {
+      color: #647a80 !important;
+    }
+
+</style>
 </head>
 <body>
     <div id="abeLoadingIntro" class="abe-loading-intro" role="status" aria-live="polite">
