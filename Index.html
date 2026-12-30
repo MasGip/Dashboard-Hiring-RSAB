@@ -15039,24 +15039,49 @@ document.addEventListener('DOMContentLoaded', function() {
         showBanner('Masukkan NIK terlebih dahulu untuk mencari pada Master Data Karyawan.','error');
         return;
       }
+      if (!(window.google && google.script && google.script.run)) {
+        showBanner('Pencarian hanya tersedia melalui Web App Google Apps Script.','error');
+        return;
+      }
 
       const button = nikEl && nikEl.parentElement
         ? nikEl.parentElement.querySelector('button')
         : null;
-      const startedAt = Date.now();
+      const requestId = (window.phkLookupRequestId || 0) + 1;
+      window.phkLookupRequestId = requestId;
+      let completed = false;
+
       if (button) {
         button.disabled = true;
         button.setAttribute('aria-busy','true');
         button.textContent = 'Mencari…';
       }
 
+      const resetButton = function() {
+        if (button) {
+          button.disabled = false;
+          button.removeAttribute('aria-busy');
+          button.textContent = 'Cari';
+        }
+      };
+
+      // Never leave the button stuck on "Mencari…" indefinitely.
+      const timeoutId = window.setTimeout(function() {
+        if (completed || requestId !== window.phkLookupRequestId) return;
+        completed = true;
+        resetButton();
+        showBanner(
+          'Pencarian melewati batas 12 detik. Periksa izin akses spreadsheet Master Data Karyawan dan pastikan deployment Apps Script sudah diperbarui.',
+          'error'
+        );
+      }, 12000);
+
       google.script.run
         .withSuccessHandler(function(res) {
-          if (button) {
-            button.disabled = false;
-            button.removeAttribute('aria-busy');
-            button.textContent = 'Cari';
-          }
+          if (requestId !== window.phkLookupRequestId) return;
+          completed = true;
+          window.clearTimeout(timeoutId);
+          resetButton();
 
           if (res && res.found) {
             const setIfPresent = function(id, value) {
@@ -15086,24 +15111,26 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             phkUpdatePreview();
-            const elapsed = Number(res.lookupMs || (Date.now() - startedAt));
-            const cacheLabel = res.lookupCacheHit ? ' (cache)' : '';
             showBanner(
-              (res.message || 'Data pegawai ditemukan. Periksa kembali identitas dan lengkapi data yang belum tersedia.') +
-              ' Waktu pencarian: ' + (elapsed / 1000).toFixed(2) + ' detik' + cacheLabel + '.',
+              (res.message || 'Data karyawan berhasil ditemukan.') +
+              ' Waktu: ' + (Number(res.lookupMs || 0) / 1000).toFixed(2) + ' detik' +
+              (res.lookupCacheHit ? ' (cache).' : '.'),
               'success'
             );
           } else {
-            showBanner((res && res.message) || 'Data pegawai tidak ditemukan. Isi identitas secara manual.','info');
+            const msg = res && res.message
+              ? res.message
+              : 'NIK tidak ditemukan. Periksa kembali NIK atau isi data secara manual.';
+            showBanner(msg, res && res.ambiguous ? 'info' : 'error');
           }
         })
         .withFailureHandler(function(err) {
-          if (button) {
-            button.disabled = false;
-            button.removeAttribute('aria-busy');
-            button.textContent = 'Cari';
-          }
-          showBanner('Pencarian pegawai gagal: '+(err&&err.message?err.message:String(err)),'error');
+          if (requestId !== window.phkLookupRequestId) return;
+          completed = true;
+          window.clearTimeout(timeoutId);
+          resetButton();
+          showBanner('Pencarian gagal: ' +
+            (err && err.message ? err.message : String(err)), 'error');
         })
         .getPHKEmployeeByNIK(nik);
     }
