@@ -8520,27 +8520,18 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     .employee-documents-hero p {
       margin:0; color:var(--text-secondary); font-size:13px; line-height:1.6;
     }
-    .employee-documents-open {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      flex:0 0 auto; min-height:42px; padding:0 16px; border-radius:12px;
-      background:var(--primary); color:#fff; text-decoration:none;
-      font-size:12px; font-weight:800;
-    }
-    .employee-documents-notice {
-      margin:0 0 14px; padding:12px 15px; border:1px solid var(--border);
-      border-radius:13px; background:var(--bg-card); color:var(--text-secondary);
-      font-size:12px; line-height:1.6;
-    }
-    .employee-documents-frame-wrap {
-      height:calc(100vh - 250px); min-height:560px; overflow:hidden;
-      border:1px solid var(--border); border-radius:16px; background:var(--bg-card);
-    }
-    #employeeDocumentsSheetFrame { display:block; width:100%; height:100%; border:0; background:#fff; }
-    @media (max-width:760px) {
-      .employee-documents-hero { align-items:stretch; flex-direction:column; padding:17px; }
-      .employee-documents-open { width:100%; }
-      .employee-documents-frame-wrap { height:calc(100vh - 300px); min-height:460px; }
-    }
+    .employee-documents-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+    .employee-doc-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 15px}
+    .employee-doc-type{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--bg-card);color:var(--text-main);cursor:pointer;min-width:0;transition:border-color .18s,background .18s}
+    .employee-doc-type.is-active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--bg-card));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 12%,transparent)}
+    .employee-doc-type-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:12px;background:var(--bg-soft,var(--bg-card));color:var(--primary);font-size:12px;font-weight:900;letter-spacing:.02em}
+    .employee-doc-type strong,.employee-doc-type small{display:block}.employee-doc-type strong{font-size:13px}.employee-doc-type small{margin-top:4px;color:var(--text-muted);font-size:10px;line-height:1.4}.employee-doc-type-check{margin-left:auto;opacity:0;color:var(--primary);font-weight:900}.employee-doc-type.is-active .employee-doc-type-check{opacity:1}
+    .employee-doc-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,.8fr);gap:15px;align-items:start}
+    .employee-doc-form-card,.employee-doc-side-card{min-width:0;padding:20px;border:1px solid var(--border);border-radius:17px;background:var(--bg-card)}
+    .employee-doc-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.employee-doc-step{font-size:9px;font-weight:900;letter-spacing:.13em;color:var(--text-muted)}.employee-doc-card-heading h3{margin:5px 0;font-size:20px;color:var(--text-main)}.employee-doc-card-heading p{margin:0;color:var(--text-muted);font-size:12px}.employee-doc-lock{white-space:nowrap;padding:6px 9px;border-radius:8px;background:rgba(16,145,112,.1);color:#13866c;font-size:10px;font-weight:800}
+    .employee-doc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.employee-doc-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--text-main);font-size:11px;font-weight:750}.employee-doc-field b{color:#d34c5c}.employee-doc-field input,.employee-doc-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input,var(--bg-card));color:var(--text-main);font:inherit;font-size:12px;outline:none}.employee-doc-field input:focus,.employee-doc-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}.employee-doc-field textarea{resize:vertical}.employee-doc-field small{font-size:9px;line-height:1.45;color:var(--text-muted);font-weight:500}.employee-doc-full{grid-column:1/-1}.employee-doc-pb-pkwt,.employee-doc-pb,.employee-doc-ol{display:none}.employee-documents-page[data-doc-type="pb"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="pb"] .employee-doc-pb,.employee-documents-page[data-doc-type="pkwt"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="ol"] .employee-doc-ol{display:flex}.employee-documents-page[data-doc-type="ol"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="ol"] .employee-doc-pb,.employee-documents-page[data-doc-type="pb"] .employee-doc-ol,.employee-documents-page[data-doc-type="pkwt"] .employee-doc-pb{display:none}.employee-doc-allowance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}.employee-doc-allowance>div{padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg-soft,var(--bg-card))}.employee-doc-allowance span,.employee-doc-allowance strong,.employee-doc-allowance small{display:block}.employee-doc-allowance span{font-size:10px;color:var(--text-muted)}.employee-doc-allowance strong{margin:6px 0 3px;font-size:15px;color:var(--text-main)}.employee-doc-allowance small{font-size:9px;color:var(--text-muted)}.employee-doc-gross{border-color:color-mix(in srgb,var(--primary) 35%,var(--border))!important}.employee-doc-gross strong{color:var(--primary)!important}.employee-doc-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.employee-doc-reset,.employee-doc-generate{min-height:42px;padding:0 15px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer}.employee-doc-reset{border:1px solid var(--border);background:transparent;color:var(--text-main)}.employee-doc-generate{border:0;background:var(--primary);color:white}.employee-doc-form-message{margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--bg-soft,var(--bg-card));color:var(--text-muted);font-size:10px;line-height:1.5}.employee-doc-side-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--primary) 10%,var(--bg-card));color:var(--primary);font-size:22px}.employee-doc-side-card h3{margin:12px 0 6px;color:var(--text-main);font-size:15px}.employee-doc-side-card p,.employee-doc-side-card li{color:var(--text-muted);font-size:11px;line-height:1.6}.employee-doc-side-card ul{padding-left:17px}.employee-doc-side-card li{margin:5px 0}.employee-doc-backend-note{display:flex;flex-direction:column;gap:5px;margin-top:16px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft,var(--bg-card))}.employee-doc-backend-note strong{font-size:10px;color:var(--text-main)}.employee-doc-backend-note span{font-size:10px;line-height:1.5;color:var(--text-muted)}
+    @media(max-width:900px){.employee-doc-layout{grid-template-columns:minmax(0,1fr)}.employee-doc-side-card{display:none}}
+    @media(max-width:760px){.employee-documents-hero{align-items:stretch;flex-direction:column;padding:17px}.employee-documents-open{width:100%}.employee-doc-type-grid{grid-template-columns:1fr;gap:8px}.employee-doc-type{padding:11px}.employee-doc-form-card{padding:14px}.employee-doc-card-heading{flex-direction:column}.employee-doc-fields{grid-template-columns:1fr}.employee-doc-full{grid-column:auto}.employee-doc-allowance{grid-template-columns:1fr}.employee-doc-actions{flex-direction:column-reverse}.employee-doc-actions button{width:100%}}
 
 </style>
 </head>
@@ -8983,31 +8974,64 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     <!-- =====================================================================
          TAB 2: STOK BAJU ("Stock Dan Monitoring Baju")
          ===================================================================== -->
-    <!-- ADMINISTRASI KARYAWAN: spreadsheet master OL, PB, dan PKWT -->
+    <!-- ADMINISTRASI KARYAWAN: form generator dokumen, bukan tampilan spreadsheet -->
     <section id="sectionEmployeeDocuments" class="employee-documents-page" style="display:none;" aria-label="Administrasi Karyawan">
       <div class="employee-documents-hero">
         <div>
-          <div class="employee-documents-eyebrow">HUMAN CAPITAL · EMPLOYEE DOCUMENT CONTROL</div>
+          <div class="employee-documents-eyebrow">HUMAN CAPITAL · DOCUMENT GENERATOR</div>
           <h2>Administrasi Karyawan</h2>
-          <p>Database administrasi Offering Letter, Perjanjian Bersama, dan PKWT. Spreadsheet sumber tetap menjadi master data.</p>
+          <p>Buat Offering Letter, Perjanjian Bersama, dan PKWT menggunakan template Word resmi RS Awal Bros.</p>
         </div>
-        <a class="employee-documents-open" href="https://docs.google.com/spreadsheets/d/1oNX88fNrAn6hKwAj1d0hFMw0HcuTa2ESOfD3Uk-CiP8/edit" target="_blank" rel="noopener noreferrer">
-          Buka Spreadsheet <span aria-hidden="true">↗</span>
-        </a>
+        <a class="employee-documents-open" href="https://docs.google.com/spreadsheets/d/1oNX88fNrAn6hKwAj1d0hFMw0HcuTa2ESOfD3Uk-CiP8/edit" target="_blank" rel="noopener noreferrer">Buka Database <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="employee-documents-notice">
-        <strong>Catatan penggunaan:</strong> akses edit mengikuti izin Google Spreadsheet pada akun yang sedang login.
-        Format dan redaksi master OL, PB, serta PKWT tidak diubah oleh halaman ini.
+
+      <div class="employee-doc-type-grid" role="group" aria-label="Pilih jenis dokumen">
+        <button type="button" class="employee-doc-type is-active" data-doc-type="ol" onclick="selectEmployeeDocumentType('ol')">
+          <span class="employee-doc-type-icon">OL</span><span><strong>Offering Letter</strong><small>Penawaran kompensasi karyawan baru</small></span><span class="employee-doc-type-check">✓</span>
+        </button>
+        <button type="button" class="employee-doc-type" data-doc-type="pb" onclick="selectEmployeeDocumentType('pb')">
+          <span class="employee-doc-type-icon">PB</span><span><strong>Perjanjian Bersama</strong><small>Perjanjian kerja sementara</small></span><span class="employee-doc-type-check">✓</span>
+        </button>
+        <button type="button" class="employee-doc-type" data-doc-type="pkwt" onclick="selectEmployeeDocumentType('pkwt')">
+          <span class="employee-doc-type-icon">PK</span><span><strong>PKWT</strong><small>Perjanjian kerja waktu tertentu</small></span><span class="employee-doc-type-check">✓</span>
+        </button>
       </div>
-      <div class="employee-documents-frame-wrap">
-        <iframe
-          id="employeeDocumentsSheetFrame"
-          title="Database Administrasi Karyawan RS Awal Bros"
-          data-src="https://docs.google.com/spreadsheets/d/1oNX88fNrAn6hKwAj1d0hFMw0HcuTa2ESOfD3Uk-CiP8/edit?rm=minimal"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="clipboard-read; clipboard-write"
-        ></iframe>
+
+      <div class="employee-doc-layout">
+        <div class="employee-doc-form-card">
+          <div class="employee-doc-card-heading"><div><span class="employee-doc-step">FORM PENGISIAN</span><h3 id="employeeDocFormTitle">Offering Letter</h3><p id="employeeDocFormDesc">Isi data yang diperlukan untuk membuat Offering Letter.</p></div><span class="employee-doc-lock">Template resmi terkunci</span></div>
+          <form id="employeeDocumentForm" onsubmit="return submitEmployeeDocumentForm(event)">
+            <div class="employee-doc-fields">
+              <label class="employee-doc-field"><span>Nama lengkap <b>*</b></span><input id="edNama" name="nama" autocomplete="name" required placeholder="Nama sesuai identitas"></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>NIK / Nomor Induk Karyawan <b>*</b></span><input id="edNik" name="nik" required placeholder="Masukkan NIK"></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tempat lahir <b>*</b></span><input id="edTempatLahir" name="tempatLahir" required placeholder="Tempat lahir"></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal lahir <b>*</b></span><input id="edTanggalLahir" name="tanggalLahir" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt employee-doc-full"><span>Alamat <b>*</b></span><textarea id="edAlamat" name="alamat" rows="2" required placeholder="Alamat lengkap sesuai identitas"></textarea></label>
+              <label class="employee-doc-field"><span>Departemen / Divisi <b>*</b></span><input id="edDepartemen" name="departemen" required placeholder="Departemen / Divisi"></label>
+              <label class="employee-doc-field"><span>Bagian / Unit</span><input id="edBagian" name="bagian" placeholder="Bagian / Unit"></label>
+              <label class="employee-doc-field"><span>Jabatan / Posisi <b>*</b></span><input id="edJabatan" name="jabatan" required placeholder="Jabatan"></label>
+              <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk orientasi <b>*</b></span><input id="edTanggalOrientasi" name="tanggalOrientasi" type="date" required></label>
+              <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk efektif <b>*</b></span><input id="edTanggalEfektif" name="tanggalEfektif" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal mulai kerja / kontrak <b>*</b></span><input id="edTanggalMulai" name="tanggalMulai" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal berakhir <b>*</b></span><input id="edTanggalAkhir" name="tanggalAkhir" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb"><span>Tanggal dokumen PB <b>*</b></span><input id="edTanggalDokumen" name="tanggalDokumen" type="date" required><small>Tanggal dokumen dipisahkan dari tanggal mulai kerja untuk keperluan administrasi/backdate.</small></label>
+              <label class="employee-doc-field employee-doc-pay"><span>Gaji pokok / Upah (Rp) <b>*</b></span><input id="edGajiPokok" name="gajiPokok" type="number" min="0" step="1" inputmode="numeric" placeholder="Masukkan nominal" required></label>
+            </div>
+            <div class="employee-doc-allowance employee-doc-ol employee-doc-pay-summary">
+              <div><span>Tunjangan makan</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
+              <div><span>Tunjangan transport</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
+              <div class="employee-doc-gross"><span>Total gross per bulan</span><strong id="edTotalGross">Rp0</strong><small>Gaji pokok + tunjangan tetap</small></div>
+            </div>
+            <div class="employee-doc-actions"><button type="reset" class="employee-doc-reset" onclick="window.setTimeout(()=>selectEmployeeDocumentType(window.employeeDocumentType||'ol'),0)">Kosongkan Form</button><button type="submit" class="employee-doc-generate"><span aria-hidden="true">▤</span> Siapkan Dokumen Word</button></div>
+            <div id="employeeDocFormMessage" class="employee-doc-form-message" role="status" aria-live="polite">Pilih jenis dokumen, lalu isi kolom yang ditandai wajib.</div>
+          </form>
+        </div>
+        <aside class="employee-doc-side-card">
+          <div class="employee-doc-side-icon">▤</div><h3>Template Word resmi</h3>
+          <p>Dokumen yang dihasilkan harus menggunakan file master OL, PB, atau PKWT yang sudah ditetapkan RS Awal Bros.</p>
+          <ul><li>Format dan tata letak dipertahankan.</li><li>Redaksi, pasal, dan nomor dokumen tidak ditulis ulang.</li><li>Hanya field data yang diizinkan yang diisi.</li><li>Hasil akhir berupa file Word (.docx) untuk diperiksa dan dicetak.</li></ul>
+          <div class="employee-doc-backend-note"><strong>Integrasi generator</strong><span>Form ini adalah antarmuka input. Pembuatan dan penyimpanan DOCX memerlukan fungsi server-side Google Apps Script yang memetakan data ke tiga template Word master.</span></div>
+        </aside>
       </div>
     </section>
 
@@ -10228,6 +10252,41 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       externalHCSheetLoaded = true;
     }
 
+    // Administrasi Karyawan: field form mengikuti template yang dipilih.
+    window.employeeDocumentType = 'ol';
+    function selectEmployeeDocumentType(type) {
+      const root = document.getElementById('sectionEmployeeDocuments');
+      if (!root) return;
+      window.employeeDocumentType = type;
+      root.dataset.docType = type;
+      document.querySelectorAll('.employee-doc-type').forEach(btn => btn.classList.toggle('is-active', btn.dataset.docType === type));
+      const title = document.getElementById('employeeDocFormTitle');
+      const desc = document.getElementById('employeeDocFormDesc');
+      const labels = {ol:['Offering Letter','Isi data penempatan dan kompensasi calon karyawan.'],pb:['Perjanjian Bersama','Isi identitas karyawan dan periode kerja sementara.'],pkwt:['PKWT','Isi identitas karyawan dan periode kontrak kerja.']};
+      if (title) title.textContent = labels[type][0];
+      if (desc) desc.textContent = labels[type][1];
+      root.querySelectorAll('[required]').forEach(el => { el.required = el.closest('.employee-doc-ol') ? type==='ol' : (el.closest('.employee-doc-pb') ? type==='pb' : (el.closest('.employee-doc-pb-pkwt') ? type!=='ol' : true)); });
+      updateEmployeeDocGross();
+      const msg = document.getElementById('employeeDocFormMessage');
+      if (msg) msg.textContent = 'Form ' + labels[type][0] + ' aktif. Hanya data yang diperlukan untuk dokumen ini yang ditampilkan.';
+    }
+    function updateEmployeeDocGross() {
+      const input = document.getElementById('edGajiPokok');
+      const out = document.getElementById('edTotalGross');
+      if (!input || !out) return;
+      const n = Math.max(0, Number(input.value) || 0) + 800000;
+      out.textContent = 'Rp' + n.toLocaleString('id-ID');
+    }
+    document.addEventListener('input', function(e){ if (e.target && e.target.id==='edGajiPokok') updateEmployeeDocGross(); });
+    function submitEmployeeDocumentForm(event) {
+      event.preventDefault();
+      const form = document.getElementById('employeeDocumentForm');
+      if (!form || !form.reportValidity()) return false;
+      const message = document.getElementById('employeeDocFormMessage');
+      if (message) message.textContent = 'Data sudah lolos pemeriksaan formulir. Generator DOCX belum dapat dijalankan sampai fungsi server-side Google Apps Script dan lokasi tiga template master dihubungkan. Tidak ada dokumen contoh atau template pengganti yang dibuat.';
+      return false;
+    }
+
     function switchTrackingSubView(view) {
       const appShellForSubnav = document.getElementById('appShell');
       if (appShellForSubnav) appShellForSubnav.dataset.mainTab = 'tracking';
@@ -10304,8 +10363,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       replayPortalView(isDocuments ? documentsSection : (isResign ? resignSection : (isMonitoring ? monthlySection : section)));
 
       if (isDocuments) {
-        const frame = document.getElementById('employeeDocumentsSheetFrame');
-        if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+        selectEmployeeDocumentType(window.employeeDocumentType || 'ol');
       } else if (isResign) {
         // Render/read data only after the resign dashboard is visible.
         requestAnimationFrame(function () {
