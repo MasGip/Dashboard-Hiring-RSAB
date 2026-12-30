@@ -9251,7 +9251,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
           </div>
 
           <div class="phk-stat-grid">
-            <div class="phk-stat"><small>Pengajuan Saya</small><strong id="phkStatMine">0</strong></div>
+            <div class="phk-stat"><small>Pengajuan</small><strong id="phkStatMine">0</strong></div>
             <div class="phk-stat"><small>Menunggu Persetujuan</small><strong id="phkStatApproval">0</strong></div>
             <div class="phk-stat"><small>Menunggu Proses HC</small><strong id="phkStatProcess">0</strong></div>
             <div class="phk-stat"><small>Total Kompensasi Saya</small><strong id="phkStatTotal">Rp0</strong></div>
@@ -9261,9 +9261,9 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
 
           <div class="phk-view-tabs">
             <button type="button" class="phk-view-tab active" data-phk-view="create" onclick="switchPHKView('create')">＋ Buat Pengajuan</button>
-            <button type="button" class="phk-view-tab" data-phk-view="mine" onclick="switchPHKView('mine')">▤ Pengajuan Saya <span id="phkMineBadge">0</span></button>
-            <button type="button" class="phk-view-tab" data-phk-view="approval" onclick="switchPHKView('approval')">✓ Persetujuan Saya <span id="phkApprovalBadge">0</span></button>
-            <button type="button" class="phk-view-tab" data-phk-view="process" onclick="switchPHKView('process')">⚙ Proses Saya <span id="phkProcessBadge">0</span></button>
+            <button type="button" class="phk-view-tab" data-phk-view="mine" onclick="switchPHKView('mine')">▤ Pengajuan <span id="phkMineBadge">0</span></button>
+            <button type="button" class="phk-view-tab" data-phk-view="approval" onclick="switchPHKView('approval')">✓ Persetujuan <span id="phkApprovalBadge">0</span></button>
+            <button type="button" class="phk-view-tab" data-phk-view="process" onclick="switchPHKView('process')">⚙ Proses <span id="phkProcessBadge">0</span></button>
           </div>
 
           <div id="phkPaneCreate">
@@ -9358,21 +9358,21 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
 
           <div id="phkPaneMine" style="display:none">
             <div class="phk-data-card">
-              <div class="phk-card-head"><div><h3>Pengajuan Saya</h3><p>Daftar pengajuan kompensasi PHK yang dibuat menggunakan email pemohon.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
+              <div class="phk-card-head"><div><h3>Pengajuan</h3><p>Daftar pengajuan kompensasi PHK yang dibuat menggunakan email pemohon.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
               <div class="phk-table-wrap"><table class="phk-table"><thead><tr><th>ID Pengajuan</th><th>Pekerja</th><th>Jenis PHK</th><th>Total Kompensasi</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="phkMineBody"><tr><td colspan="7" class="phk-empty">Memuat data...</td></tr></tbody></table></div>
             </div>
           </div>
 
           <div id="phkPaneApproval" style="display:none">
             <div class="phk-data-card">
-              <div class="phk-card-head"><div><h3>Persetujuan Saya</h3><p>Antrean yang menunggu persetujuan Kepala Divisi Human Capital.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
+              <div class="phk-card-head"><div><h3>Persetujuan</h3><p>Antrean yang menunggu persetujuan Kepala Divisi Human Capital.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
               <div class="phk-table-wrap"><table class="phk-table"><thead><tr><th>ID Pengajuan</th><th>Pekerja</th><th>Jenis PHK</th><th>Total Kompensasi</th><th>Pemohon</th><th>Aksi</th></tr></thead><tbody id="phkApprovalBody"><tr><td colspan="6" class="phk-empty">Memuat antrean...</td></tr></tbody></table></div>
             </div>
           </div>
 
           <div id="phkPaneProcess" style="display:none">
             <div class="phk-data-card">
-              <div class="phk-card-head"><div><h3>Proses Saya</h3><p>Pengajuan yang sudah disetujui dan menunggu penyelesaian Unit Human Capital.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
+              <div class="phk-card-head"><div><h3>Proses</h3><p>Pengajuan yang sudah disetujui dan menunggu penyelesaian Unit Human Capital.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
               <div class="phk-table-wrap"><table class="phk-table"><thead><tr><th>ID Pengajuan</th><th>Pekerja</th><th>Jenis PHK</th><th>Total Kompensasi</th><th>Disetujui</th><th>Aksi</th></tr></thead><tbody id="phkProcessBody"><tr><td colspan="6" class="phk-empty">Memuat antrean...</td></tr></tbody></table></div>
             </div>
           </div>
