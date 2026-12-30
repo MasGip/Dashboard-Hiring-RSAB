@@ -1522,6 +1522,7 @@
     #monthlyMonitoringSection { display: none; }
     #appShell[data-main-tab="stok"] #trackingSubnav,
     #appShell[data-main-tab="legalitas"] #trackingSubnav,
+    #appShell[data-main-tab="phk"] #trackingSubnav,
     #appShell[data-main-tab="hcdev"] #trackingSubnav { display: none !important; }
     #appShell:not([data-main-tab="hcdev"]) #hcPengembanganSubnav { display:none; }
     #sectionTracking.monitoring-mode > #summaryStrip,
@@ -8371,6 +8372,135 @@
       color: #647a80 !important;
     }
 
+
+
+/* ===== PHK COMPENSATION WORKFLOW ===== */
+.phk-page{min-width:0;padding:0 0 30px}
+.phk-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;margin:0 0 14px;border-radius:19px;background:linear-gradient(112deg,#0e5361 0%,#147f83 54%,#2b547d 100%);color:#f5ffff;border:1px solid rgba(133,225,218,.22);box-shadow:0 14px 34px rgba(7,42,66,.18)}
+.phk-hero-copy{display:flex;align-items:center;gap:14px;min-width:0}
+.phk-hero-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);font-size:22px}
+.phk-eyebrow{font-size:9px;letter-spacing:1.35px;font-weight:900;color:#8de9dc;margin-bottom:4px}
+.phk-hero h2{font-size:22px;line-height:1.2;margin:0 0 5px;color:#fff;font-weight:850}
+.phk-hero p{font-size:11px;line-height:1.5;color:rgba(238,250,255,.82);margin:0}
+.phk-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.phk-hero-actions .btn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);color:#f5ffff}
+.phk-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.phk-stat{padding:13px 15px;border:1px solid rgba(121,166,179,.22);border-radius:14px;background:rgba(255,255,255,.76);box-shadow:0 8px 22px rgba(25,56,78,.05);min-width:0}
+.phk-stat small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.65px;font-weight:800;color:#718497}
+.phk-stat strong{display:block;font-size:22px;font-weight:900;color:#173d4d;margin-top:5px;font-variant-numeric:tabular-nums}
+.phk-view-tabs{display:flex;gap:7px;overflow:auto;padding:4px 2px 12px;margin-bottom:8px}
+.phk-view-tab{border:1px solid rgba(114,152,169,.25);border-radius:10px;background:rgba(255,255,255,.74);color:#5a7183;padding:10px 14px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+.phk-view-tab.active{background:#137f80;border-color:#137f80;color:#fff;box-shadow:0 7px 18px rgba(19,127,128,.2)}
+.phk-view-tab span{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:rgba(0,0,0,.08);font-size:9px}
+.phk-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:14px;align-items:start}
+.phk-card{border:1px solid rgba(116,155,173,.22);border-radius:17px;background:rgba(255,255,255,.84);box-shadow:0 9px 24px rgba(27,55,77,.055);padding:18px;min-width:0}
+.phk-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.phk-card-head h3{font-size:15px;color:#1c4152;margin:0 0 4px;font-weight:850}
+.phk-card-head p{font-size:10px;color:#7b8d9b;margin:0;line-height:1.5}
+.phk-section-label{grid-column:1/-1;font-size:10px;letter-spacing:.75px;font-weight:900;color:#168c86;text-transform:uppercase;border-bottom:1px solid rgba(91,145,157,.2);padding:7px 0 8px;margin-top:5px}
+.phk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px}
+.phk-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.phk-field label{font-size:9px;text-transform:uppercase;letter-spacing:.55px;font-weight:850;color:#60778b}
+.phk-field input,.phk-field select,.phk-field textarea{width:100%;min-width:0;border:1px solid rgba(108,145,166,.28);border-radius:10px;background:#fbfdff;color:#18364b;padding:10px 11px;font-size:12px;outline:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.02)}
+.phk-field input:focus,.phk-field select:focus,.phk-field textarea:focus{border-color:#36a9a1;box-shadow:0 0 0 3px rgba(54,169,161,.12)}
+.phk-field textarea{min-height:76px;resize:vertical}
+.phk-field small{font-size:9px;line-height:1.45;color:#8292a0}
+.phk-field.full{grid-column:1/-1}
+.phk-input-action{display:flex;gap:7px}
+.phk-input-action input{flex:1}
+.phk-input-action .btn{white-space:nowrap;font-size:10px;padding:8px 10px}
+.phk-form-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(116,155,173,.19);margin-top:15px;padding-top:14px}
+.phk-form-footer small{font-size:9px;line-height:1.5;color:#81909c;max-width:500px}
+.phk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.phk-summary-card{position:sticky;top:88px}
+.phk-summary-title{font-size:13px;font-weight:900;color:#1c4152;margin:0 0 12px}
+.phk-summary-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(116,155,173,.15);font-size:10px;color:#64798a}
+.phk-summary-row strong{font-size:11px;color:#24495b;text-align:right;font-variant-numeric:tabular-nums}
+.phk-summary-total{margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(110deg,#147e80,#168ea0);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.phk-summary-total span{font-size:10px;font-weight:900;letter-spacing:.4px}
+.phk-summary-total strong{font-size:19px;font-weight:950;font-variant-numeric:tabular-nums}
+.phk-callout{padding:10px 11px;border-radius:10px;background:#fff7e8;border:1px solid #f2dfbd;color:#825b26;font-size:9px;line-height:1.55;margin-top:12px}
+.phk-approval-flow{display:grid;gap:8px;margin-top:12px}
+.phk-flow-step{display:flex;gap:10px;align-items:flex-start;padding:9px;border:1px solid rgba(116,155,173,.17);border-radius:10px;background:rgba(245,249,252,.78)}
+.phk-flow-dot{width:23px;height:23px;flex:0 0 23px;border-radius:50%;display:grid;place-items:center;background:#e3f5f1;color:#137f80;font-size:10px;font-weight:900}
+.phk-flow-step strong{display:block;font-size:10px;color:#35566b}
+.phk-flow-step small{display:block;font-size:9px;color:#8393a0;line-height:1.4;margin-top:2px}
+.phk-data-card{border:1px solid rgba(116,155,173,.22);border-radius:16px;background:rgba(255,255,255,.84);padding:15px;box-shadow:0 8px 22px rgba(27,55,77,.045)}
+.phk-table-wrap{overflow:auto;border:1px solid rgba(116,155,173,.19);border-radius:11px}
+.phk-table{width:100%;border-collapse:separate;border-spacing:0;min-width:850px;font-size:10px}
+.phk-table th{background:#eef5f7;color:#587183;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.45px;padding:10px;white-space:nowrap}
+.phk-table td{padding:10px;border-top:1px solid rgba(116,155,173,.15);color:#476174;vertical-align:middle}
+.phk-table tr:nth-child(even) td{background:rgba(245,249,251,.55)}
+.phk-table strong{color:#23475c}
+.phk-status{display:inline-block;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:850;background:#edf3f7;color:#546e80;white-space:nowrap}
+.phk-status.pending{background:#fff2d9;color:#9b6614}
+.phk-status.approved{background:#e1f5eb;color:#14744e}
+.phk-status.rejected{background:#fde8eb;color:#bb3e55}
+.phk-status.done{background:#dff4f4;color:#087d80}
+.phk-table-actions{display:flex;gap:5px;flex-wrap:wrap}
+.phk-table-actions .btn{font-size:9px;padding:6px 8px}
+.phk-empty{padding:24px;text-align:center;color:#81919e;font-size:11px}
+.phk-config-warning{display:none;padding:10px 12px;border-radius:10px;background:#fff4e2;border:1px solid #f0d9ad;color:#885d1d;font-size:10px;line-height:1.5;margin:0 0 12px}
+.phk-error{font-size:10px;color:#c34e62;min-height:16px}
+.phk-legal-note{font-size:9px;line-height:1.6;color:#788b98;margin-top:9px}
+html[data-theme="dark"] .phk-stat,
+html[data-theme="dark"] .phk-card,
+html[data-theme="dark"] .phk-data-card{background:rgba(20,34,57,.92);border-color:rgba(124,161,205,.22);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+html[data-theme="dark"] .phk-stat small,
+html[data-theme="dark"] .phk-field label,
+html[data-theme="dark"] .phk-card-head p,
+html[data-theme="dark"] .phk-legal-note{color:#9eb0ca}
+html[data-theme="dark"] .phk-stat strong,
+html[data-theme="dark"] .phk-card-head h3,
+html[data-theme="dark"] .phk-summary-title{color:#e6f0ff}
+html[data-theme="dark"] .phk-field input,
+html[data-theme="dark"] .phk-field select,
+html[data-theme="dark"] .phk-field textarea{background:#0f1b30;color:#eaf2ff;border-color:rgba(139,168,210,.25)}
+html[data-theme="dark"] .phk-view-tab{background:rgba(24,41,67,.9);color:#afc1da;border-color:rgba(139,168,210,.22)}
+html[data-theme="dark"] .phk-view-tab.active{background:#147f80;color:#fff;border-color:#147f80}
+html[data-theme="dark"] .phk-summary-row{color:#9eb0ca;border-color:rgba(139,168,210,.14)}
+html[data-theme="dark"] .phk-summary-row strong{color:#edf4ff}
+html[data-theme="dark"] .phk-flow-step{background:rgba(13,27,47,.7);border-color:rgba(139,168,210,.16)}
+html[data-theme="dark"] .phk-flow-step strong{color:#dceaff}
+html[data-theme="dark"] .phk-flow-step small{color:#99abc5}
+html[data-theme="dark"] .phk-table-wrap{border-color:rgba(139,168,210,.17)}
+html[data-theme="dark"] .phk-table th{background:#1b2d4b;color:#b5c8e3}
+html[data-theme="dark"] .phk-table td{color:#c1cfe2;border-color:rgba(139,168,210,.12)}
+html[data-theme="dark"] .phk-table tr:nth-child(even) td{background:rgba(18,32,53,.56)}
+html[data-theme="dark"] .phk-table strong{color:#f0f5ff}
+html[data-theme="dark"] .phk-callout,
+html[data-theme="dark"] .phk-config-warning{background:rgba(104,73,25,.25);border-color:rgba(226,179,89,.25);color:#f3ce8d}
+html[data-theme="dark"] .phk-status.pending{background:rgba(169,117,25,.2);color:#f2cc80}
+html[data-theme="dark"] .phk-status.approved{background:rgba(24,119,80,.22);color:#8ee3b5}
+html[data-theme="dark"] .phk-status.rejected{background:rgba(183,59,79,.2);color:#ff9eac}
+html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8de9df}
+@media(max-width:980px){
+  .phk-layout{grid-template-columns:minmax(0,1fr)}
+  .phk-summary-card{position:static}
+  .phk-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .phk-hero{align-items:flex-start;flex-direction:column;padding:16px}
+  .phk-hero h2{font-size:18px}
+  .phk-fields{grid-template-columns:minmax(0,1fr)}
+  .phk-field.full{grid-column:auto}
+  .phk-stat-grid{gap:7px}
+  .phk-stat{padding:10px}
+  .phk-stat strong{font-size:18px}
+  .phk-card{padding:13px}
+}
+
+
+    .phk-btn-danger {
+      color:#b84256 !important;
+      border-color:rgba(205,84,105,.28) !important;
+      background:rgba(205,84,105,.08) !important;
+    }
+    html[data-theme="dark"] .phk-btn-danger {
+      color:#ff9eaf !important;
+      background:rgba(177,53,78,.16) !important;
+      border-color:rgba(255,130,153,.28) !important;
+    }
 </style>
 </head>
 <body>
@@ -8456,6 +8586,13 @@
             <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"></path><path d="M12 8v8M8 12h8"></path></svg>
           </span>
           <span class="sidebar-link-copy"><strong>Legalitas Kesehatan</strong><small>Monitoring STR &amp; SIP</small></span>
+          <span class="sidebar-link-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="sidebar-link" data-tab="phk" onclick="switchMainTab('phk')" title="Perhitungan Kompensasi PHK" aria-label="Perhitungan Kompensasi PHK">
+          <span class="sidebar-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"></path></svg>
+          </span>
+          <span class="sidebar-link-copy"><strong>Perhitungan PHK</strong><small>Pengajuan &amp; kompensasi</small></span>
           <span class="sidebar-link-arrow" aria-hidden="true">›</span>
         </button>
 </nav>
@@ -9093,6 +9230,150 @@
               <div class="legalitas-empty">Memuat rekap profesi...</div>
             </div>
             <div class="legalitas-recap-footnote" id="legalitasRecapNote"></div>
+          </div>
+        </section>
+
+
+        <section id="sectionPHK" class="phk-page" style="display:none;" aria-label="Perhitungan Kompensasi PHK">
+          <div class="phk-hero">
+            <div class="phk-hero-copy">
+              <div class="phk-hero-icon" aria-hidden="true">▤</div>
+              <div>
+                <div class="phk-eyebrow">HUMAN CAPITAL · EMPLOYMENT COMPLIANCE</div>
+                <h2>Perhitungan Kompensasi PHK</h2>
+                <p>Formulir pengajuan, simulasi hak kompensasi, persetujuan berjenjang, dan dokumen PDF PHK.</p>
+              </div>
+            </div>
+            <div class="phk-hero-actions">
+              <button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button>
+              <button type="button" class="btn" onclick="phkOpenSpreadsheet()">Buka Database ↗</button>
+            </div>
+          </div>
+
+          <div class="phk-stat-grid">
+            <div class="phk-stat"><small>Pengajuan Saya</small><strong id="phkStatMine">0</strong></div>
+            <div class="phk-stat"><small>Menunggu Persetujuan</small><strong id="phkStatApproval">0</strong></div>
+            <div class="phk-stat"><small>Menunggu Proses HC</small><strong id="phkStatProcess">0</strong></div>
+            <div class="phk-stat"><small>Total Kompensasi Saya</small><strong id="phkStatTotal">Rp0</strong></div>
+          </div>
+
+          <div class="phk-config-warning" id="phkConfigWarning"></div>
+
+          <div class="phk-view-tabs">
+            <button type="button" class="phk-view-tab active" data-phk-view="create" onclick="switchPHKView('create')">＋ Buat Pengajuan</button>
+            <button type="button" class="phk-view-tab" data-phk-view="mine" onclick="switchPHKView('mine')">▤ Pengajuan Saya <span id="phkMineBadge">0</span></button>
+            <button type="button" class="phk-view-tab" data-phk-view="approval" onclick="switchPHKView('approval')">✓ Persetujuan Saya <span id="phkApprovalBadge">0</span></button>
+            <button type="button" class="phk-view-tab" data-phk-view="process" onclick="switchPHKView('process')">⚙ Proses Saya <span id="phkProcessBadge">0</span></button>
+          </div>
+
+          <div id="phkPaneCreate">
+            <div class="phk-layout">
+              <div class="phk-card">
+                <div class="phk-card-head">
+                  <div>
+                    <h3>Formulir Perhitungan Kompensasi PHK</h3>
+                    <p>Lengkapi identitas, masa kerja, komponen upah, dan alasan PHK. Perhitungan berubah otomatis saat isian diperbarui.</p>
+                  </div>
+                  <span class="legalitas-data-pill">UU 27/2026</span>
+                </div>
+
+                <form id="phkRequestForm" onsubmit="submitPHKForm(event)">
+                  <div class="phk-fields">
+                    <div class="phk-section-label">Identitas Pekerja</div>
+                    <div class="phk-field">
+                      <label for="phkNIK">NIK *</label>
+                      <div class="phk-input-action">
+                        <input id="phkNIK" required placeholder="Masukkan NIK" autocomplete="off">
+                        <button type="button" class="btn" onclick="phkLookupEmployee()">Cari</button>
+                      </div>
+                    </div>
+                    <div class="phk-field"><label for="phkNama">Nama Karyawan *</label><input id="phkNama" required placeholder="Nama lengkap"></div>
+                    <div class="phk-field"><label for="phkJabatan">Jabatan *</label><input id="phkJabatan" required placeholder="Jabatan karyawan"></div>
+                    <div class="phk-field"><label for="phkUnit">Unit Kerja *</label><input id="phkUnit" required placeholder="Unit/departemen"></div>
+                    <div class="phk-field"><label for="phkTanggalMasuk">Tanggal Masuk *</label><input id="phkTanggalMasuk" type="date" required oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkTanggalPHK">Tanggal PHK *</label><input id="phkTanggalPHK" type="date" required oninput="phkUpdatePreview()"></div>
+
+                    <div class="phk-section-label">Komponen Upah Bulanan</div>
+                    <div class="phk-field"><label for="phkGajiPokok">Gaji Pokok *</label><input id="phkGajiPokok" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkTunjanganMakan">Tunjangan Makan Tetap</label><input id="phkTunjanganMakan" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkTunjanganTransport">Tunjangan Transport Tetap</label><input id="phkTunjanganTransport" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkTunjanganJabatan">Tunjangan Jabatan Tetap</label><input id="phkTunjanganJabatan" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field full"><small>Dasar upah untuk UP/UPMK mengikuti Pasal 234: gaji pokok dan tunjangan tetap. Masukkan hanya komponen tunjangan yang benar-benar bersifat tetap menurut pengaturan upah perusahaan.</small></div>
+
+                    <div class="phk-section-label">Hak Penggantian dan Alasan PHK</div>
+                    <div class="phk-field"><label for="phkSisaCuti">Nilai Penggantian Sisa Cuti (Rp, jika ada)</label><input id="phkSisaCuti" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkOngkosPulang">Ongkos Pulang (jika ada)</label><input id="phkOngkosPulang" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkHakLain">Hak Lain dalam PK/PP/PKB</label><input id="phkHakLain" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkPensionCredit">Kredit Program Pensiun (Rp, verifikasi)</label><input id="phkPensionCredit" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"><small>Isi hanya porsi manfaat yang dapat diperhitungkan menurut Pasal 248 setelah verifikasi Payroll/Legal.</small></div>
+                    <div class="phk-field"><label for="phkAdjustment">Penyesuaian Lain (+/- Rp)</label><input id="phkAdjustment" type="number" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkJenis">Jenis PHK *</label><select id="phkJenis" required onchange="phkUpdatePreview()"><option value="">— Pilih alasan PHK —</option></select><small id="phkJenisHelp">Menentukan faktor pengali UP dan UPMK berdasarkan alasan PHK.</small></div>
+                    <div class="phk-field" id="phkUangPisahField" style="display:none"><label for="phkUangPisahFactor">Faktor Uang Pisah (bulan upah)</label><input id="phkUangPisahFactor" type="number" min="0" step="0.5" value="0" oninput="this.dataset.manual='true';phkUpdatePreview()"><small>Default mengikuti Pengaturan (saat ini 1 bulan). Override hanya setelah diverifikasi terhadap PK/PP/PKB.</small></div>
+                    <div class="phk-field full"><label for="phkKeterangan">Keterangan/Dasar Dokumen Pendukung</label><textarea id="phkKeterangan" placeholder="Catatan HC, nomor surat, dokumen pendukung, atau keterangan lain..."></textarea></div>
+
+                    <div class="phk-section-label">Pemohon dan Pengiriman Dokumen</div>
+                    <div class="phk-field"><label for="phkPemohon">Nama Pemohon *</label><input id="phkPemohon" required placeholder="Nama petugas HC"></div>
+                    <div class="phk-field"><label for="phkEmailPemohon">Email Pemohon *</label><input id="phkEmailPemohon" type="email" required placeholder="nama@awalbros.com"></div>
+                    <div class="phk-field"><label for="phkWhatsApp">Nomor WhatsApp Penerima</label><input id="phkWhatsApp" type="tel" placeholder="08xxxxxxxxxx"><small>Nomor untuk menyiapkan pesan WhatsApp setelah PDF tersedia.</small></div>
+                  </div>
+                  <div class="phk-form-footer">
+                    <small>* Wajib diisi. Tanggal pengajuan tercatat otomatis. Hasil merupakan simulasi internal dan perlu diverifikasi HC sebelum digunakan.</small>
+                    <div class="phk-actions">
+                      <button type="reset" class="btn" onclick="setTimeout(phkUpdatePreview,50)">Reset</button>
+                      <button type="submit" class="btn btn-primary" id="phkSubmitButton">➤ Kirim Pengajuan</button>
+                    </div>
+                  </div>
+                  <div class="phk-error" id="phkFormError"></div>
+                </form>
+              </div>
+
+              <aside>
+                <div class="phk-card phk-summary-card">
+                  <h3 class="phk-summary-title">Perhitungan Kompensasi</h3>
+                  <div class="phk-summary-row"><span>Masa Kerja</span><strong id="phkPreviewTenure">—</strong></div>
+                  <div class="phk-summary-row"><span>Upah / bulan</span><strong id="phkPreviewWage">Rp0</strong></div>
+                  <div class="phk-summary-row"><span>Dasar UP</span><strong id="phkPreviewUPFactor">—</strong></div>
+                  <div class="phk-summary-row"><span>Dasar UPMK</span><strong id="phkPreviewUPMKFactor">—</strong></div>
+                  <div class="phk-summary-row"><span>Uang Pesangon (UP)</span><strong id="phkPreviewUP">Rp0</strong></div>
+                  <div class="phk-summary-row"><span>Uang Penghargaan Masa Kerja (UPMK)</span><strong id="phkPreviewUPMK">Rp0</strong></div>
+                  <div class="phk-summary-row"><span>Uang Penggantian Hak (UPH)</span><strong id="phkPreviewUPH">Rp0</strong></div>
+                  <div class="phk-summary-row"><span>Uang Pisah</span><strong id="phkPreviewUangPisah">Rp0</strong></div>
+                  <div class="phk-summary-row"><span>Kredit Program Pensiun</span><strong id="phkPreviewPension">Rp0</strong></div>
+                  <div class="phk-summary-row"><span>Penyesuaian Lain</span><strong id="phkPreviewAdjustment">Rp0</strong></div>
+                  <div class="phk-summary-total"><span>TOTAL KOMPENSASI</span><strong id="phkPreviewTotal">Rp0</strong></div>
+                  <div class="phk-callout">Pratinjau ini akan dihitung ulang di server saat pengajuan dikirim. Untuk uang pisah, pastikan faktor mengikuti PK/PP/PKB; Pasal 233 ayat (2) mengatur minimum satu bulan upah apabila perusahaan tidak mengatur besarannya.</div>
+                  <p class="phk-legal-note">Dasar: UU No. 27 Tahun 2026 Pasal 232–249. Komponen upah dan faktor pengali perlu diperiksa sesuai alasan PHK serta dokumen hubungan kerja yang berlaku.</p>
+                </div>
+                <div class="phk-card" style="margin-top:12px">
+                  <h3 class="phk-summary-title">Alur Approval Berjenjang</h3>
+                  <div class="phk-approval-flow">
+                    <div class="phk-flow-step"><span class="phk-flow-dot">1</span><div><strong>Kepala Divisi Human Capital</strong><small>Memeriksa dan menyetujui pengajuan.</small></div></div>
+                    <div class="phk-flow-step"><span class="phk-flow-dot">2</span><div><strong>Unit Human Capital</strong><small>Memproses dokumen dan menandai penyelesaian.</small></div></div>
+                  </div>
+                  <p class="phk-legal-note">Email approver diatur pada Approval_Routing!E6 dan email petugas proses pada Approval_Routing!E7 di Master Database PHK RSAB.</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div id="phkPaneMine" style="display:none">
+            <div class="phk-data-card">
+              <div class="phk-card-head"><div><h3>Pengajuan Saya</h3><p>Daftar pengajuan kompensasi PHK yang dibuat menggunakan email pemohon.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
+              <div class="phk-table-wrap"><table class="phk-table"><thead><tr><th>ID Pengajuan</th><th>Pekerja</th><th>Jenis PHK</th><th>Total Kompensasi</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="phkMineBody"><tr><td colspan="7" class="phk-empty">Memuat data...</td></tr></tbody></table></div>
+            </div>
+          </div>
+
+          <div id="phkPaneApproval" style="display:none">
+            <div class="phk-data-card">
+              <div class="phk-card-head"><div><h3>Persetujuan Saya</h3><p>Antrean yang menunggu persetujuan Kepala Divisi Human Capital.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
+              <div class="phk-table-wrap"><table class="phk-table"><thead><tr><th>ID Pengajuan</th><th>Pekerja</th><th>Jenis PHK</th><th>Total Kompensasi</th><th>Pemohon</th><th>Aksi</th></tr></thead><tbody id="phkApprovalBody"><tr><td colspan="6" class="phk-empty">Memuat antrean...</td></tr></tbody></table></div>
+            </div>
+          </div>
+
+          <div id="phkPaneProcess" style="display:none">
+            <div class="phk-data-card">
+              <div class="phk-card-head"><div><h3>Proses Saya</h3><p>Pengajuan yang sudah disetujui dan menunggu penyelesaian Unit Human Capital.</p></div><button type="button" class="btn" onclick="loadPHKPortalData()">↻ Muat Ulang</button></div>
+              <div class="phk-table-wrap"><table class="phk-table"><thead><tr><th>ID Pengajuan</th><th>Pekerja</th><th>Jenis PHK</th><th>Total Kompensasi</th><th>Disetujui</th><th>Aksi</th></tr></thead><tbody id="phkProcessBody"><tr><td colspan="6" class="phk-empty">Memuat antrean...</td></tr></tbody></table></div>
+            </div>
           </div>
         </section>
 
@@ -9781,6 +10062,7 @@
       const isTracking = tab === 'tracking';
       const isStock = tab === 'stok';
       const isLegalitas = tab === 'legalitas';
+      const isPHK = tab === 'phk';
 
       // Submenu Tracking Hiring hanya terbuka pada modul Tracking Hiring.
       const trackingParentButton = document.querySelector('.sidebar-link[data-tab="tracking"]');
@@ -9792,11 +10074,13 @@
       const stockSection = document.getElementById('sectionStokBaju');
       const resignSection = document.getElementById('sectionResignMonitoring');
       const legalitasSection = document.getElementById('sectionLegalitasKesehatan');
+      const phkSection = document.getElementById('sectionPHK');
 
       if (trackingSection) trackingSection.style.display = isTracking ? 'block' : 'none';
       if (stockSection) stockSection.style.display = isStock ? 'block' : 'none';
       if (resignSection) resignSection.style.display = 'none';
       if (legalitasSection) legalitasSection.style.display = isLegalitas ? 'block' : 'none';
+      if (phkSection) phkSection.style.display = isPHK ? 'block' : 'none';
 
       const toolbarTracking = document.getElementById('toolbarTracking');
       const toolbarStock = document.getElementById('toolbarStock');
@@ -9806,18 +10090,20 @@
       const heading = document.getElementById('pageHeading');
       const subheading = document.getElementById('pageSubheading');
       if (heading) {
-        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : 'Legalitas Kesehatan');
+        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : (isLegalitas ? 'Legalitas Kesehatan' : 'Perhitungan PHK'));
       }
       if (subheading) {
         subheading.textContent = isTracking
           ? 'Kelola proses seleksi dan perjalanan kandidat.'
           : (isStock
             ? 'Pantau ketersediaan, distribusi, dan pergerakan inventaris.'
-            : 'Monitoring kepatuhan STR dan SIP tenaga kesehatan berdasarkan jabatan dan unit kerja.');
+            : (isLegalitas
+              ? 'Monitoring kepatuhan STR dan SIP tenaga kesehatan berdasarkan jabatan dan unit kerja.'
+              : 'Pengajuan, perhitungan kompensasi, persetujuan, dan dokumen PHK.'));
       }
 
       replayNavPulse(document.querySelector(`.sidebar-link[data-tab="${tab}"]`));
-      const activeSection = isTracking ? trackingSection : (isStock ? stockSection : legalitasSection);
+      const activeSection = isTracking ? trackingSection : (isStock ? stockSection : (isLegalitas ? legalitasSection : phkSection));
       replayPortalView(activeSection);
       toggleAppSidebar(false);
 
@@ -9831,6 +10117,10 @@
       } else if (isLegalitas) {
         document.body.classList.remove('monitoring-mode');
         if (typeof loadLegalitasData === 'function') loadLegalitasData(false);
+        if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
+      } else if (isPHK) {
+        document.body.classList.remove('monitoring-mode');
+        if (typeof loadPHKPortalData === 'function') loadPHKPortalData();
         if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
       }
 
@@ -14546,6 +14836,369 @@ function submitLegalitasForm(event) {
 document.addEventListener('DOMContentLoaded', function() {
   if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
 });
+
+
+    // ===== PHK COMPENSATION MODULE =====
+    let PHK_TYPES_UI = [{"id":1,"label":"Penggabungan/peleburan/pengambilalihan/pemisahan — pekerja tidak bersedia melanjutkan","article":"Pasal 236 ayat (1)","up":1,"upmk":1,"uangPisah":false},{"id":2,"label":"Penggabungan/peleburan/pengambilalihan/pemisahan — pemberi kerja tidak bersedia menerima","article":"Pasal 236 ayat (2)","up":2,"upmk":1,"uangPisah":false},{"id":3,"label":"Perusahaan tutup karena rugi terus-menerus selama 2 tahun","article":"Pasal 237","up":1,"upmk":1,"uangPisah":false},{"id":4,"label":"Perusahaan tutup permanen atas keputusan pemilik","article":"Pasal 238","up":1,"upmk":1.5,"uangPisah":false},{"id":5,"label":"Keadaan memaksa (force majeure/kahar)","article":"Pasal 239","up":1,"upmk":1,"uangPisah":false},{"id":6,"label":"Perusahaan dalam keadaan PKPU atau pailit","article":"Pasal 240","up":1,"upmk":1,"uangPisah":false},{"id":7,"label":"Permohonan PHK oleh pekerja karena pelanggaran/perbuatan pemberi kerja","article":"Pasal 241 ayat (1)","up":2,"upmk":1,"uangPisah":false},{"id":8,"label":"Permohonan PHK oleh pekerja, tetapi pemberi kerja terbukti tidak melakukan kesalahan","article":"Pasal 241 ayat (2)","up":0,"upmk":0,"uangPisah":true},{"id":9,"label":"Pekerja mengundurkan diri atas kemauan sendiri dan memenuhi syarat","article":"Pasal 242","up":0,"upmk":0,"uangPisah":true},{"id":10,"label":"Pekerja mangkir 5 hari kerja berturut-turut setelah dipanggil 2 kali secara patut","article":"Pasal 243","up":0,"upmk":0,"uangPisah":true},{"id":11,"label":"Pelanggaran setelah Surat Peringatan 1, 2, dan 3 secara berturut-turut","article":"Pasal 244","up":1,"upmk":1,"uangPisah":false},{"id":12,"label":"Pekerja ditahan 6 bulan dan perbuatannya merugikan perusahaan","article":"Pasal 245 ayat (3)","up":0,"upmk":0,"uangPisah":true},{"id":13,"label":"Pekerja ditahan 6 bulan dan perbuatannya tidak merugikan perusahaan","article":"Pasal 245 ayat (4)","up":0,"upmk":1,"uangPisah":false},{"id":14,"label":"Sakit berkepanjangan/disabilitas akibat kecelakaan kerja melampaui 12 bulan","article":"Pasal 246","up":2,"upmk":2,"uangPisah":false},{"id":15,"label":"Pekerja memasuki usia pensiun","article":"Pasal 247 dan Pasal 248","up":2,"upmk":1,"uangPisah":false},{"id":16,"label":"Pekerja meninggal dunia (dibayarkan kepada ahli waris)","article":"Pasal 249","up":2,"upmk":1,"uangPisah":false}];
+    let phkPortalData = {mine:[],approvals:[],processes:[],types:[]};
+    let phkCurrentView = 'create';
+
+    function phkCurrency(value) {
+      return 'Rp' + Number(value || 0).toLocaleString('id-ID');
+    }
+    function phkInputNumber(id) {
+      const el = document.getElementById(id);
+      return el ? Math.max(0, Number(el.value || 0) || 0) : 0;
+    }
+    function phkDateFromInput(id) {
+      const value = (document.getElementById(id) || {}).value || '';
+      if (!value) return null;
+      const m = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? new Date(Number(m[1]), Number(m[2])-1, Number(m[3])) : null;
+    }
+    function phkTenureUi(start, end) {
+      if (!start || !end || end < start) return null;
+      let y=end.getFullYear()-start.getFullYear();
+      let m=end.getMonth()-start.getMonth();
+      let d=end.getDate()-start.getDate();
+      if (d<0) { m--; d += new Date(end.getFullYear(),end.getMonth(),0).getDate(); }
+      if (m<0) { y--; m+=12; }
+      return {years:y,months:m,days:d,text:y+' tahun '+m+' bulan '+d+' hari'};
+    }
+    function phkBaseUP(years) { return years>=8 ? 9 : years+1; }
+    function phkBaseUPMK(years) {
+      if(years>=24)return 10;if(years>=21)return 8;if(years>=18)return 7;
+      if(years>=15)return 6;if(years>=12)return 5;if(years>=9)return 4;
+      if(years>=6)return 3;if(years>=3)return 2;return 0;
+    }
+    function phkSuggestedSeparation(years) {
+      // Default mengikuti Pengaturan!B9. Backend tetap memvalidasi nilai final.
+      return 1;
+    }
+    function phkPopulateTypes() {
+      const select=document.getElementById('phkJenis');
+      if(!select || select.options.length>1)return;
+      PHK_TYPES_UI.forEach(t=>{
+        const option=document.createElement('option');
+        option.value=t.id;
+        option.textContent=t.id+'. '+t.label+' — '+t.article;
+        select.appendChild(option);
+      });
+    }
+    function phkUpdatePreview() {
+      const start=phkDateFromInput('phkTanggalMasuk');
+      const end=phkDateFromInput('phkTanggalPHK');
+      const tenure=phkTenureUi(start,end);
+      const type=PHK_TYPES_UI.find(t=>t.id===Number((document.getElementById('phkJenis')||{}).value));
+      const salary=phkInputNumber('phkGajiPokok');
+      const meal=phkInputNumber('phkTunjanganMakan');
+      const transport=phkInputNumber('phkTunjanganTransport');
+      const pos=phkInputNumber('phkTunjanganJabatan');
+      const wage=salary+meal+transport+pos;
+      const upMonths=tenure?phkBaseUP(tenure.years):0;
+      const upmkMonths=tenure?phkBaseUPMK(tenure.years):0;
+      const upFactor=type?type.up:0;
+      const upmkFactor=type?type.upmk:0;
+      const up= Math.round(wage*upMonths*upFactor);
+      const upmk=Math.round(wage*upmkMonths*upmkFactor);
+      const uph=phkInputNumber('phkSisaCuti')+phkInputNumber('phkOngkosPulang')+phkInputNumber('phkHakLain');
+      const pensionCredit=phkInputNumber('phkPensionCredit');
+      const adjustment=Number((document.getElementById('phkAdjustment')||{}).value||0)||0;
+      const factorInput=document.getElementById('phkUangPisahFactor');
+      const usePisah=Boolean(type && type.uangPisah);
+      const pisahField=document.getElementById('phkUangPisahField');
+      if(pisahField)pisahField.style.display=usePisah?'flex':'none';
+      let pisahFactor=0;
+      if(usePisah) {
+        if(factorInput && factorInput.dataset.manual==='true') pisahFactor=Math.max(0,Number(factorInput.value||0)||0);
+        else if(tenure) pisahFactor=phkSuggestedSeparation(tenure.years);
+        if(factorInput && factorInput.dataset.manual!=='true') factorInput.value=String(pisahFactor);
+      } else if(factorInput) {
+        factorInput.value='0';factorInput.dataset.manual='false';
+      }
+      const pisah=Math.round(wage*pisahFactor);
+      const total=up+upmk+uph+pisah-pensionCredit+adjustment;
+      const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      set('phkPreviewTenure',tenure?tenure.text:'—');
+      set('phkPreviewWage',phkCurrency(wage));
+      set('phkPreviewUPFactor',type?(upMonths+' bulan × '+upFactor+'×'):'—');
+      set('phkPreviewUPMKFactor',type?(upmkMonths+' bulan × '+upmkFactor+'×'):'—');
+      set('phkPreviewUP',phkCurrency(up));
+      set('phkPreviewUPMK',phkCurrency(upmk));
+      set('phkPreviewUPH',phkCurrency(uph));
+      set('phkPreviewUangPisah',phkCurrency(pisah));
+      set('phkPreviewPension',phkCurrency(pensionCredit));
+      set('phkPreviewAdjustment',phkCurrency(adjustment));
+      set('phkPreviewTotal',phkCurrency(total));
+      const help=document.getElementById('phkJenisHelp');
+      if(help) help.textContent=type?(type.article+' · Faktor UP '+type.up+'× · UPMK '+type.upmk+'×'+(type.uangPisah?' · Uang Pisah':'')+'.'):'Menentukan faktor pengali UP dan UPMK berdasarkan alasan PHK.';
+    }
+
+    function switchPHKView(view) {
+      phkCurrentView=view;
+      ['create','mine','approval','process'].forEach(name=>{
+        const pane=document.getElementById('phkPane'+name.charAt(0).toUpperCase()+name.slice(1));
+        const tab=document.querySelector('[data-phk-view="'+name+'"]');
+        if(pane)pane.style.display=name===view?'block':'none';
+        if(tab)tab.classList.toggle('active',name===view);
+      });
+      if(view!=='create') renderPHKPortalData();
+      if(window.refreshPortalInteractions)requestAnimationFrame(window.refreshPortalInteractions);
+    }
+
+    function loadPHKPortalData() {
+      phkPopulateTypes();
+      phkUpdatePreview();
+      if(!(window.google&&google.script&&google.script.run)) {
+        showBanner('Modul PHK harus dibuka melalui Google Apps Script Web App.','error');
+        return;
+      }
+      google.script.run
+        .withSuccessHandler(function(data){
+          phkPortalData=data||{mine:[],approvals:[],processes:[]};
+          if(Array.isArray(phkPortalData.types) && phkPortalData.types.length) {
+            PHK_TYPES_UI = phkPortalData.types.map(t => ({
+              id:Number(t.id), label:String(t.label||''), article:String(t.article||''),
+              up:Number(t.up||0), upmk:Number(t.upmk||0), uph:Number(t.uph==null?1:t.uph),
+              uangPisah:Boolean(t.uangPisah)
+            }));
+            const typeSelect=document.getElementById('phkJenis');
+            if(typeSelect){ typeSelect.innerHTML='<option value="">— Pilih alasan PHK —</option>'; }
+            phkPopulateTypes();
+          }
+          const email=document.getElementById('phkEmailPemohon');
+          if(email&&!email.value&&phkPortalData.currentUserEmail)email.value=phkPortalData.currentUserEmail;
+          renderPHKPortalData();
+          const warn=document.getElementById('phkConfigWarning');
+          if(warn) {
+            if(phkPortalData.roleSetupMissing) {
+              warn.style.display='block';
+              warn.textContent='Pengajuan dapat dibuat, tetapi antrean persetujuan belum aktif. Isi Email Kepala Divisi HC pada Approval_Routing!E6 dan Email Unit HC pada Approval_Routing!E7.';
+            } else {warn.style.display='none';warn.textContent='';}
+          }
+          if(window.refreshPortalInteractions)requestAnimationFrame(window.refreshPortalInteractions);
+        })
+        .withFailureHandler(err=>showBanner('Gagal memuat modul PHK: '+(err&&err.message?err.message:String(err)),'error'))
+        .getPHKPortalData();
+    }
+
+    function phkStatusPill(status) {
+      const cls=status==='SELESAI'?'done':(status==='DITOLAK'?'rejected':(status==='MENUNGGU_PERSETUJUAN'||status==='MENUNGGU_PROSES_HC'?'pending':''));
+      const label={
+        MENUNGGU_PERSETUJUAN:'Menunggu Persetujuan',
+        MENUNGGU_PROSES_HC:'Menunggu Proses HC',
+        DITOLAK:'Ditolak',
+        SELESAI:'Selesai',
+        DIBATALKAN:'Dibatalkan'
+      }[status]||status||'—';
+      return '<span class="phk-status '+cls+'">'+escapeHtml(label)+'</span>';
+    }
+    function renderPHKPortalData() {
+      const data=phkPortalData||{};
+      const mine=data.mine||[], approvals=data.approvals||[], processes=data.processes||[];
+      const total=mine.reduce((sum,r)=>sum+Number(r.total||0),0);
+      const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      set('phkStatMine',mine.length);set('phkStatApproval',approvals.length);set('phkStatProcess',processes.length);
+      set('phkStatTotal',phkCurrency(total));
+      set('phkMineBadge',mine.length);set('phkApprovalBadge',approvals.length);set('phkProcessBadge',processes.length);
+      const mineBody=document.getElementById('phkMineBody');
+      if(mineBody)mineBody.innerHTML=mine.length?mine.map(r=>'<tr>'+
+        '<td><strong>'+escapeHtml(r.id)+'</strong></td>'+
+        '<td>'+escapeHtml(r.nama)+'<br><small>'+escapeHtml(r.nik)+' · '+escapeHtml(r.unit)+'</small></td>'+
+        '<td>'+escapeHtml(r.jenisPHK)+'<br><small>'+escapeHtml(r.dasarPasal)+'</small></td>'+
+        '<td><strong>'+phkCurrency(r.total)+'</strong></td><td>'+phkStatusPill(r.status)+'</td>'+
+        '<td>'+escapeHtml(r.createdAt||'—')+'</td>'+
+        '<td><div class="phk-table-actions"><button class="btn" onclick="phkOpenPdf(\''+escapeAttr(r.id)+'\')">PDF</button>'+
+        '<button class="btn" onclick="phkPrepareWhatsApp(\''+escapeAttr(r.id)+'\')">WhatsApp</button>'+
+        (r.status==='MENUNGGU_PERSETUJUAN'?'<button class="btn phk-btn-danger" onclick="phkCancel(\''+escapeAttr(r.id)+'\')">Batalkan</button>':'')+
+        '</div></td></tr>'
+      ).join(''):'<tr><td colspan="7" class="phk-empty">Belum ada pengajuan yang dibuat oleh akun ini.</td></tr>';
+
+      const approvalBody=document.getElementById('phkApprovalBody');
+      if(approvalBody)approvalBody.innerHTML=approvals.length?approvals.map(r=>'<tr>'+
+        '<td><strong>'+escapeHtml(r.id)+'</strong></td><td>'+escapeHtml(r.nama)+'<br><small>'+escapeHtml(r.nik)+'</small></td>'+
+        '<td>'+escapeHtml(r.jenisPHK)+'<br><small>'+escapeHtml(r.dasarPasal)+'</small></td>'+
+        '<td><strong>'+phkCurrency(r.total)+'</strong></td><td>'+escapeHtml(r.requester||'—')+'</td>'+
+        '<td><div class="phk-table-actions"><button class="btn btn-primary" onclick="phkApprove(\''+escapeAttr(r.id)+'\')">Setujui</button><button class="btn" onclick="phkReject(\''+escapeAttr(r.id)+'\')">Tolak</button><button class="btn" onclick="phkOpenPdf(\''+escapeAttr(r.id)+'\')">PDF</button></div></td></tr>'
+      ).join(''):'<tr><td colspan="6" class="phk-empty">Tidak ada pengajuan yang menunggu persetujuan pada akun ini.</td></tr>';
+
+      const processBody=document.getElementById('phkProcessBody');
+      if(processBody)processBody.innerHTML=processes.length?processes.map(r=>'<tr>'+
+        '<td><strong>'+escapeHtml(r.id)+'</strong></td><td>'+escapeHtml(r.nama)+'<br><small>'+escapeHtml(r.nik)+'</small></td>'+
+        '<td>'+escapeHtml(r.jenisPHK)+'</td><td><strong>'+phkCurrency(r.total)+'</strong></td>'+
+        '<td>'+escapeHtml(r.approverEmail||'—')+'</td>'+
+        '<td><div class="phk-table-actions"><button class="btn btn-primary" onclick="phkComplete(\''+escapeAttr(r.id)+'\')">Tandai Selesai</button><button class="btn" onclick="phkOpenPdf(\''+escapeAttr(r.id)+'\')">PDF</button></div></td></tr>'
+      ).join(''):'<tr><td colspan="6" class="phk-empty">Tidak ada pengajuan yang menunggu proses HC pada akun ini.</td></tr>';
+    }
+
+    function phkLookupEmployee() {
+      const nik=(document.getElementById('phkNIK')||{}).value||'';
+      if(!nik.trim()){showBanner('Masukkan NIK untuk mencari data pegawai.','error');return;}
+      google.script.run
+        .withSuccessHandler(function(res){
+          if(res&&res.found){
+            document.getElementById('phkNama').value=res.nama||'';
+            document.getElementById('phkJabatan').value=res.jabatan||'';
+            document.getElementById('phkUnit').value=res.unit||'';
+            if(res.tanggalMasuk){
+              const d=String(res.tanggalMasuk).match(/^\d{4}-\d{2}-\d{2}$/) ? String(res.tanggalMasuk) : '';
+              if(d)document.getElementById('phkTanggalMasuk').value=d;
+            }
+            if(res.gajiPokok)document.getElementById('phkGajiPokok').value=String(res.gajiPokok).replace(/[^0-9.]/g,'');
+            if(res.tunjanganTetap)document.getElementById('phkTunjanganMakan').value=String(res.tunjanganTetap).replace(/[^0-9.]/g,'');
+            if(res.whatsapp)document.getElementById('phkWhatsApp').value=res.whatsapp;
+            phkUpdatePreview();
+            showBanner('Data pegawai ditemukan. Periksa kembali tanggal masuk, upah, jabatan, dan unit sebelum mengajukan.','success');
+          }else showBanner((res&&res.message)||'Data pegawai tidak ditemukan. Isi identitas secara manual.','info');
+        })
+        .withFailureHandler(err=>showBanner('Pencarian pegawai gagal: '+(err&&err.message?err.message:String(err)),'error'))
+        .getPHKEmployeeByNIK(nik);
+    }
+
+    function phkCollectPayload() {
+      return {
+        nik:document.getElementById('phkNIK').value.trim(),
+        nama:document.getElementById('phkNama').value.trim(),
+        jabatan:document.getElementById('phkJabatan').value.trim(),
+        unit:document.getElementById('phkUnit').value.trim(),
+        tanggalMasuk:document.getElementById('phkTanggalMasuk').value,
+        tanggalPHK:document.getElementById('phkTanggalPHK').value,
+        gajiPokok:document.getElementById('phkGajiPokok').value,
+        tunjanganMakan:document.getElementById('phkTunjanganMakan').value,
+        tunjanganTransport:document.getElementById('phkTunjanganTransport').value,
+        tunjanganJabatan:document.getElementById('phkTunjanganJabatan').value,
+        sisaCuti:document.getElementById('phkSisaCuti').value,
+        ongkosPulang:document.getElementById('phkOngkosPulang').value,
+        hakLain:document.getElementById('phkHakLain').value,
+        kreditProgramPensiun:document.getElementById('phkPensionCredit') ? document.getElementById('phkPensionCredit').value : '0',
+        penyesuaianLain:document.getElementById('phkAdjustment') ? document.getElementById('phkAdjustment').value : '0',
+        jenisPHKId:document.getElementById('phkJenis').value,
+        faktorUangPisah:document.getElementById('phkUangPisahFactor').value,
+        whatsapp:document.getElementById('phkWhatsApp').value.trim(),
+        keterangan:document.getElementById('phkKeterangan').value.trim(),
+        namaPemohon:document.getElementById('phkPemohon').value.trim(),
+        emailPemohon:document.getElementById('phkEmailPemohon').value.trim()
+      };
+    }
+
+    function submitPHKForm(event) {
+      if(event)event.preventDefault();
+      phkPopulateTypes();
+      phkUpdatePreview();
+      const form=document.getElementById('phkRequestForm');
+      if(form&&!form.reportValidity())return;
+      const payload=phkCollectPayload();
+      const errEl=document.getElementById('phkFormError');
+      const button=document.getElementById('phkSubmitButton');
+      if(errEl)errEl.textContent='';
+      if(button){button.disabled=true;button.textContent='Mengirim Pengajuan...';}
+      google.script.run
+        .withSuccessHandler(function(res){
+          if(button){button.disabled=false;button.textContent='➤ Kirim Pengajuan';}
+          if(!res||!res.success){if(errEl)errEl.textContent=(res&&res.message)||'Pengajuan gagal disimpan.';return;}
+          showBanner('Pengajuan '+res.requestId+' berhasil disimpan. Status: menunggu persetujuan.','success');
+          if(res.pdfError)showBanner('Pengajuan tersimpan, tetapi PDF belum terbentuk: '+res.pdfError,'error');
+          loadPHKPortalData();
+          switchPHKView('mine');
+        })
+        .withFailureHandler(function(err){
+          if(button){button.disabled=false;button.textContent='➤ Kirim Pengajuan';}
+          if(errEl)errEl.textContent=err&&err.message?err.message:String(err);
+        })
+        .submitPHKRequest(payload);
+    }
+
+    function phkFindRecord(id) {
+      const all=[].concat(phkPortalData.mine||[],phkPortalData.approvals||[],phkPortalData.processes||[]);
+      return all.find(r=>r.id===id);
+    }
+    function phkOpenPdf(id) {
+      const pdfWindow = window.open('about:blank', '_blank');
+      if (!pdfWindow) {
+        showBanner('Pop-up diblokir browser. Izinkan pop-up untuk Portal HRD, lalu klik PDF kembali.', 'error');
+        return;
+      }
+      try {
+        pdfWindow.document.title = 'Menyiapkan PDF formulir PHK...';
+        pdfWindow.document.body.innerHTML =
+          '<p style="font:14px Arial,sans-serif;padding:24px;color:#31465b">Menyiapkan dokumen PDF...</p>';
+      } catch (e) {}
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.url) {
+            pdfWindow.location.replace(res.url);
+          } else {
+            try { pdfWindow.close(); } catch (e) {}
+            showBanner('PDF belum tersedia.', 'error');
+          }
+        })
+        .withFailureHandler(function(err) {
+          try { pdfWindow.close(); } catch (e) {}
+          showBanner('PDF gagal dibuat: ' + (err && err.message ? err.message : String(err)), 'error');
+        })
+        .getPHKDocumentUrl(id);
+    }
+    function phkPrepareWhatsApp(id) {
+      const record=phkFindRecord(id);
+      if(!record){showBanner('Data pengajuan tidak ditemukan. Muat ulang daftar terlebih dahulu.','error');return;}
+      let phone=String(record.whatsapp||'').replace(/\D/g,'');
+      if(!phone)phone=String(prompt('Masukkan nomor WhatsApp penerima (contoh 62812xxxx):')||'').replace(/\D/g,'');
+      if(phone.startsWith('0'))phone='62'+phone.slice(1);
+      if(!phone){showBanner('Nomor WhatsApp belum diisi.','error');return;}
+      const message='Yth. '+record.nama+',\n\nKami dari Human Capital RS Awal Bros menyampaikan dokumen formulir perhitungan kompensasi PHK dengan nomor pengajuan '+record.id+'.\n\nMohon meninjau dokumen PDF yang akan dilampirkan pada pesan ini. Untuk pertanyaan lebih lanjut, silakan menghubungi Human Capital.\n\nTerima kasih.';
+      const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+      window.open(url,'_blank');
+      showBanner('WhatsApp dibuka dengan pesan siap kirim. Unduh PDF dari tombol PDF, lalu lampirkan manual pada chat WhatsApp.','info');
+    }
+function phkCancel(id) {
+      const confirmed = confirm(
+        'Batalkan pengajuan PHK ' + id + '?\n\nPengajuan hanya dapat dibatalkan selama masih menunggu persetujuan.'
+      );
+      if (!confirmed) return;
+      google.script.run
+        .withSuccessHandler(function(res) {
+          showBanner(res.message || 'Pengajuan berhasil dibatalkan.', 'success');
+          loadPHKPortalData();
+        })
+        .withFailureHandler(function(err) {
+          showBanner(err && err.message ? err.message : String(err), 'error');
+        })
+        .cancelPHKRequest(id, 'Dibatalkan oleh pemohon.');
+    }
+
+    function phkApprove(id) {
+      const note=prompt('Catatan persetujuan (opsional):','Disetujui untuk diproses.');
+      if(note===null)return;
+      google.script.run.withSuccessHandler(res=>{
+        showBanner(res.message||'Pengajuan disetujui.','success');loadPHKPortalData();
+      }).withFailureHandler(err=>showBanner(err&&err.message?err.message:String(err),'error'))
+        .approvePHKRequest(id,note);
+    }
+    function phkReject(id) {
+      const note=prompt('Tuliskan alasan penolakan (wajib):','');
+      if(note===null)return;
+      if(!note.trim()){showBanner('Alasan penolakan wajib diisi.','error');return;}
+      google.script.run.withSuccessHandler(res=>{
+        showBanner(res.message||'Pengajuan ditolak.','success');loadPHKPortalData();
+      }).withFailureHandler(err=>showBanner(err&&err.message?err.message:String(err),'error'))
+        .rejectPHKRequest(id,note);
+    }
+    function phkComplete(id) {
+      const note=prompt('Catatan penyelesaian (opsional):','Dokumen dan administrasi telah diproses.');
+      if(note===null)return;
+      google.script.run.withSuccessHandler(res=>{
+        showBanner(res.message||'Pengajuan selesai diproses.','success');loadPHKPortalData();
+      }).withFailureHandler(err=>showBanner(err&&err.message?err.message:String(err),'error'))
+        .completePHKProcessing(id,note);
+    }
+    function phkOpenSpreadsheet() {
+      window.open('https://docs.google.com/spreadsheets/d/16xqP6l2sAZTk7qMUv8pwlzZbc6_c1nE3ahXV2pyA46s/edit','_blank');
+    }
+    document.addEventListener('DOMContentLoaded',function(){
+      phkPopulateTypes();
+      phkUpdatePreview();
+    });
+
 </script>
 
 </body>
