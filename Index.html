@@ -9005,8 +9005,9 @@
               </label>
               <label><span>Kelompokkan</span>
                 <select id="legalitasGroupBy" onchange="onLegalitasFilterChange()">
+                  <option value="unit-jabatan">Unit → Jabatan / Profesi</option>
                   <option value="jabatan-unit">Jabatan / Profesi → Unit</option>
-                  <option value="unit">Unit → Jabatan / Profesi</option>
+                  <option value="unit">Unit saja</option>
                   <option value="jabatan">Jabatan / Profesi saja</option>
                 </select>
               </label>
@@ -9016,7 +9017,7 @@
 
           <div class="legalitas-table-panel">
             <div class="legalitas-table-heading">
-              <div><h3>Daftar Legalitas Tenaga Kesehatan</h3><p>Data dikelompokkan dan diurutkan berdasarkan Jabatan/Profesi → Unit → Nama, mengikuti struktur spreadsheet sumber.</p></div>
+              <div><h3>Daftar Legalitas Tenaga Kesehatan</h3><p>Data dikelompokkan dan diurutkan berdasarkan Unit → Jabatan/Profesi → Nama Karyawan.</p></div>
               <span class="legalitas-data-pill" id="legalitasDataPill">— data</span>
             </div>
             <div class="legalitas-table-scroll" tabindex="0" role="region" aria-label="Daftar legalitas tenaga kesehatan, gulir pada area tabel">
@@ -9036,7 +9037,7 @@
 
           <div class="legalitas-rekap-panel">
             <div class="legalitas-table-heading">
-              <div><h3>Rekap per Jabatan / Profesi</h3><p>Ringkasan dihitung dari dua tab data detail, bukan dari angka rekap yang mungkin belum diperbarui.</p></div>
+              <div><h3>Rekap per Unit / Departemen</h3><p>Ringkasan dikelompokkan menurut unit/departemen, kemudian memperlihatkan jumlah profesi dan status dokumen.</p></div>
               <span class="legalitas-data-pill">REKAP</span>
             </div>
             <div id="legalitasProfessionRecap" class="legalitas-recap-grid">
@@ -13915,15 +13916,7 @@ function addMagnetic() {
         <input type="hidden" id="legalitasEditSheet">
         <input type="hidden" id="legalitasOriginalNik">
         <div class="legalitas-form-grid">
-
-          <label class="legalitas-wide">
-            <span>Ambil data awal dari kandidat berstatus Onboarding (opsional)</span>
-            <select id="legalitasCandidatePicker" onchange="prefillLegalitasCandidate()">
-              <option value="">Pilih kandidat Onboarding...</option>
-            </select>
-          </label>
-
-          <label><span>Tab Spreadsheet</span>
+<label><span>Tab Spreadsheet</span>
             <select id="legalitasFormSheet">
               <option value="STR-SIP AYN">STR-SIP AYN</option>
               <option value="TOL">TOL</option>
@@ -14078,7 +14071,7 @@ function resetLegalitasFilters() {
     if (el) el.value = '';
   });
   var group = document.getElementById('legalitasGroupBy');
-  if (group) group.value = 'jabatan-unit';
+  if (group) group.value = 'unit-jabatan';
   legalitasCurrentPage = 1;
   renderLegalitasDashboard();
 }
@@ -14137,6 +14130,19 @@ function legalitasUiSortText(value) {
     .trim();
 }
 function legalitasCompareUiRecords(a, b) {
+  var compared = legalitasUiSortText(a.unit).localeCompare(
+    legalitasUiSortText(b.unit), 'id', { sensitivity: 'base', numeric: true }
+  );
+  if (compared) return compared;
+  compared = legalitasUiSortText(a.jabatan).localeCompare(
+    legalitasUiSortText(b.jabatan), 'id', { sensitivity: 'base', numeric: true }
+  );
+  if (compared) return compared;
+  return legalitasUiSortText(a.nama).localeCompare(
+    legalitasUiSortText(b.nama), 'id', { sensitivity: 'base', numeric: true }
+  );
+}
+function legalitasCompareUiRecords(a, b) {
   var compared = legalitasUiSortText(a.jabatan).localeCompare(
     legalitasUiSortText(b.jabatan), 'id', { sensitivity: 'base', numeric: true }
   );
@@ -14152,12 +14158,18 @@ function legalitasCompareUiRecords(a, b) {
 function legalitasGroupLabel(r, mode) {
   if (mode === 'unit') return r.unit || 'Unit belum ditentukan';
   if (mode === 'jabatan') return r.jabatan || 'Profesi belum ditentukan';
-  return (r.jabatan || 'Profesi belum ditentukan') + '||' + (r.unit || 'Unit belum ditentukan');
+  if (mode === 'unit-jabatan') {
+    return (r.unit || 'Unit belum ditentukan') + '||' +
+      (r.jabatan || 'Profesi belum ditentukan');
+  }
+  return (r.jabatan || 'Profesi belum ditentukan') + '||' +
+    (r.unit || 'Unit belum ditentukan');
 }
 function legalitasRenderTableGroup(groupLabel, rows, mode) {
-  var title = mode === 'unit' ? groupLabel :
-    (mode === 'jabatan' ? groupLabel : groupLabel.split('||')[0]);
-  var subtitle = mode === 'jabatan-unit' ? groupLabel.split('||')[1] : '';
+  var parts = groupLabel.split('||');
+  var title = (mode === 'unit' || mode === 'jabatan') ? groupLabel : parts[0];
+  var subtitle = (mode === 'unit-jabatan' || mode === 'jabatan-unit') ? parts[1] : '';
+  var subtitleLabel = mode === 'unit-jabatan' ? 'Jabatan / Profesi' : 'Unit';
   var body = rows.map(function(r) {
     return '<tr>' +
       '<td>' + legalitasEscape(r.no) + '</td>' +
@@ -14184,7 +14196,7 @@ function legalitasRenderTableGroup(groupLabel, rows, mode) {
   }).join('');
   return '<div class="legalitas-group-block">' +
     '<div class="legalitas-group-title"><span>' + legalitasEscape(title) +
-    (subtitle ? ' <small>· ' + legalitasEscape(subtitle) + '</small>' : '') +
+    (subtitle ? ' <small>· ' + legalitasEscape(subtitleLabel) + ': ' + legalitasEscape(subtitle) + '</small>' : '') +
     '</span><small>' + rows.length + ' pegawai</small></div>' +
     '<table class="legalitas-table"><thead><tr>' +
     '<th>No.</th><th>NIK</th><th>Nama Karyawan</th><th>Jabatan / Profesi</th><th>Unit</th>' +
@@ -14196,19 +14208,24 @@ function legalitasRenderTableGroup(groupLabel, rows, mode) {
 function legalitasRenderRecap(rows) {
   var map = {};
   rows.forEach(function(r) {
-    var key = r.jabatan || 'Profesi belum ditentukan';
-    if (!map[key]) map[key] = {total:0,strActive:0,sipActive:0,expired:0,missing:0,units:{}};
-    var x = map[key]; x.total++;
+    var key = r.unit || 'Unit belum ditentukan';
+    if (!map[key]) map[key] = {
+      total:0, strActive:0, sipActive:0, expired:0, missing:0, professions:{}
+    };
+    var x = map[key];
+    x.total++;
     if (r.statusSTR === 'Aktif') x.strActive++;
     if (r.statusSIP === 'Aktif') x.sipActive++;
     if (r.statusSTR === 'Expired' || r.statusSIP === 'Expired') x.expired++;
     if (r.statusSTR === 'Belum Ada' || r.statusSIP === 'Belum Ada') x.missing++;
-    x.units[r.unit || 'Unit belum ditentukan'] = true;
+    x.professions[r.jabatan || 'Profesi belum ditentukan'] = true;
   });
-  var list = Object.keys(map).sort((a,b)=>a.localeCompare(b,'id')).map(function(key) {
+  var list = Object.keys(map).sort(function(a,b) {
+    return a.localeCompare(b,'id',{sensitivity:'base',numeric:true});
+  }).map(function(key) {
     var x = map[key];
     return '<div class="legalitas-recap-item"><div><strong>' + legalitasEscape(key) +
-      '</strong><small>' + Object.keys(x.units).length + ' unit · STR aktif ' + x.strActive +
+      '</strong><small>' + Object.keys(x.professions).length + ' profesi · STR aktif ' + x.strActive +
       ' · SIP aktif ' + x.sipActive + ' · Expired ' + x.expired + ' · Belum lengkap ' + x.missing +
       '</small></div><b>' + x.total + '</b></div>';
   }).join('');
@@ -14221,11 +14238,10 @@ function legalitasRenderRecap(rows) {
     var tol = rows.filter(r => r.sheetName === 'TOL').length;
     var recapTotal = Number(legalitasSummary.rekapSheetTotal);
     var hasRecap = legalitasSummary.rekapSheetTotal !== null && legalitasSummary.rekapSheetTotal !== undefined && isFinite(recapTotal);
-    var difference = hasRecap ? Number(legalitasSummary.rekapDifference) : null;
     note.textContent = 'Sumber rincian: STR-SIP AYN (' + ayn + ') dan TOL (' + tol +
-      '). Ringkasan pada dashboard dihitung langsung dari baris detail. ' +
+      '). Ringkasan berdasarkan unit dihitung langsung dari baris detail. ' +
       (hasRecap ? ('Tab REKAP PER PROFESI mencatat total ' + recapTotal +
-        '; periksa konsistensinya karena selisih terhadap seluruh detail sumber adalah ' +
+        '; selisih terhadap seluruh detail sumber adalah ' +
         (Number(legalitasSummary.rekapDifference) >= 0 ? '+' : '') + legalitasSummary.rekapDifference + ' data.') :
         'Tab rekap belum memiliki baris Total yang dapat dibaca.');
   }
@@ -14246,7 +14262,7 @@ function renderLegalitasDashboard() {
   if (legalitasCurrentPage > pageCount) legalitasCurrentPage = pageCount;
   var start = (legalitasCurrentPage - 1) * legalitasPageSize;
   var pageRows = rows.slice(start, start + legalitasPageSize);
-  var mode = (document.getElementById('legalitasGroupBy') || {}).value || 'jabatan-unit';
+  var mode = (document.getElementById('legalitasGroupBy') || {}).value || 'unit-jabatan';
   var groups = {};
   pageRows.forEach(function(r) {
     var key = legalitasGroupLabel(r, mode);
@@ -14294,42 +14310,8 @@ function suggestLegalitasSheet() {
 }
 
 
-function legalitasPopulateCandidatePicker() {
-  var select = document.getElementById('legalitasCandidatePicker');
-  if (!select) return;
-  var current = select.value;
-  var eligible = (typeof candidatesData !== 'undefined' && Array.isArray(candidatesData))
-    ? candidatesData.filter(function(c) {
-        return String(c.tahap || '').toLocaleLowerCase('id-ID').indexOf('onboarding') >= 0;
-      })
-    : [];
-  select.innerHTML = '<option value="">Pilih kandidat Onboarding...</option>' +
-    eligible.map(function(c) {
-      return '<option value="' + Number(c.rowNumber) + '">' +
-        legalitasEscape(c.nama) + ' · ' + legalitasEscape(c.jabatan || c.unit || 'Jabatan belum diisi') +
-        '</option>';
-    }).join('');
-  if (eligible.some(c => String(c.rowNumber) === current)) select.value = current;
-  if (!eligible.length) select.innerHTML = '<option value="">Belum ada kandidat berstatus Onboarding</option>';
-}
-function prefillLegalitasCandidate() {
-  var select = document.getElementById('legalitasCandidatePicker');
-  var row = select ? Number(select.value) : 0;
-  if (!row || typeof candidatesData === 'undefined') return;
-  var c = candidatesData.find(item => Number(item.rowNumber) === row);
-  if (!c) return;
 
-  document.getElementById('legalitasFormName').value = c.nama || '';
-  document.getElementById('legalitasFormProfession').value = c.jabatan || '';
-  document.getElementById('legalitasFormUnit').value = c.unit || c.divisi || '';
-  suggestLegalitasSheet();
 
-  var note = document.getElementById('legalitasFormStatus');
-  if (note) {
-    note.textContent = 'Data nama, jabatan, dan unit diambil dari kandidat Onboarding. NIK, STR, dan SIP tetap perlu dilengkapi.';
-    note.className = '';
-  }
-}
 
 function openLegalitasCreate() {
   var form = document.getElementById('legalitasForm');
@@ -14342,9 +14324,7 @@ function openLegalitasCreate() {
   document.getElementById('legalitasFormHospital').value =
     (legalitasSummary.hospitals && legalitasSummary.hospitals[0]) || 'RSAB A. Yani (AYN)';
   document.getElementById('legalitasFormSheet').value = 'STR-SIP AYN';
-  legalitasPopulateCandidatePicker();
-
-  var strLife = document.getElementById('legalitasFormSTRLife');
+var strLife = document.getElementById('legalitasFormSTRLife');
   if (strLife) strLife.checked = true;
 
   var sipExpiry = document.getElementById('legalitasFormSIPExpiry');
