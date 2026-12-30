@@ -9295,18 +9295,19 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
                     <div class="phk-field"><label for="phkTanggalPHK">Tanggal PHK *</label><input id="phkTanggalPHK" type="date" required oninput="phkUpdatePreview()"></div>
 
                     <div class="phk-section-label">Komponen Upah Bulanan</div>
-                    <div class="phk-field"><label for="phkGajiPokok">Gaji Pokok *</label><input id="phkGajiPokok" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
-                    <div class="phk-field"><label for="phkTunjanganMakan">Tunjangan Makan Tetap</label><input id="phkTunjanganMakan" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
-                    <div class="phk-field"><label for="phkTunjanganTransport">Tunjangan Transport Tetap</label><input id="phkTunjanganTransport" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
-                    <div class="phk-field"><label for="phkTunjanganJabatan">Tunjangan Jabatan Tetap</label><input id="phkTunjanganJabatan" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkGajiPokok">Gaji Pokok *</label><input id="phkGajiPokok" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkTunjanganMakan">Tunjangan Makan Tetap</label><input id="phkTunjanganMakan" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkTunjanganTransport">Tunjangan Transport Tetap</label><input id="phkTunjanganTransport" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkTunjanganJabatan">Tunjangan Jabatan Tetap</label><input id="phkTunjanganJabatan" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
+                    <div class="phk-field full"><small>Nominal otomatis menggunakan pemisah ribuan Indonesia, misalnya 4.150.000. Sistem tetap menghitung dan menyimpan nilainya sebagai angka rupiah.</small></div>
                     <div class="phk-field full"><small>Dasar upah untuk UP/UPMK mengikuti Pasal 234: gaji pokok dan tunjangan tetap. Masukkan hanya komponen tunjangan yang benar-benar bersifat tetap menurut pengaturan upah perusahaan.</small></div>
 
                     <div class="phk-section-label">Hak Penggantian dan Alasan PHK</div>
-                    <div class="phk-field"><label for="phkSisaCuti">Nilai Penggantian Sisa Cuti (Rp, jika ada)</label><input id="phkSisaCuti" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
-                    <div class="phk-field"><label for="phkOngkosPulang">Ongkos Pulang (jika ada)</label><input id="phkOngkosPulang" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
-                    <div class="phk-field"><label for="phkHakLain">Hak Lain dalam PK/PP/PKB</label><input id="phkHakLain" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"></div>
-                    <div class="phk-field"><label for="phkPensionCredit">Kredit Program Pensiun (Rp, verifikasi)</label><input id="phkPensionCredit" type="number" min="0" step="1000" value="0" oninput="phkUpdatePreview()"><small>Isi hanya porsi manfaat yang dapat diperhitungkan menurut Pasal 248 setelah verifikasi Payroll/Legal.</small></div>
-                    <div class="phk-field"><label for="phkAdjustment">Penyesuaian Lain (+/- Rp)</label><input id="phkAdjustment" type="number" step="1000" value="0" oninput="phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkSisaCuti">Nilai Penggantian Sisa Cuti (Rp, jika ada)</label><input id="phkSisaCuti" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkOngkosPulang">Ongkos Pulang (jika ada)</label><input id="phkOngkosPulang" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkHakLain">Hak Lain dalam PK/PP/PKB</label><input id="phkHakLain" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
+                    <div class="phk-field"><label for="phkPensionCredit">Kredit Program Pensiun (Rp, verifikasi)</label><input id="phkPensionCredit" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"><small>Isi hanya porsi manfaat yang dapat diperhitungkan menurut Pasal 248 setelah verifikasi Payroll/Legal.</small></div>
+                    <div class="phk-field"><label for="phkAdjustment">Penyesuaian Lain (+/- Rp)</label><input id="phkAdjustment" type="text" value="0" oninput="phkHandleCurrencyInput(this); phkUpdatePreview()" inputmode="numeric" autocomplete="off" spellcheck="false" data-phk-currency="true" data-allow-negative="true" onblur="phkNormalizeCurrencyInput(this); phkUpdatePreview()"></div>
                     <div class="phk-field"><label for="phkJenis">Jenis PHK *</label><select id="phkJenis" required onchange="phkUpdatePreview()"><option value="">— Pilih alasan PHK —</option></select><small id="phkJenisHelp">Menentukan faktor pengali UP dan UPMK berdasarkan alasan PHK.</small></div>
                     <div class="phk-field" id="phkUangPisahField" style="display:none"><label for="phkUangPisahFactor">Faktor Uang Pisah (bulan upah)</label><input id="phkUangPisahFactor" type="number" min="0" step="0.5" value="0" oninput="this.dataset.manual='true';phkUpdatePreview()"><small>Default mengikuti Pengaturan (saat ini 1 bulan). Override hanya setelah diverifikasi terhadap PK/PP/PKB.</small></div>
                     <div class="phk-field full"><label for="phkKeterangan">Keterangan/Dasar Dokumen Pendukung</label><textarea id="phkKeterangan" placeholder="Catatan HC, nomor surat, dokumen pendukung, atau keterangan lain..."></textarea></div>
@@ -14847,9 +14848,79 @@ document.addEventListener('DOMContentLoaded', function() {
     function phkCurrency(value) {
       return 'Rp' + Number(value || 0).toLocaleString('id-ID');
     }
+    function phkParseNominal(value, allowNegative) {
+      const raw = String(value == null ? '' : value).trim();
+      if (!raw) return 0;
+      const negative = Boolean(allowNegative && /^\s*-/.test(raw));
+      const digits = raw.replace(/\D/g, '');
+      const amount = digits ? Number(digits) : 0;
+      return negative ? -amount : amount;
+    }
+
+    function phkFormatNominal(value, allowNegative) {
+      const amount = Number(value || 0);
+      const safeAmount = isFinite(amount) ? Math.trunc(Math.abs(amount)) : 0;
+      const formatted = safeAmount.toLocaleString('id-ID', {
+        maximumFractionDigits: 0,
+        useGrouping: true
+      });
+      return (allowNegative && amount < 0 ? '-' : '') + formatted;
+    }
+
+    function phkFormatNominalInput(el) {
+      if (!el) return;
+      const allowNegative = el.dataset.allowNegative === 'true';
+      const value = phkParseNominal(el.value, allowNegative);
+      el.value = phkFormatNominal(value, allowNegative);
+    }
+
+    function phkHandleCurrencyInput(el) {
+      if (!el) return;
+      const oldValue = String(el.value || '');
+      const oldCaret = typeof el.selectionStart === 'number' ? el.selectionStart : oldValue.length;
+      const digitsBeforeCaret = oldValue.slice(0, oldCaret).replace(/\D/g, '').length;
+      const allowNegative = el.dataset.allowNegative === 'true';
+      const parsed = phkParseNominal(oldValue, allowNegative);
+      const formatted = phkFormatNominal(parsed, allowNegative);
+      el.value = formatted;
+
+      // Keep the caret close to the same digit while separators are inserted.
+      let newCaret = 0;
+      let seenDigits = 0;
+      while (newCaret < formatted.length && seenDigits < digitsBeforeCaret) {
+        if (/\d/.test(formatted.charAt(newCaret))) seenDigits++;
+        newCaret++;
+      }
+      if (typeof el.setSelectionRange === 'function') {
+        try { el.setSelectionRange(newCaret, newCaret); } catch (ignoreSelection) {}
+      }
+    }
+
+    function phkNormalizeCurrencyInput(el) {
+      if (!el) return;
+      phkFormatNominalInput(el);
+    }
+
+    function phkFormatAllCurrencyInputs() {
+      document.querySelectorAll('[data-phk-currency="true"]').forEach(function(el) {
+        phkFormatNominalInput(el);
+      });
+    }
+
+    function phkInputSignedNumber(id) {
+      const el = document.getElementById(id);
+      return el ? phkParseNominal(el.value, true) : 0;
+    }
+
     function phkInputNumber(id) {
       const el = document.getElementById(id);
-      return el ? Math.max(0, Number(el.value || 0) || 0) : 0;
+      return el ? Math.max(0, phkParseNominal(el.value, false)) : 0;
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', phkFormatAllCurrencyInputs, { once:true });
+    } else {
+      phkFormatAllCurrencyInputs();
     }
     function phkDateFromInput(id) {
       const value = (document.getElementById(id) || {}).value || '';
@@ -15110,6 +15181,7 @@ document.addEventListener('DOMContentLoaded', function() {
               setIfPresent('phkTunjanganJabatan', res.tunjanganJabatan);
             }
 
+            phkFormatAllCurrencyInputs();
             phkUpdatePreview();
             showBanner(
               (res.message || 'Data karyawan berhasil ditemukan.') +
@@ -15135,7 +15207,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .getPHKEmployeeByNIK(nik);
     }
 
-    function phkCollectPayload() {
+        function phkCollectPayload() {
       return {
         nik:document.getElementById('phkNIK').value.trim(),
         nama:document.getElementById('phkNama').value.trim(),
@@ -15143,15 +15215,15 @@ document.addEventListener('DOMContentLoaded', function() {
         unit:document.getElementById('phkUnit').value.trim(),
         tanggalMasuk:document.getElementById('phkTanggalMasuk').value,
         tanggalPHK:document.getElementById('phkTanggalPHK').value,
-        gajiPokok:document.getElementById('phkGajiPokok').value,
-        tunjanganMakan:document.getElementById('phkTunjanganMakan').value,
-        tunjanganTransport:document.getElementById('phkTunjanganTransport').value,
-        tunjanganJabatan:document.getElementById('phkTunjanganJabatan').value,
-        sisaCuti:document.getElementById('phkSisaCuti').value,
-        ongkosPulang:document.getElementById('phkOngkosPulang').value,
-        hakLain:document.getElementById('phkHakLain').value,
-        kreditProgramPensiun:document.getElementById('phkPensionCredit') ? document.getElementById('phkPensionCredit').value : '0',
-        penyesuaianLain:document.getElementById('phkAdjustment') ? document.getElementById('phkAdjustment').value : '0',
+        gajiPokok:phkInputNumber('phkGajiPokok'),
+        tunjanganMakan:phkInputNumber('phkTunjanganMakan'),
+        tunjanganTransport:phkInputNumber('phkTunjanganTransport'),
+        tunjanganJabatan:phkInputNumber('phkTunjanganJabatan'),
+        sisaCuti:phkInputNumber('phkSisaCuti'),
+        ongkosPulang:phkInputNumber('phkOngkosPulang'),
+        hakLain:phkInputNumber('phkHakLain'),
+        kreditProgramPensiun:phkInputNumber('phkPensionCredit'),
+        penyesuaianLain:phkInputSignedNumber('phkAdjustment'),
         jenisPHKId:document.getElementById('phkJenis').value,
         faktorUangPisah:document.getElementById('phkUangPisahFactor').value,
         whatsapp:document.getElementById('phkWhatsApp').value.trim(),
