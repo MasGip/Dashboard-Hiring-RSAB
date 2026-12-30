@@ -10316,7 +10316,9 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       document.body.classList.toggle('monitoring-mode', isMonitoring);
       if (section) {
         section.classList.toggle('monitoring-mode', isMonitoring);
-        section.style.display = isResign ? 'none' : 'block';
+        // Daftar kandidat hanya tampil pada submenu Daftar Kandidat.
+        // Sembunyikan juga saat Monitoring Resign maupun Administrasi Karyawan.
+        section.style.display = (isResign || isDocuments) ? 'none' : 'block';
       }
       if (resignSection) resignSection.style.display = isResign ? 'block' : 'none';
       if (documentsSection) documentsSection.style.display = isDocuments ? 'block' : 'none';
