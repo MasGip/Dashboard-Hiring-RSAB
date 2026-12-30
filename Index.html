@@ -15043,15 +15043,18 @@ document.addEventListener('DOMContentLoaded', function() {
       const button = nikEl && nikEl.parentElement
         ? nikEl.parentElement.querySelector('button')
         : null;
+      const startedAt = Date.now();
       if (button) {
         button.disabled = true;
-        button.textContent = 'Cari...';
+        button.setAttribute('aria-busy','true');
+        button.textContent = 'Mencari…';
       }
 
       google.script.run
         .withSuccessHandler(function(res) {
           if (button) {
             button.disabled = false;
+            button.removeAttribute('aria-busy');
             button.textContent = 'Cari';
           }
 
@@ -15083,7 +15086,13 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             phkUpdatePreview();
-            showBanner(res.message || 'Data pegawai ditemukan. Periksa kembali identitas dan lengkapi data yang belum tersedia.','success');
+            const elapsed = Number(res.lookupMs || (Date.now() - startedAt));
+            const cacheLabel = res.lookupCacheHit ? ' (cache)' : '';
+            showBanner(
+              (res.message || 'Data pegawai ditemukan. Periksa kembali identitas dan lengkapi data yang belum tersedia.') +
+              ' Waktu pencarian: ' + (elapsed / 1000).toFixed(2) + ' detik' + cacheLabel + '.',
+              'success'
+            );
           } else {
             showBanner((res && res.message) || 'Data pegawai tidak ditemukan. Isi identitas secara manual.','info');
           }
@@ -15091,6 +15100,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .withFailureHandler(function(err) {
           if (button) {
             button.disabled = false;
+            button.removeAttribute('aria-busy');
             button.textContent = 'Cari';
           }
           showBanner('Pencarian pegawai gagal: '+(err&&err.message?err.message:String(err)),'error');
