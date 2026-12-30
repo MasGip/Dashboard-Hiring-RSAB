@@ -1520,8 +1520,9 @@
 
     /* Submenu Monitoring Bulanan berada di bawah Tracking Hiring. */
     #monthlyMonitoringSection { display: none; }
-    #appShell[data-main-tab="stok"] #trackingSubnav { display: none; }
-    #appShell[data-main-tab="hcdev"] #trackingSubnav { display:none; }
+    #appShell[data-main-tab="stok"] #trackingSubnav,
+    #appShell[data-main-tab="legalitas"] #trackingSubnav,
+    #appShell[data-main-tab="hcdev"] #trackingSubnav { display: none !important; }
     #appShell:not([data-main-tab="hcdev"]) #hcPengembanganSubnav { display:none; }
     #sectionTracking.monitoring-mode > #summaryStrip,
     #sectionTracking.monitoring-mode > .filter-card,
@@ -8421,7 +8422,7 @@
 
       <div class="sidebar-section-label">MENU UTAMA</div>
       <nav class="sidebar-navigation">
-        <button class="sidebar-link active" data-tab="tracking" onclick="switchMainTab('tracking')" aria-current="page" title="Tracking Hiring" aria-label="Tracking Hiring">
+        <button class="sidebar-link active" data-tab="tracking" aria-controls="trackingSubnav" aria-expanded="true" onclick="switchMainTab('tracking')" aria-current="page" title="Tracking Hiring" aria-label="Tracking Hiring">
           <span class="sidebar-link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><path d="M13.5 17h7M17 13.5v7"></path></svg>
           </span>
@@ -9781,6 +9782,12 @@
       const isStock = tab === 'stok';
       const isLegalitas = tab === 'legalitas';
 
+      // Submenu Tracking Hiring hanya terbuka pada modul Tracking Hiring.
+      const trackingParentButton = document.querySelector('.sidebar-link[data-tab="tracking"]');
+      if (trackingParentButton) {
+        trackingParentButton.setAttribute('aria-expanded', isTracking ? 'true' : 'false');
+      }
+
       const trackingSection = document.getElementById('sectionTracking');
       const stockSection = document.getElementById('sectionStokBaju');
       const resignSection = document.getElementById('sectionResignMonitoring');
@@ -9851,6 +9858,11 @@
     }
 
     function switchTrackingSubView(view) {
+      const appShellForSubnav = document.getElementById('appShell');
+      if (appShellForSubnav) appShellForSubnav.dataset.mainTab = 'tracking';
+      const trackingParentButton = document.querySelector('.sidebar-link[data-tab="tracking"]');
+      if (trackingParentButton) trackingParentButton.setAttribute('aria-expanded', 'true');
+
       const isMonitoring = view === 'monitoring';
       const isResign = view === 'resign';
       const isCandidates = !isMonitoring && !isResign;
