@@ -9287,6 +9287,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
                         <button type="button" class="btn" onclick="phkLookupEmployee()">Cari</button>
                       </div>
                       <small>Pencarian otomatis terhubung ke Master Data Karyawan RSAB. Jabatan, tanggal masuk, dan komponen upah hanya terisi jika kolom tersebut tersedia di database.</small>
+                      <small id="phkEmployeeIndexStatus" role="status" aria-live="polite" style="display:block;margin-top:5px;min-height:14px;color:var(--muted,#72818c)">Menyiapkan indeks karyawan di latar belakang…</small>
                     </div>
                     <div class="phk-field"><label for="phkNama">Nama Karyawan *</label><input id="phkNama" required placeholder="Nama lengkap"></div>
                     <div class="phk-field"><label for="phkJabatan">Jabatan *</label><input id="phkJabatan" required placeholder="Jabatan karyawan"></div>
@@ -10122,6 +10123,9 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
       } else if (isPHK) {
         document.body.classList.remove('monitoring-mode');
+        if (typeof phkPreloadEmployeeIndex === 'function') {
+          phkPreloadEmployeeIndex(false).catch(function(){});
+        }
         if (typeof loadPHKPortalData === 'function') loadPHKPortalData();
         if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
       }
@@ -13439,6 +13443,11 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       loadRecruitmentDropdownOptions();
       initMonthlyMonitoringControls();
       loadCandidates(false);
+      // Prefetch compact employee identity data in the background.
+      // This does not block the rest of the portal or its initial rendering.
+      if (typeof phkPreloadEmployeeIndex === 'function') {
+        window.setTimeout(function() { phkPreloadEmployeeIndex(false).catch(function(){}); }, 900);
+      }
     });
   
     /* =========================================================================
@@ -15103,108 +15112,218 @@ document.addEventListener('DOMContentLoaded', function() {
       ).join(''):'<tr><td colspan="6" class="phk-empty">Tidak ada pengajuan yang menunggu proses HC pada akun ini.</td></tr>';
     }
 
-    function phkLookupEmployee() {
+    let phkEmployeeIndexRecords = [];
+    let phkEmployeeIndexLoadedAt = 0;
+    let phkEmployeeIndexPromise = null;
+    let phkEmployeeIndexLoading = false;
+
+    function phkSetEmployeeIndexStatus(message, isError) {
+      const el = document.getElementById('phkEmployeeIndexStatus');
+      if (!el) return;
+      el.textContent = message || '';
+      el.style.color = isError ? 'var(--danger,#c54b62)' : 'var(--muted,#72818c)';
+    }
+
+    function phkNormalizeNIKLocal(value) {
+      return String(value == null ? '' : value)
+        .normalize('NFKC')
+        .replace(/[\s\u00A0\u200B-\u200D\uFEFF]/g, '')
+        .toLocaleUpperCase('id-ID');
+    }
+
+    function phkPreloadEmployeeIndex(forceRefresh) {
+      const freshForMs = 180000; // Refresh every 3 minutes.
+      const age = Date.now() - phkEmployeeIndexLoadedAt;
+
+      if (!forceRefresh && phkEmployeeIndexRecords.length && age < freshForMs) {
+        return Promise.resolve(phkEmployeeIndexRecords);
+      }
+
+      if (phkEmployeeIndexLoading && phkEmployeeIndexPromise) {
+        return phkEmployeeIndexPromise;
+      }
+
+      if (!(window.google && google.script && google.script.run)) {
+        phkSetEmployeeIndexStatus('Indeks karyawan tersedia setelah portal terhubung ke Apps Script.', true);
+        return Promise.reject(new Error('Apps Script tidak tersedia.'));
+      }
+
+      phkEmployeeIndexLoading = true;
+      phkSetEmployeeIndexStatus(
+        phkEmployeeIndexRecords.length
+          ? 'Memperbarui indeks karyawan di latar belakang…'
+          : 'Menyiapkan indeks karyawan di latar belakang…',
+        false
+      );
+
+      phkEmployeeIndexPromise = new Promise(function(resolve, reject) {
+        google.script.run
+          .withSuccessHandler(function(result) {
+            phkEmployeeIndexLoading = false;
+            if (!result || result.success !== true || !Array.isArray(result.records)) {
+              const error = new Error((result && result.message) || 'Indeks karyawan tidak dapat dimuat.');
+              phkSetEmployeeIndexStatus(error.message, true);
+              reject(error);
+              return;
+            }
+
+            phkEmployeeIndexRecords = result.records;
+            phkEmployeeIndexLoadedAt = Date.now();
+
+            const loadSeconds = (Number(result.loadMs || 0) / 1000).toFixed(2);
+            phkSetEmployeeIndexStatus(
+              'Database siap · ' + Number(result.count || 0).toLocaleString('id-ID') +
+              ' karyawan · diperbarui ' + new Date(result.generatedAt || Date.now()).toLocaleTimeString('id-ID') +
+              '. Pencarian NIK berlangsung langsung di browser.',
+              false
+            );
+            resolve(phkEmployeeIndexRecords);
+          })
+          .withFailureHandler(function(error) {
+            phkEmployeeIndexLoading = false;
+            const message = error && error.message ? error.message : String(error);
+            phkSetEmployeeIndexStatus('Gagal menyiapkan indeks: ' + message, true);
+            reject(error instanceof Error ? error : new Error(message));
+          })
+          .getPHKEmployeeLookupIndex();
+      });
+
+      return phkEmployeeIndexPromise;
+    }
+
+    function phkApplyEmployeeRecord(res, typedNik) {
+      const setIfPresent = function(id, value) {
+        const el = document.getElementById(id);
+        if (el && value !== undefined && value !== null && String(value).trim() !== '') {
+          el.value = value;
+        }
+      };
+      setIfPresent('phkNIK', res.nik || typedNik);
+      setIfPresent('phkNama', res.nama);
+      setIfPresent('phkJabatan', res.jabatan);
+      setIfPresent('phkUnit', res.unit);
+      setIfPresent('phkTanggalMasuk', res.tanggalMasuk);
+      setIfPresent('phkWhatsApp', res.whatsapp);
+
+      if (res.gajiPokok !== '' && res.gajiPokok !== null && res.gajiPokok !== undefined) {
+        setIfPresent('phkGajiPokok', res.gajiPokok);
+      }
+      if (res.tunjanganMakan !== '' && res.tunjanganMakan !== null && res.tunjanganMakan !== undefined) {
+        setIfPresent('phkTunjanganMakan', res.tunjanganMakan);
+      }
+      if (res.tunjanganTransport !== '' && res.tunjanganTransport !== null && res.tunjanganTransport !== undefined) {
+        setIfPresent('phkTunjanganTransport', res.tunjanganTransport);
+      }
+      if (res.tunjanganJabatan !== '' && res.tunjanganJabatan !== null && res.tunjanganJabatan !== undefined) {
+        setIfPresent('phkTunjanganJabatan', res.tunjanganJabatan);
+      }
+
+      if (typeof phkFormatAllCurrencyInputs === 'function') phkFormatAllCurrencyInputs();
+      phkUpdatePreview();
+    }
+
+    function phkSearchLocalIndex(typedNik) {
+      const target = phkNormalizeNIKLocal(typedNik);
+      if (!target) return {kind:'empty', records:[]};
+
+      const exact = phkEmployeeIndexRecords.filter(function(record) {
+        return phkNormalizeNIKLocal(record.nik) === target;
+      });
+      if (exact.length === 1) return {kind:'found', record:exact[0], match:'exact'};
+      if (exact.length > 1) return {kind:'ambiguous', records:exact};
+
+      if (target.length >= 6) {
+        const prefix = phkEmployeeIndexRecords.filter(function(record) {
+          return phkNormalizeNIKLocal(record.nik).startsWith(target);
+        });
+        if (prefix.length === 1) return {kind:'found', record:prefix[0], match:'prefix'};
+        if (prefix.length > 1) return {kind:'ambiguous', records:prefix};
+      }
+      return {kind:'not-found', records:[]};
+    }
+
+    async function phkLookupEmployee() {
       const nikEl = document.getElementById('phkNIK');
       const nik = (nikEl || {}).value || '';
       if (!nik.trim()) {
         showBanner('Masukkan NIK terlebih dahulu untuk mencari pada Master Data Karyawan.','error');
         return;
       }
-      if (!(window.google && google.script && google.script.run)) {
-        showBanner('Pencarian hanya tersedia melalui Web App Google Apps Script.','error');
-        return;
-      }
 
       const button = nikEl && nikEl.parentElement
         ? nikEl.parentElement.querySelector('button')
         : null;
-      const requestId = (window.phkLookupRequestId || 0) + 1;
-      window.phkLookupRequestId = requestId;
-      let completed = false;
-
-      if (button) {
-        button.disabled = true;
-        button.setAttribute('aria-busy','true');
-        button.textContent = 'Mencari…';
-      }
-
+      const originalText = button ? button.textContent : 'Cari';
+      const setBusy = function(text) {
+        if (button) {
+          button.disabled = true;
+          button.setAttribute('aria-busy','true');
+          button.textContent = text;
+        }
+      };
       const resetButton = function() {
         if (button) {
           button.disabled = false;
           button.removeAttribute('aria-busy');
-          button.textContent = 'Cari';
+          button.textContent = originalText || 'Cari';
         }
       };
 
-      // Never leave the button stuck on "Mencari…" indefinitely.
-      const timeoutId = window.setTimeout(function() {
-        if (completed || requestId !== window.phkLookupRequestId) return;
-        completed = true;
+      try {
+        // The index is normally fetched in the background as soon as the portal opens.
+        // If the user clicks before it is ready, queue this lookup behind that one request.
+        if (!phkEmployeeIndexRecords.length) {
+          setBusy('Menyiapkan…');
+          await phkPreloadEmployeeIndex(false);
+        }
+
+        let match = phkSearchLocalIndex(nik);
+
+        // If not found, refresh the compact index once to include newly added employees.
+        if (match.kind === 'not-found') {
+          setBusy('Memperbarui…');
+          await phkPreloadEmployeeIndex(true);
+          match = phkSearchLocalIndex(nik);
+        }
+
         resetButton();
+
+        if (match.kind === 'found') {
+          phkApplyEmployeeRecord(match.record, nik);
+          showBanner(
+            'Data karyawan ditemukan secara lokal: ' + match.record.nama +
+            (match.match === 'prefix' ? ' (NIK awalan tunggal).' : '.') +
+            ' Tidak perlu menunggu pencarian spreadsheet.',
+            'success'
+          );
+          return;
+        }
+
+        if (match.kind === 'ambiguous') {
+          const candidates = match.records.slice(0, 8).map(function(r) {
+            return r.nik + ' — ' + r.nama;
+          }).join('; ');
+          showBanner(
+            'NIK yang dimasukkan cocok dengan ' + match.records.length +
+            ' karyawan. Masukkan NIK lengkap. Kandidat: ' + candidates,
+            'info'
+          );
+          return;
+        }
+
         showBanner(
-          'Pencarian melewati batas 12 detik. Periksa izin akses spreadsheet Master Data Karyawan dan pastikan deployment Apps Script sudah diperbarui.',
+          'NIK "' + nik + '" tidak ditemukan pada Master Data Karyawan. Periksa NIK atau isi identitas secara manual.',
           'error'
         );
-      }, 12000);
-
-      google.script.run
-        .withSuccessHandler(function(res) {
-          if (requestId !== window.phkLookupRequestId) return;
-          completed = true;
-          window.clearTimeout(timeoutId);
-          resetButton();
-
-          if (res && res.found) {
-            const setIfPresent = function(id, value) {
-              const el = document.getElementById(id);
-              if (el && value !== undefined && value !== null && String(value).trim() !== '') {
-                el.value = value;
-              }
-            };
-            setIfPresent('phkNIK', res.nik || nik);
-            setIfPresent('phkNama', res.nama);
-            setIfPresent('phkJabatan', res.jabatan);
-            setIfPresent('phkUnit', res.unit);
-            setIfPresent('phkTanggalMasuk', res.tanggalMasuk);
-            setIfPresent('phkWhatsApp', res.whatsapp);
-
-            if (res.gajiPokok !== '' && res.gajiPokok !== null && res.gajiPokok !== undefined) {
-              setIfPresent('phkGajiPokok', res.gajiPokok);
-            }
-            if (res.tunjanganMakan !== '' && res.tunjanganMakan !== null && res.tunjanganMakan !== undefined) {
-              setIfPresent('phkTunjanganMakan', res.tunjanganMakan);
-            }
-            if (res.tunjanganTransport !== '' && res.tunjanganTransport !== null && res.tunjanganTransport !== undefined) {
-              setIfPresent('phkTunjanganTransport', res.tunjanganTransport);
-            }
-            if (res.tunjanganJabatan !== '' && res.tunjanganJabatan !== null && res.tunjanganJabatan !== undefined) {
-              setIfPresent('phkTunjanganJabatan', res.tunjanganJabatan);
-            }
-
-            phkFormatAllCurrencyInputs();
-            phkUpdatePreview();
-            showBanner(
-              (res.message || 'Data karyawan berhasil ditemukan.') +
-              ' Waktu: ' + (Number(res.lookupMs || 0) / 1000).toFixed(2) + ' detik' +
-              (res.lookupCacheHit ? ' (cache).' : '.'),
-              'success'
-            );
-          } else {
-            const msg = res && res.message
-              ? res.message
-              : 'NIK tidak ditemukan. Periksa kembali NIK atau isi data secara manual.';
-            showBanner(msg, res && res.ambiguous ? 'info' : 'error');
-          }
-        })
-        .withFailureHandler(function(err) {
-          if (requestId !== window.phkLookupRequestId) return;
-          completed = true;
-          window.clearTimeout(timeoutId);
-          resetButton();
-          showBanner('Pencarian gagal: ' +
-            (err && err.message ? err.message : String(err)), 'error');
-        })
-        .getPHKEmployeeByNIK(nik);
+      } catch (error) {
+        resetButton();
+        showBanner(
+          'Indeks pencarian belum siap: ' +
+          (error && error.message ? error.message : String(error)) +
+          '. Coba kembali setelah status database siap.',
+          'error'
+        );
+      }
     }
 
         function phkCollectPayload() {
