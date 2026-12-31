@@ -8533,6 +8533,72 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     @media(max-width:900px){.employee-doc-layout{grid-template-columns:minmax(0,1fr)}.employee-doc-side-card{display:none}}
     @media(max-width:760px){.employee-documents-hero{align-items:stretch;flex-direction:column;padding:17px}.employee-documents-open{width:100%}.employee-doc-type-grid{grid-template-columns:1fr;gap:8px}.employee-doc-type{padding:11px}.employee-doc-form-card{padding:14px}.employee-doc-card-heading{flex-direction:column}.employee-doc-fields{grid-template-columns:1fr}.employee-doc-full{grid-column:auto}.employee-doc-allowance{grid-template-columns:1fr}.employee-doc-actions{flex-direction:column-reverse}.employee-doc-actions button{width:100%}}
 
+
+
+    /* MOBILE STABILITY PATCH — prevent focus zoom, layout thrash and viewport flicker. */
+    @media (max-width: 920px) {
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        scroll-behavior: auto !important;
+      }
+      body {
+        min-width: 0 !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+        overscroll-behavior-x: none;
+      }
+      #appShell {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        overflow: visible !important;
+        contain: layout style;
+      }
+      #appShell > .main-shell,
+      #appShell.sidebar-collapsed > .main-shell {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      /* 16px prevents automatic browser zoom when a field receives focus. */
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      select,
+      textarea,
+      [contenteditable="true"] {
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+        scroll-margin-block: 88px;
+      }
+      button, a, input, select, textarea {
+        touch-action: manipulation;
+      }
+      input, select, textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      /* Avoid transform/animation repaint flashes on touch devices. */
+      .ux-tilt-card,
+      .ux-tilt-card.ux-tilt-active,
+      .ux-magnetic,
+      .ux-spotlight-glow {
+        transform: none !important;
+        translate: none !important;
+        transition: none !important;
+        animation: none !important;
+        will-change: auto !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .employee-documents-frame-wrap,
+      .hcdev-frame-wrap {
+        height: auto !important;
+        min-height: 0 !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -13570,11 +13636,11 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         if (savedSidebarState === '1' && window.innerWidth > 920) toggleDesktopSidebar(true);
       } catch (e) {}
       window.addEventListener('resize', function () {
-        if (window.innerWidth <= 920 && appShell) {
+        if (((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) <= 920 && appShell) {
           appShell.classList.remove('sidebar-collapsed');
           const collapseButton = document.getElementById('sidebarCollapseToggle');
           if (collapseButton) collapseButton.setAttribute('aria-expanded', 'true');
-        } else if (window.innerWidth > 920 && appShell) {
+        } else if (((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) > 920 && appShell) {
           try {
             if (localStorage.getItem('portalSidebarCollapsed') === '1') appShell.classList.add('sidebar-collapsed');
           } catch (e) {}
@@ -14261,7 +14327,7 @@ function addMagnetic() {
   if (!shell) return;
 
   function syncLayoutMode() {
-    var mobile = window.innerWidth <= 920;
+    var mobile = ((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) <= 920;
     if (mobile) {
       shell.classList.remove('sidebar-collapsed');
       if (toggle) {
@@ -15619,6 +15685,38 @@ function phkCancel(id) {
       phkUpdatePreview();
     });
 
+</script>
+
+
+<script>
+/* MOBILE VIEWPORT GUARD — ignore virtual-keyboard and pinch-zoom resize noise. */
+(function () {
+  'use strict';
+  var lastLayoutWidth = document.documentElement.clientWidth;
+  var resizeQueued = false;
+  function stableWidth() {
+    return (window.screen && window.screen.width) ? window.screen.width : document.documentElement.clientWidth;
+  }
+  function onResize() {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    window.requestAnimationFrame(function () {
+      resizeQueued = false;
+      var nextWidth = stableWidth();
+      // Height-only changes are normal when the mobile keyboard opens/closes.
+      if (Math.abs(nextWidth - lastLayoutWidth) < 2) return;
+      lastLayoutWidth = nextWidth;
+      document.documentElement.classList.toggle('portal-mobile-layout', nextWidth <= 920);
+    });
+  }
+  document.documentElement.classList.toggle('portal-mobile-layout', stableWidth() <= 920);
+  window.addEventListener('resize', onResize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () {
+      // Intentionally do not resize/rebuild the app when the on-screen keyboard appears.
+    }, { passive: true });
+  }
+})();
 </script>
 
 </body>
