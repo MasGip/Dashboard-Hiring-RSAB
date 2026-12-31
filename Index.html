@@ -8599,6 +8599,23 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       }
     }
 
+
+    /* Master departemen/jabatan dan aturan nomor surat administrasi karyawan */
+    #sectionEmployeeDocuments #edDepartemen,
+    #sectionEmployeeDocuments #edJabatan {
+      width:100%; min-width:0; min-height:42px; padding:10px 12px;
+      border:1px solid var(--border); border-radius:10px;
+      background:var(--bg-card); color:var(--text-main); font:inherit;
+    }
+    #sectionEmployeeDocuments #edJabatan:disabled { opacity:.65; cursor:not-allowed; }
+    .employee-doc-numbering {
+      display:flex; flex-direction:column; gap:5px; margin-top:14px;
+      padding:12px 14px; border:1px solid var(--border); border-radius:12px;
+      background:var(--bg-card); color:var(--text-secondary); font-size:12px; line-height:1.5;
+    }
+    .employee-doc-numbering strong { color:var(--text-main); font-size:12px; }
+    .employee-doc-numbering small { color:var(--text-muted); font-size:11px; }
+
 </style>
 </head>
 <body>
@@ -9073,20 +9090,26 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
               <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tempat lahir <b>*</b></span><input id="edTempatLahir" name="tempatLahir" required placeholder="Tempat lahir"></label>
               <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal lahir <b>*</b></span><input id="edTanggalLahir" name="tanggalLahir" type="date" required></label>
               <label class="employee-doc-field employee-doc-pb-pkwt employee-doc-full"><span>Alamat <b>*</b></span><textarea id="edAlamat" name="alamat" rows="2" required placeholder="Alamat lengkap sesuai identitas"></textarea></label>
-              <label class="employee-doc-field"><span>Departemen / Divisi <b>*</b></span><input id="edDepartemen" name="departemen" required placeholder="Departemen / Divisi"></label>
+              <label class="employee-doc-field"><span>Departemen / Divisi <b>*</b></span><select id="edDepartemen" name="departemen" required onchange="updateEmployeeJobOptions()"><option value="">Pilih departemen</option><option value="Keperawatan">Keperawatan</option><option value="Penunjang Medis">Penunjang Medis</option><option value="Pelayanan Medis">Pelayanan Medis</option></select></label>
               <label class="employee-doc-field"><span>Bagian / Unit</span><input id="edBagian" name="bagian" placeholder="Bagian / Unit"></label>
-              <label class="employee-doc-field"><span>Jabatan / Posisi <b>*</b></span><input id="edJabatan" name="jabatan" required placeholder="Jabatan"></label>
+              <label class="employee-doc-field"><span>Jabatan / Posisi <b>*</b></span><select id="edJabatan" name="jabatan" required disabled><option value="">Pilih departemen terlebih dahulu</option></select></label>
               <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk orientasi <b>*</b></span><input id="edTanggalOrientasi" name="tanggalOrientasi" type="date" required></label>
               <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk efektif <b>*</b></span><input id="edTanggalEfektif" name="tanggalEfektif" type="date" required></label>
               <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal mulai kerja / kontrak <b>*</b></span><input id="edTanggalMulai" name="tanggalMulai" type="date" required></label>
               <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal berakhir <b>*</b></span><input id="edTanggalAkhir" name="tanggalAkhir" type="date" required></label>
               <label class="employee-doc-field employee-doc-pb"><span>Tanggal dokumen PB <b>*</b></span><input id="edTanggalDokumen" name="tanggalDokumen" type="date" required><small>Tanggal dokumen dipisahkan dari tanggal mulai kerja untuk keperluan administrasi/backdate.</small></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal pembuatan perjanjian <b>*</b></span><input id="edTanggalPerjanjian" name="tanggalPerjanjian" type="date" required><small>Bulan dan tahun pada nomor surat mengikuti tanggal pembuatan perjanjian, bukan tanggal mulai kontrak.</small></label>
               <label class="employee-doc-field employee-doc-pay"><span>Gaji pokok / Upah (Rp) <b>*</b></span><input id="edGajiPokok" name="gajiPokok" type="number" min="0" step="1" inputmode="numeric" placeholder="Masukkan nominal" required></label>
             </div>
             <div class="employee-doc-allowance employee-doc-ol employee-doc-pay-summary">
               <div><span>Tunjangan makan</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
               <div><span>Tunjangan transport</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
               <div class="employee-doc-gross"><span>Total gross per bulan</span><strong id="edTotalGross">Rp0</strong><small>Gaji pokok + tunjangan tetap</small></div>
+            </div>
+            <div class="employee-doc-numbering" id="employeeDocNumberingInfo" aria-live="polite">
+              <strong>Aturan nomor surat</strong>
+              <span id="employeeDocNumberingText">PB: nomor urut global. PKWT: nomor urut per departemen; seluruh jabatan dalam departemen yang sama melanjutkan urutan yang sama.</span>
+              <small>Nomor final dialokasikan server saat dokumen berhasil dibuat agar tidak terjadi nomor ganda.</small>
             </div>
             <div class="employee-doc-actions"><button type="reset" class="employee-doc-reset" onclick="window.setTimeout(()=>selectEmployeeDocumentType(window.employeeDocumentType||'ol'),0)">Kosongkan Form</button><button type="submit" class="employee-doc-generate"><span aria-hidden="true">▤</span> Siapkan Dokumen Word</button></div>
             <div id="employeeDocFormMessage" class="employee-doc-form-message" role="status" aria-live="polite">Pilih jenis dokumen, lalu isi kolom yang ditandai wajib.</div>
@@ -10320,6 +10343,38 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
 
     // Administrasi Karyawan: field form mengikuti template yang dipilih.
     window.employeeDocumentType = 'ol';
+    // Master jabatan yang telah dikonfirmasi HC. Penomoran PKWT memakai DEPARTEMEN,
+    // bukan jabatan; karena itu semua jabatan dalam departemen yang sama berbagi counter.
+    const EMPLOYEE_DEPARTMENT_JOBS = {
+      'Keperawatan': ['Perawat'],
+      'Penunjang Medis': [
+        'Perawat Gigi', 'Perawat Anestesi', 'Penata Anestesi', 'Radiologi',
+        'Apoteker', 'Asisten Apoteker', 'Fisioterapis'
+      ],
+      'Pelayanan Medis': ['Dokter Umum / GP', 'Dokter MPP']
+    };
+
+    function updateEmployeeJobOptions(preserveValue) {
+      const dept = document.getElementById('edDepartemen');
+      const job = document.getElementById('edJabatan');
+      if (!dept || !job) return;
+      const previous = preserveValue ? job.value : '';
+      const jobs = EMPLOYEE_DEPARTMENT_JOBS[dept.value] || [];
+      job.innerHTML = '';
+      const first = document.createElement('option');
+      first.value = '';
+      first.textContent = dept.value ? 'Pilih jabatan' : 'Pilih departemen terlebih dahulu';
+      job.appendChild(first);
+      jobs.forEach(function(name) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        job.appendChild(option);
+      });
+      job.disabled = jobs.length === 0;
+      if (previous && jobs.indexOf(previous) !== -1) job.value = previous;
+    }
+
     function selectEmployeeDocumentType(type) {
       const root = document.getElementById('sectionEmployeeDocuments');
       if (!root) return;
@@ -10332,7 +10387,18 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       if (title) title.textContent = labels[type][0];
       if (desc) desc.textContent = labels[type][1];
       root.querySelectorAll('[required]').forEach(el => { el.required = el.closest('.employee-doc-ol') ? type==='ol' : (el.closest('.employee-doc-pb') ? type==='pb' : (el.closest('.employee-doc-pb-pkwt') ? type!=='ol' : true)); });
+      const agreementDate = document.getElementById('edTanggalPerjanjian');
+      if (agreementDate) agreementDate.required = type === 'pkwt';
+      const pbDate = document.getElementById('edTanggalDokumen');
+      if (pbDate) pbDate.required = type === 'pb';
       updateEmployeeDocGross();
+      updateEmployeeJobOptions(true);
+      const numbering = document.getElementById('employeeDocNumberingText');
+      if (numbering) numbering.textContent = type === 'pb'
+        ? 'PB: satu nomor urut global untuk seluruh departemen dan jabatan dalam tahun yang sama.'
+        : (type === 'pkwt'
+          ? 'PKWT: satu nomor urut untuk setiap departemen dalam tahun yang sama. Semua jabatan di departemen tersebut melanjutkan urutan yang sama.'
+          : 'OL: nomor surat mengikuti ketentuan yang sudah tercantum pada template OL.');
       const msg = document.getElementById('employeeDocFormMessage');
       if (msg) msg.textContent = 'Form ' + labels[type][0] + ' aktif. Hanya data yang diperlukan untuk dokumen ini yang ditampilkan.';
     }
