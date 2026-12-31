@@ -8501,121 +8501,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       background:rgba(177,53,78,.16) !important;
       border-color:rgba(255,130,153,.28) !important;
     }
-
-    /* Administrasi Karyawan — tetap berada di bawah submenu Tracking Hiring */
-    .employee-documents-page { width:100%; min-width:0; }
-    .employee-documents-hero {
-      display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
-      padding:22px 24px; margin-bottom:14px; border:1px solid var(--border);
-      border-radius:20px; background:var(--bg-card);
-    }
-    .employee-documents-eyebrow {
-      color:var(--text-muted); font-size:10px; font-weight:800;
-      letter-spacing:.13em; margin-bottom:8px;
-    }
-    .employee-documents-hero h2 {
-      margin:0 0 6px; color:var(--text-main); font-size:clamp(19px,2vw,25px);
-      font-weight:800; letter-spacing:-.03em;
-    }
-    .employee-documents-hero p {
-      margin:0; color:var(--text-secondary); font-size:13px; line-height:1.6;
-    }
-    .employee-documents-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
-    .employee-doc-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 15px}
-    .employee-doc-type{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--bg-card);color:var(--text-main);cursor:pointer;min-width:0;transition:border-color .18s,background .18s}
-    .employee-doc-type.is-active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--bg-card));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 12%,transparent)}
-    .employee-doc-type-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:12px;background:var(--bg-soft,var(--bg-card));color:var(--primary);font-size:12px;font-weight:900;letter-spacing:.02em}
-    .employee-doc-type strong,.employee-doc-type small{display:block}.employee-doc-type strong{font-size:13px}.employee-doc-type small{margin-top:4px;color:var(--text-muted);font-size:10px;line-height:1.4}.employee-doc-type-check{margin-left:auto;opacity:0;color:var(--primary);font-weight:900}.employee-doc-type.is-active .employee-doc-type-check{opacity:1}
-    .employee-doc-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,.8fr);gap:15px;align-items:start}
-    .employee-doc-form-card,.employee-doc-side-card{min-width:0;padding:20px;border:1px solid var(--border);border-radius:17px;background:var(--bg-card)}
-    .employee-doc-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.employee-doc-step{font-size:9px;font-weight:900;letter-spacing:.13em;color:var(--text-muted)}.employee-doc-card-heading h3{margin:5px 0;font-size:20px;color:var(--text-main)}.employee-doc-card-heading p{margin:0;color:var(--text-muted);font-size:12px}.employee-doc-lock{white-space:nowrap;padding:6px 9px;border-radius:8px;background:rgba(16,145,112,.1);color:#13866c;font-size:10px;font-weight:800}
-    .employee-doc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.employee-doc-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--text-main);font-size:11px;font-weight:750}.employee-doc-field b{color:#d34c5c}.employee-doc-field input,.employee-doc-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input,var(--bg-card));color:var(--text-main);font:inherit;font-size:12px;outline:none}.employee-doc-field input:focus,.employee-doc-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}.employee-doc-field textarea{resize:vertical}.employee-doc-field small{font-size:9px;line-height:1.45;color:var(--text-muted);font-weight:500}.employee-doc-full{grid-column:1/-1}.employee-doc-pb-pkwt,.employee-doc-pb,.employee-doc-ol{display:none}.employee-documents-page[data-doc-type="pb"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="pb"] .employee-doc-pb,.employee-documents-page[data-doc-type="pkwt"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="ol"] .employee-doc-ol{display:flex}.employee-documents-page[data-doc-type="ol"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="ol"] .employee-doc-pb,.employee-documents-page[data-doc-type="pb"] .employee-doc-ol,.employee-documents-page[data-doc-type="pkwt"] .employee-doc-pb{display:none}.employee-doc-allowance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}.employee-doc-allowance>div{padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg-soft,var(--bg-card))}.employee-doc-allowance span,.employee-doc-allowance strong,.employee-doc-allowance small{display:block}.employee-doc-allowance span{font-size:10px;color:var(--text-muted)}.employee-doc-allowance strong{margin:6px 0 3px;font-size:15px;color:var(--text-main)}.employee-doc-allowance small{font-size:9px;color:var(--text-muted)}.employee-doc-gross{border-color:color-mix(in srgb,var(--primary) 35%,var(--border))!important}.employee-doc-gross strong{color:var(--primary)!important}.employee-doc-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.employee-doc-reset,.employee-doc-generate{min-height:42px;padding:0 15px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer}.employee-doc-reset{border:1px solid var(--border);background:transparent;color:var(--text-main)}.employee-doc-generate{border:0;background:var(--primary);color:white}.employee-doc-form-message{margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--bg-soft,var(--bg-card));color:var(--text-muted);font-size:10px;line-height:1.5}.employee-doc-side-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--primary) 10%,var(--bg-card));color:var(--primary);font-size:22px}.employee-doc-side-card h3{margin:12px 0 6px;color:var(--text-main);font-size:15px}.employee-doc-side-card p,.employee-doc-side-card li{color:var(--text-muted);font-size:11px;line-height:1.6}.employee-doc-side-card ul{padding-left:17px}.employee-doc-side-card li{margin:5px 0}.employee-doc-backend-note{display:flex;flex-direction:column;gap:5px;margin-top:16px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft,var(--bg-card))}.employee-doc-backend-note strong{font-size:10px;color:var(--text-main)}.employee-doc-backend-note span{font-size:10px;line-height:1.5;color:var(--text-muted)}
-    @media(max-width:900px){.employee-doc-layout{grid-template-columns:minmax(0,1fr)}.employee-doc-side-card{display:none}}
-    @media(max-width:760px){.employee-documents-hero{align-items:stretch;flex-direction:column;padding:17px}.employee-documents-open{width:100%}.employee-doc-type-grid{grid-template-columns:1fr;gap:8px}.employee-doc-type{padding:11px}.employee-doc-form-card{padding:14px}.employee-doc-card-heading{flex-direction:column}.employee-doc-fields{grid-template-columns:1fr}.employee-doc-full{grid-column:auto}.employee-doc-allowance{grid-template-columns:1fr}.employee-doc-actions{flex-direction:column-reverse}.employee-doc-actions button{width:100%}}
-
-
-
-    /* MOBILE STABILITY PATCH — prevent focus zoom, layout thrash and viewport flicker. */
-    @media (max-width: 920px) {
-      html {
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-        scroll-behavior: auto !important;
-      }
-      body {
-        min-width: 0 !important;
-        width: 100% !important;
-        overflow-x: hidden !important;
-        overscroll-behavior-x: none;
-      }
-      #appShell {
-        min-height: 100vh !important;
-        min-height: 100dvh !important;
-        overflow: visible !important;
-        contain: layout style;
-      }
-      #appShell > .main-shell,
-      #appShell.sidebar-collapsed > .main-shell {
-        min-height: 100vh !important;
-        min-height: 100dvh !important;
-        height: auto !important;
-        overflow: visible !important;
-        -webkit-overflow-scrolling: touch;
-      }
-      /* 16px prevents automatic browser zoom when a field receives focus. */
-      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-      select,
-      textarea,
-      [contenteditable="true"] {
-        font-size: 16px !important;
-        line-height: 1.4 !important;
-        scroll-margin-block: 88px;
-      }
-      button, a, input, select, textarea {
-        touch-action: manipulation;
-      }
-      input, select, textarea {
-        max-width: 100%;
-        box-sizing: border-box;
-      }
-      /* Avoid transform/animation repaint flashes on touch devices. */
-      .ux-tilt-card,
-      .ux-tilt-card.ux-tilt-active,
-      .ux-magnetic,
-      .ux-spotlight-glow {
-        transform: none !important;
-        translate: none !important;
-        transition: none !important;
-        animation: none !important;
-        will-change: auto !important;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .employee-documents-frame-wrap,
-      .hcdev-frame-wrap {
-        height: auto !important;
-        min-height: 0 !important;
-      }
-    }
-
-
-    /* Master departemen/jabatan dan aturan nomor surat administrasi karyawan */
-    #sectionEmployeeDocuments #edDepartemen,
-    #sectionEmployeeDocuments #edJabatan {
-      width:100%; min-width:0; min-height:42px; padding:10px 12px;
-      border:1px solid var(--border); border-radius:10px;
-      background:var(--bg-card); color:var(--text-main); font:inherit;
-    }
-    #sectionEmployeeDocuments #edJabatan:disabled { opacity:.65; cursor:not-allowed; }
-    .employee-doc-numbering {
-      display:flex; flex-direction:column; gap:5px; margin-top:14px;
-      padding:12px 14px; border:1px solid var(--border); border-radius:12px;
-      background:var(--bg-card); color:var(--text-secondary); font-size:12px; line-height:1.5;
-    }
-    .employee-doc-numbering strong { color:var(--text-main); font-size:12px; }
-    .employee-doc-numbering small { color:var(--text-muted); font-size:11px; }
-
 </style>
 </head>
 <body>
@@ -8687,10 +8572,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
             <span class="sidebar-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19c.5-3 2.5-4.7 5.5-4.7s5 1.7 5.5 4.7"></path><path d="M16 8h5M18.5 5.5v5"></path></svg></span>
             <span class="sidebar-subnav-label">Monitoring Resign</span>
           </button>
-          <button type="button" class="sidebar-subnav-link" id="subnavEmployeeDocuments" onclick="switchTrackingSubView('documents')" title="Administrasi Karyawan" aria-label="Administrasi Karyawan">
-            <span class="sidebar-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.75h8l4 4V20.25H6z"></path><path d="M14 3.75v4h4M9 12h6M9 15.5h6"></path></svg></span>
-            <span class="sidebar-subnav-label">Administrasi Karyawan</span>
-          </button>
         </div>
         <button class="sidebar-link" data-tab="stok" onclick="switchMainTab('stok')" title="Stok Baju" aria-label="Stok Baju">
           <span class="sidebar-link-icon" aria-hidden="true">
@@ -8700,11 +8581,11 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
           <span class="sidebar-link-arrow" aria-hidden="true">›</span>
         </button>
 
-        <button class="sidebar-link" data-tab="legalitas" onclick="switchMainTab('legalitas')" title="Legalitas Kesehatan" aria-label="Legalitas Kesehatan">
+        <button class="sidebar-link" data-tab="legalitas" onclick="switchMainTab('legalitas')" title="Legalitas Karyawan" aria-label="Legalitas Karyawan">
           <span class="sidebar-link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"></path><path d="M12 8v8M8 12h8"></path></svg>
           </span>
-          <span class="sidebar-link-copy"><strong>Legalitas Kesehatan</strong><small>Monitoring STR &amp; SIP</small></span>
+          <span class="sidebar-link-copy"><strong>Legalitas Karyawan</strong><small>Monitoring STR &amp; SIP</small></span>
           <span class="sidebar-link-arrow" aria-hidden="true">›</span>
         </button>
         <button class="sidebar-link" data-tab="phk" onclick="switchMainTab('phk')" title="Perhitungan Kompensasi PHK" aria-label="Perhitungan Kompensasi PHK">
@@ -9057,73 +8938,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     <!-- =====================================================================
          TAB 2: STOK BAJU ("Stock Dan Monitoring Baju")
          ===================================================================== -->
-    <!-- ADMINISTRASI KARYAWAN: form generator dokumen, bukan tampilan spreadsheet -->
-    <section id="sectionEmployeeDocuments" class="employee-documents-page" style="display:none;" aria-label="Administrasi Karyawan">
-      <div class="employee-documents-hero">
-        <div>
-          <div class="employee-documents-eyebrow">HUMAN CAPITAL · DOCUMENT GENERATOR</div>
-          <h2>Administrasi Karyawan</h2>
-          <p>Buat Offering Letter, Perjanjian Bersama, dan PKWT menggunakan template Word resmi RS Awal Bros.</p>
-        </div>
-        <a class="employee-documents-open" href="https://docs.google.com/spreadsheets/d/1oNX88fNrAn6hKwAj1d0hFMw0HcuTa2ESOfD3Uk-CiP8/edit" target="_blank" rel="noopener noreferrer">Buka Database <span aria-hidden="true">↗</span></a>
-      </div>
-
-      <div class="employee-doc-type-grid" role="group" aria-label="Pilih jenis dokumen">
-        <button type="button" class="employee-doc-type is-active" data-doc-type="ol" onclick="selectEmployeeDocumentType('ol')">
-          <span class="employee-doc-type-icon">OL</span><span><strong>Offering Letter</strong><small>Penawaran kompensasi karyawan baru</small></span><span class="employee-doc-type-check">✓</span>
-        </button>
-        <button type="button" class="employee-doc-type" data-doc-type="pb" onclick="selectEmployeeDocumentType('pb')">
-          <span class="employee-doc-type-icon">PB</span><span><strong>Perjanjian Bersama</strong><small>Perjanjian kerja sementara</small></span><span class="employee-doc-type-check">✓</span>
-        </button>
-        <button type="button" class="employee-doc-type" data-doc-type="pkwt" onclick="selectEmployeeDocumentType('pkwt')">
-          <span class="employee-doc-type-icon">PK</span><span><strong>PKWT</strong><small>Perjanjian kerja waktu tertentu</small></span><span class="employee-doc-type-check">✓</span>
-        </button>
-      </div>
-
-      <div class="employee-doc-layout">
-        <div class="employee-doc-form-card">
-          <div class="employee-doc-card-heading"><div><span class="employee-doc-step">FORM PENGISIAN</span><h3 id="employeeDocFormTitle">Offering Letter</h3><p id="employeeDocFormDesc">Isi data yang diperlukan untuk membuat Offering Letter.</p></div><span class="employee-doc-lock">Template resmi terkunci</span></div>
-          <form id="employeeDocumentForm" onsubmit="return submitEmployeeDocumentForm(event)">
-            <div class="employee-doc-fields">
-              <label class="employee-doc-field"><span>Nama lengkap <b>*</b></span><input id="edNama" name="nama" autocomplete="name" required placeholder="Nama sesuai identitas"></label>
-              <label class="employee-doc-field employee-doc-pb-pkwt"><span>NIK / Nomor Induk Karyawan <b>*</b></span><input id="edNik" name="nik" required placeholder="Masukkan NIK"></label>
-              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tempat lahir <b>*</b></span><input id="edTempatLahir" name="tempatLahir" required placeholder="Tempat lahir"></label>
-              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal lahir <b>*</b></span><input id="edTanggalLahir" name="tanggalLahir" type="date" required></label>
-              <label class="employee-doc-field employee-doc-pb-pkwt employee-doc-full"><span>Alamat <b>*</b></span><textarea id="edAlamat" name="alamat" rows="2" required placeholder="Alamat lengkap sesuai identitas"></textarea></label>
-              <label class="employee-doc-field"><span>Departemen / Divisi <b>*</b></span><select id="edDepartemen" name="departemen" required onchange="updateEmployeeJobOptions()"><option value="">Pilih departemen</option><option value="Keperawatan">Keperawatan</option><option value="Penunjang Medis">Penunjang Medis</option><option value="Pelayanan Medis">Pelayanan Medis</option></select></label>
-              <label class="employee-doc-field"><span>Bagian / Unit</span><input id="edBagian" name="bagian" placeholder="Bagian / Unit"></label>
-              <label class="employee-doc-field"><span>Jabatan / Posisi <b>*</b></span><select id="edJabatan" name="jabatan" required disabled><option value="">Pilih departemen terlebih dahulu</option></select></label>
-              <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk orientasi <b>*</b></span><input id="edTanggalOrientasi" name="tanggalOrientasi" type="date" required></label>
-              <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk efektif <b>*</b></span><input id="edTanggalEfektif" name="tanggalEfektif" type="date" required></label>
-              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal mulai kerja / kontrak <b>*</b></span><input id="edTanggalMulai" name="tanggalMulai" type="date" required></label>
-              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal berakhir <b>*</b></span><input id="edTanggalAkhir" name="tanggalAkhir" type="date" required></label>
-              <label class="employee-doc-field employee-doc-pb"><span>Tanggal dokumen PB <b>*</b></span><input id="edTanggalDokumen" name="tanggalDokumen" type="date" required><small>Tanggal dokumen dipisahkan dari tanggal mulai kerja untuk keperluan administrasi/backdate.</small></label>
-              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal pembuatan perjanjian <b>*</b></span><input id="edTanggalPerjanjian" name="tanggalPerjanjian" type="date" required><small>Bulan dan tahun pada nomor surat mengikuti tanggal pembuatan perjanjian, bukan tanggal mulai kontrak.</small></label>
-              <label class="employee-doc-field employee-doc-pay"><span>Gaji pokok / Upah (Rp) <b>*</b></span><input id="edGajiPokok" name="gajiPokok" type="number" min="0" step="1" inputmode="numeric" placeholder="Masukkan nominal" required></label>
-            </div>
-            <div class="employee-doc-allowance employee-doc-ol employee-doc-pay-summary">
-              <div><span>Tunjangan makan</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
-              <div><span>Tunjangan transport</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
-              <div class="employee-doc-gross"><span>Total gross per bulan</span><strong id="edTotalGross">Rp0</strong><small>Gaji pokok + tunjangan tetap</small></div>
-            </div>
-            <div class="employee-doc-numbering" id="employeeDocNumberingInfo" aria-live="polite">
-              <strong>Aturan nomor surat</strong>
-              <span id="employeeDocNumberingText">PB: nomor urut global. PKWT: nomor urut per departemen; seluruh jabatan dalam departemen yang sama melanjutkan urutan yang sama.</span>
-              <small>Nomor final dialokasikan server saat dokumen berhasil dibuat agar tidak terjadi nomor ganda.</small>
-            </div>
-            <div class="employee-doc-actions"><button type="reset" class="employee-doc-reset" onclick="window.setTimeout(()=>selectEmployeeDocumentType(window.employeeDocumentType||'ol'),0)">Kosongkan Form</button><button type="submit" class="employee-doc-generate"><span aria-hidden="true">▤</span> Siapkan Dokumen Word</button></div>
-            <div id="employeeDocFormMessage" class="employee-doc-form-message" role="status" aria-live="polite">Pilih jenis dokumen, lalu isi kolom yang ditandai wajib.</div>
-          </form>
-        </div>
-        <aside class="employee-doc-side-card">
-          <div class="employee-doc-side-icon">▤</div><h3>Template Word resmi</h3>
-          <p>Dokumen yang dihasilkan harus menggunakan file master OL, PB, atau PKWT yang sudah ditetapkan RS Awal Bros.</p>
-          <ul><li>Format dan tata letak dipertahankan.</li><li>Redaksi, pasal, dan nomor dokumen tidak ditulis ulang.</li><li>Hanya field data yang diizinkan yang diisi.</li><li>Hasil akhir berupa file Word (.docx) untuk diperiksa dan dicetak.</li></ul>
-          <div class="employee-doc-backend-note"><strong>Integrasi generator</strong><span>Form ini adalah antarmuka input. Pembuatan dan penyimpanan DOCX memerlukan fungsi server-side Google Apps Script yang memetakan data ke tiga template Word master.</span></div>
-        </aside>
-      </div>
-    </section>
-
     <section id="sectionStokBaju" style="display:none;">
       <div class="summary-strip" id="stockSummaryStrip"></div>
 
@@ -9311,7 +9125,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
           </article>
         </section>
 
-        <section id="sectionLegalitasKesehatan" class="legalitas-page" style="display:none;" aria-label="Legalitas Kesehatan">
+        <section id="sectionLegalitasKesehatan" class="legalitas-page" style="display:none;" aria-label="Legalitas Karyawan">
           <div class="legalitas-hero">
             <div class="legalitas-hero-copy">
               <div class="legalitas-hero-icon" aria-hidden="true">
@@ -9319,7 +9133,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
               </div>
               <div>
                 <div class="legalitas-eyebrow">HUMAN CAPITAL · LICENSE COMPLIANCE</div>
-                <h2>Legalitas Kesehatan</h2>
+                <h2>Legalitas Karyawan</h2>
                 <p>Monitoring STR dan SIP tenaga kesehatan berdasarkan rumah sakit, jabatan/profesi, dan unit kerja.</p>
               </div>
             </div>
@@ -9332,7 +9146,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
 
           <div class="legalitas-source-note" id="legalitasSourceNote">
             <span class="legalitas-source-dot"></span>
-            <span id="legalitasSourceStatus">Menghubungkan ke spreadsheet Legalitas Kesehatan...</span>
+            <span id="legalitasSourceStatus">Menghubungkan ke spreadsheet Legalitas Karyawan...</span>
           </div>
 
           <div class="legalitas-kpi-grid" id="legalitasKpiGrid">
@@ -10262,14 +10076,12 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const trackingSection = document.getElementById('sectionTracking');
       const stockSection = document.getElementById('sectionStokBaju');
       const resignSection = document.getElementById('sectionResignMonitoring');
-      const employeeDocumentsSection = document.getElementById('sectionEmployeeDocuments');
       const legalitasSection = document.getElementById('sectionLegalitasKesehatan');
       const phkSection = document.getElementById('sectionPHK');
 
       if (trackingSection) trackingSection.style.display = isTracking ? 'block' : 'none';
       if (stockSection) stockSection.style.display = isStock ? 'block' : 'none';
       if (resignSection) resignSection.style.display = 'none';
-      if (employeeDocumentsSection) employeeDocumentsSection.style.display = 'none';
       if (legalitasSection) legalitasSection.style.display = isLegalitas ? 'block' : 'none';
       if (phkSection) phkSection.style.display = isPHK ? 'block' : 'none';
 
@@ -10281,7 +10093,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const heading = document.getElementById('pageHeading');
       const subheading = document.getElementById('pageSubheading');
       if (heading) {
-        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : (isLegalitas ? 'Legalitas Kesehatan' : 'Perhitungan PHK'));
+        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : (isLegalitas ? 'Legalitas Karyawan' : 'Perhitungan PHK'));
       }
       if (subheading) {
         subheading.textContent = isTracking
@@ -10341,84 +10153,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       externalHCSheetLoaded = true;
     }
 
-    // Administrasi Karyawan: field form mengikuti template yang dipilih.
-    window.employeeDocumentType = 'ol';
-    // Master jabatan yang telah dikonfirmasi HC. Penomoran PKWT memakai DEPARTEMEN,
-    // bukan jabatan; karena itu semua jabatan dalam departemen yang sama berbagi counter.
-    const EMPLOYEE_DEPARTMENT_JOBS = {
-      'Keperawatan': ['Perawat'],
-      'Penunjang Medis': [
-        'Perawat Gigi', 'Perawat Anestesi', 'Penata Anestesi', 'Radiologi',
-        'Apoteker', 'Asisten Apoteker', 'Fisioterapis'
-      ],
-      'Pelayanan Medis': ['Dokter Umum / GP', 'Dokter MPP']
-    };
-
-    function updateEmployeeJobOptions(preserveValue) {
-      const dept = document.getElementById('edDepartemen');
-      const job = document.getElementById('edJabatan');
-      if (!dept || !job) return;
-      const previous = preserveValue ? job.value : '';
-      const jobs = EMPLOYEE_DEPARTMENT_JOBS[dept.value] || [];
-      job.innerHTML = '';
-      const first = document.createElement('option');
-      first.value = '';
-      first.textContent = dept.value ? 'Pilih jabatan' : 'Pilih departemen terlebih dahulu';
-      job.appendChild(first);
-      jobs.forEach(function(name) {
-        const option = document.createElement('option');
-        option.value = name;
-        option.textContent = name;
-        job.appendChild(option);
-      });
-      job.disabled = jobs.length === 0;
-      if (previous && jobs.indexOf(previous) !== -1) job.value = previous;
-    }
-
-    function selectEmployeeDocumentType(type) {
-      const root = document.getElementById('sectionEmployeeDocuments');
-      if (!root) return;
-      window.employeeDocumentType = type;
-      root.dataset.docType = type;
-      document.querySelectorAll('.employee-doc-type').forEach(btn => btn.classList.toggle('is-active', btn.dataset.docType === type));
-      const title = document.getElementById('employeeDocFormTitle');
-      const desc = document.getElementById('employeeDocFormDesc');
-      const labels = {ol:['Offering Letter','Isi data penempatan dan kompensasi calon karyawan.'],pb:['Perjanjian Bersama','Isi identitas karyawan dan periode kerja sementara.'],pkwt:['PKWT','Isi identitas karyawan dan periode kontrak kerja.']};
-      if (title) title.textContent = labels[type][0];
-      if (desc) desc.textContent = labels[type][1];
-      root.querySelectorAll('[required]').forEach(el => { el.required = el.closest('.employee-doc-ol') ? type==='ol' : (el.closest('.employee-doc-pb') ? type==='pb' : (el.closest('.employee-doc-pb-pkwt') ? type!=='ol' : true)); });
-      const agreementDate = document.getElementById('edTanggalPerjanjian');
-      if (agreementDate) agreementDate.required = type === 'pkwt';
-      const pbDate = document.getElementById('edTanggalDokumen');
-      if (pbDate) pbDate.required = type === 'pb';
-      updateEmployeeDocGross();
-      updateEmployeeJobOptions(true);
-      const numbering = document.getElementById('employeeDocNumberingText');
-      if (numbering) numbering.textContent = type === 'pb'
-        ? 'PB: satu nomor urut global untuk seluruh departemen dan jabatan dalam tahun yang sama.'
-        : (type === 'pkwt'
-          ? 'PKWT: satu nomor urut untuk setiap departemen dalam tahun yang sama. Semua jabatan di departemen tersebut melanjutkan urutan yang sama.'
-          : 'OL: nomor surat mengikuti ketentuan yang sudah tercantum pada template OL.');
-      const msg = document.getElementById('employeeDocFormMessage');
-      if (msg) msg.textContent = 'Form ' + labels[type][0] + ' aktif. Hanya data yang diperlukan untuk dokumen ini yang ditampilkan.';
-    }
-    function updateEmployeeDocGross() {
-      const input = document.getElementById('edGajiPokok');
-      const out = document.getElementById('edTotalGross');
-      if (!input || !out) return;
-      const n = Math.max(0, Number(input.value) || 0) + 800000;
-      out.textContent = 'Rp' + n.toLocaleString('id-ID');
-    }
-    document.addEventListener('input', function(e){ if (e.target && e.target.id==='edGajiPokok') updateEmployeeDocGross(); });
-    function submitEmployeeDocumentForm(event) {
-      event.preventDefault();
-      const form = document.getElementById('employeeDocumentForm');
-      if (!form || !form.reportValidity()) return false;
-      const message = document.getElementById('employeeDocFormMessage');
-      if (message) message.textContent = 'Data sudah lolos pemeriksaan formulir. Generator DOCX belum dapat dijalankan sampai fungsi server-side Google Apps Script dan lokasi tiga template master dihubungkan. Tidak ada dokumen contoh atau template pengganti yang dibuat.';
-      return false;
-    }
-
     function switchTrackingSubView(view) {
       const appShellForSubnav = document.getElementById('appShell');
       if (appShellForSubnav) appShellForSubnav.dataset.mainTab = 'tracking';
@@ -10427,14 +10161,12 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
 
       const isMonitoring = view === 'monitoring';
       const isResign = view === 'resign';
-      const isDocuments = view === 'documents';
-      const isCandidates = !isMonitoring && !isResign && !isDocuments;
+      const isCandidates = !isMonitoring && !isResign;
 
       const section = document.getElementById('sectionTracking');
       const chartsSection = document.getElementById('chartsSection');
       const monthlySection = document.getElementById('monthlyMonitoringSection');
       const resignSection = document.getElementById('sectionResignMonitoring');
-      const documentsSection = document.getElementById('sectionEmployeeDocuments');
       const toolbar = document.getElementById('toolbarTracking');
       const stockToolbar = document.getElementById('toolbarStock');
       const heading = document.getElementById('pageHeading');
@@ -10443,17 +10175,13 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const candidateSubnav = document.getElementById('subnavCandidateList');
       const monitoringSubnav = document.getElementById('subnavMonthlyMonitoring');
       const resignSubnav = document.getElementById('subnavResignMonitoring');
-      const documentsSubnav = document.getElementById('subnavEmployeeDocuments');
 
       document.body.classList.toggle('monitoring-mode', isMonitoring);
       if (section) {
         section.classList.toggle('monitoring-mode', isMonitoring);
-        // Daftar kandidat hanya tampil pada submenu Daftar Kandidat.
-        // Sembunyikan juga saat Monitoring Resign maupun Administrasi Karyawan.
-        section.style.display = (isResign || isDocuments) ? 'none' : 'block';
+        section.style.display = isResign ? 'none' : 'block';
       }
       if (resignSection) resignSection.style.display = isResign ? 'block' : 'none';
-      if (documentsSection) documentsSection.style.display = isDocuments ? 'block' : 'none';
 
       if (chartsSection) chartsSection.style.display = isMonitoring ? 'block' : (isCandidates && chartsVisible ? 'block' : 'none');
       if (monthlySection) monthlySection.style.display = isMonitoring ? 'block' : 'none';
@@ -10472,33 +10200,24 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         if (isResign) resignSubnav.setAttribute('aria-current', 'page');
         else resignSubnav.removeAttribute('aria-current');
       }
-      if (documentsSubnav) {
-        if (isDocuments) documentsSubnav.setAttribute('aria-current', 'page');
-        else documentsSubnav.removeAttribute('aria-current');
-      }
 
       if (heading) {
-        heading.textContent = isDocuments ? 'Administrasi Karyawan'
-          : (isResign ? 'Monitoring Karyawan Resign'
-          : (isMonitoring ? 'Monitoring Rekrutmen Bulanan' : 'Tracking Hiring'));
+        heading.textContent = isResign ? 'Monitoring Karyawan Resign'
+          : (isMonitoring ? 'Monitoring Rekrutmen Bulanan' : 'Tracking Hiring');
       }
       if (subheading) {
-        subheading.textContent = isDocuments
-          ? 'Kelola database administrasi dan dokumen karyawan baru.'
-          : (isResign
-            ? 'Pantau data exit interview, tren tanggal terakhir kerja, unit terdampak, dan alasan pengunduran diri.'
-            : (isMonitoring
-              ? 'Rekap seluruh jabatan berdasarkan bulan lamaran, hasil seleksi, dan perkembangan kandidat.'
-              : 'Kelola proses seleksi dan perjalanan kandidat.'));
+        subheading.textContent = isResign
+          ? 'Pantau data exit interview, tren tanggal terakhir kerja, unit terdampak, dan alasan pengunduran diri.'
+          : (isMonitoring
+            ? 'Rekap seluruh jabatan berdasarkan bulan lamaran, hasil seleksi, dan perkembangan kandidat.'
+            : 'Kelola proses seleksi dan perjalanan kandidat.');
       }
 
-      const activeSubnav = isDocuments ? documentsSubnav : (isResign ? resignSubnav : (isMonitoring ? monitoringSubnav : candidateSubnav));
+      const activeSubnav = isResign ? resignSubnav : (isMonitoring ? monitoringSubnav : candidateSubnav);
       replayNavPulse(activeSubnav);
-      replayPortalView(isDocuments ? documentsSection : (isResign ? resignSection : (isMonitoring ? monthlySection : section)));
+      replayPortalView(isResign ? resignSection : (isMonitoring ? monthlySection : section));
 
-      if (isDocuments) {
-        selectEmployeeDocumentType(window.employeeDocumentType || 'ol');
-      } else if (isResign) {
+      if (isResign) {
         // Render/read data only after the resign dashboard is visible.
         requestAnimationFrame(function () {
           if (typeof loadResignDashboard === 'function') loadResignDashboard(false);
@@ -13702,11 +13421,11 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         if (savedSidebarState === '1' && window.innerWidth > 920) toggleDesktopSidebar(true);
       } catch (e) {}
       window.addEventListener('resize', function () {
-        if (((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) <= 920 && appShell) {
+        if (window.innerWidth <= 920 && appShell) {
           appShell.classList.remove('sidebar-collapsed');
           const collapseButton = document.getElementById('sidebarCollapseToggle');
           if (collapseButton) collapseButton.setAttribute('aria-expanded', 'true');
-        } else if (((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) > 920 && appShell) {
+        } else if (window.innerWidth > 920 && appShell) {
           try {
             if (localStorage.getItem('portalSidebarCollapsed') === '1') appShell.classList.add('sidebar-collapsed');
           } catch (e) {}
@@ -14393,7 +14112,7 @@ function addMagnetic() {
   if (!shell) return;
 
   function syncLayoutMode() {
-    var mobile = ((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) <= 920;
+    var mobile = window.innerWidth <= 920;
     if (mobile) {
       shell.classList.remove('sidebar-collapsed');
       if (toggle) {
@@ -14644,7 +14363,7 @@ function loadLegalitasData(force) {
     return;
   }
   legalitasLoading = true;
-  legalitasSetSource('Mengambil data STR/SIP dari spreadsheet Legalitas Kesehatan...', false);
+  legalitasSetSource('Mengambil data STR/SIP dari spreadsheet Legalitas Karyawan...', false);
   var table = document.getElementById('legalitasGroupedTables');
   if (table) table.innerHTML = '<div class="legalitas-empty">Mengambil data legalitas tenaga kesehatan...</div>';
 
@@ -14652,7 +14371,7 @@ function loadLegalitasData(force) {
     .withSuccessHandler(function(res) {
       legalitasLoading = false;
       if (!res || res.success !== true) {
-        legalitasSetSource((res && res.message) || 'Gagal membaca data Legalitas Kesehatan.', true);
+        legalitasSetSource((res && res.message) || 'Gagal membaca data Legalitas Karyawan.', true);
         if (table) table.innerHTML = '<div class="legalitas-empty">Data belum dapat dimuat. Periksa akses spreadsheet.</div>';
         return;
       }
@@ -14675,7 +14394,7 @@ function loadLegalitasData(force) {
     .withFailureHandler(function(err) {
       legalitasLoading = false;
       var message = err && err.message ? err.message : String(err || 'Kesalahan tidak diketahui');
-      legalitasSetSource('Gagal terhubung ke spreadsheet Legalitas Kesehatan: ' + message, true);
+      legalitasSetSource('Gagal terhubung ke spreadsheet Legalitas Karyawan: ' + message, true);
       if (table) table.innerHTML = '<div class="legalitas-empty">Gagal memuat data: ' + legalitasEscape(message) + '</div>';
     })
     .getLegalitasData();
@@ -15751,38 +15470,6 @@ function phkCancel(id) {
       phkUpdatePreview();
     });
 
-</script>
-
-
-<script>
-/* MOBILE VIEWPORT GUARD — ignore virtual-keyboard and pinch-zoom resize noise. */
-(function () {
-  'use strict';
-  var lastLayoutWidth = document.documentElement.clientWidth;
-  var resizeQueued = false;
-  function stableWidth() {
-    return (window.screen && window.screen.width) ? window.screen.width : document.documentElement.clientWidth;
-  }
-  function onResize() {
-    if (resizeQueued) return;
-    resizeQueued = true;
-    window.requestAnimationFrame(function () {
-      resizeQueued = false;
-      var nextWidth = stableWidth();
-      // Height-only changes are normal when the mobile keyboard opens/closes.
-      if (Math.abs(nextWidth - lastLayoutWidth) < 2) return;
-      lastLayoutWidth = nextWidth;
-      document.documentElement.classList.toggle('portal-mobile-layout', nextWidth <= 920);
-    });
-  }
-  document.documentElement.classList.toggle('portal-mobile-layout', stableWidth() <= 920);
-  window.addEventListener('resize', onResize, { passive: true });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', function () {
-      // Intentionally do not resize/rebuild the app when the on-screen keyboard appears.
-    }, { passive: true });
-  }
-})();
 </script>
 
 </body>
