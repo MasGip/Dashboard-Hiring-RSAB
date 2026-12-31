@@ -9206,7 +9206,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
               <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal berakhir <b>*</b></span><input id="edTanggalAkhir" name="tanggalAkhir" type="date" required></label>
               <label class="employee-doc-field employee-doc-pb"><span>Tanggal dokumen PB <b>*</b></span><input id="edTanggalDokumen" name="tanggalDokumen" type="date" required><small>Tanggal dokumen dipisahkan dari tanggal mulai kerja untuk keperluan administrasi/backdate.</small></label>
               <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal pembuatan perjanjian <b>*</b></span><input id="edTanggalPerjanjian" name="tanggalPerjanjian" type="date" required><small>Bulan dan tahun pada nomor surat mengikuti tanggal pembuatan perjanjian, bukan tanggal mulai kontrak.</small></label>
-              <label class="employee-doc-field employee-doc-pay"><span>Gaji pokok / Upah (Rp) <b>*</b></span><input id="edGajiPokok" name="gajiPokok" type="number" min="0" step="1" inputmode="numeric" placeholder="Masukkan nominal" required></label>
+              <label class="employee-doc-field employee-doc-pay"><span>Gaji pokok / Upah (Rp) <b>*</b></span><input id="edGajiPokok" name="gajiPokok" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan nominal" oninput="formatEmployeeDocCurrency(this)" required></label>
             </div>
             <div class="employee-doc-allowance employee-doc-ol employee-doc-pay-summary">
               <div><span>Tunjangan makan</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
@@ -10627,11 +10627,23 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const msg = document.getElementById('employeeDocFormMessage');
       if (msg) msg.textContent = 'Form ' + labels[type][0] + ' aktif. Hanya data yang diperlukan untuk dokumen ini yang ditampilkan.';
     }
+    // Format nominal Rupiah dengan pemisah ribuan titik saat pengguna mengetik.
+    function employeeDocDigits_(value) {
+      return String(value == null ? '' : value).replace(/\D/g, '');
+    }
+    function formatEmployeeDocCurrency(input) {
+      if (!input) return;
+      const digits = employeeDocDigits_(input.value);
+      const formatted = digits ? Number(digits).toLocaleString('id-ID') : '';
+      input.value = formatted;
+      updateEmployeeDocGross();
+    }
     function updateEmployeeDocGross() {
       const input = document.getElementById('edGajiPokok');
       const out = document.getElementById('edTotalGross');
       if (!input || !out) return;
-      const n = Math.max(0, Number(input.value) || 0) + 800000;
+      const salary = Number(employeeDocDigits_(input.value)) || 0;
+      const n = Math.max(0, salary) + 800000;
       out.textContent = 'Rp' + n.toLocaleString('id-ID');
     }
     document.addEventListener('input', function(e){ if (e.target && e.target.id==='edGajiPokok') updateEmployeeDocGross(); });
@@ -10660,7 +10672,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         tanggalAkhir: document.getElementById('edTanggalAkhir').value,
         tanggalDokumen: document.getElementById('edTanggalDokumen').value,
         tanggalPerjanjian: document.getElementById('edTanggalPerjanjian').value,
-        gajiPokok: document.getElementById('edGajiPokok').value
+        gajiPokok: employeeDocDigits_(document.getElementById('edGajiPokok').value)
       };
       const button = form.querySelector('button[type="submit"]');
       if (button) { button.disabled = true; button.dataset.originalText = button.textContent; button.textContent = 'Membuat dokumen...'; }
