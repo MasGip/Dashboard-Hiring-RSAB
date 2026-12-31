@@ -8632,6 +8632,18 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     #sectionHCPengembangan .hcdev-profile-select{min-width:260px;display:grid;gap:5px}
     #sectionHCPengembangan .hcdev-profile-select label{font-size:11px;font-weight:750;color:#60757a}
     #sectionHCPengembangan .hcdev-profile-select select,#sectionHCPengembangan .hcdev-table-actions input{min-height:40px;border:1px solid #dce6e8;border-radius:9px;padding:8px 11px;background:#fff;color:#253d43;font:inherit;font-size:12px;min-width:0}
+    #sectionHCPengembangan .hcdev-profile-select input{min-height:40px;width:100%;border:1px solid #dce6e8;border-radius:9px;padding:8px 11px;background:#fff;color:#253d43;font:inherit;font-size:12px;min-width:0}
+    #sectionHCPengembangan .hcdev-profile-select input:focus,#sectionHCPengembangan .hcdev-profile-select select:focus{outline:2px solid rgba(17,145,132,.18);border-color:#159889}
+    #sectionHCPengembangan .hcdev-training-event{padding:13px;border:1px solid #dcebe8;border-left:4px solid #159889;border-radius:12px;background:linear-gradient(135deg,#fbfefd,#f5faf9);display:grid;gap:9px}
+    #sectionHCPengembangan .hcdev-training-event-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    #sectionHCPengembangan .hcdev-training-event-number{display:inline-flex;padding:4px 8px;border-radius:20px;background:#e5f5f1;color:#087c73;font-size:10px;font-weight:800;white-space:nowrap}
+    #sectionHCPengembangan .hcdev-training-event-title{font-size:12px;font-weight:800;color:#20464b;line-height:1.55}
+    #sectionHCPengembangan .hcdev-training-event-cost{font-size:12px;font-weight:800;color:#087c73;text-align:right;white-space:nowrap}
+    #sectionHCPengembangan .hcdev-training-event-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    #sectionHCPengembangan .hcdev-training-event-meta>div{padding:8px;border:1px solid #e9f0ef;border-radius:8px;background:#fff;min-width:0}
+    #sectionHCPengembangan .hcdev-training-event-meta small{display:block;margin:0 0 3px;color:#829196;font-size:9px;font-weight:750;text-transform:uppercase;letter-spacing:.03em}
+    #sectionHCPengembangan .hcdev-training-event-meta span{display:block;color:#405b60;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+    #sectionHCPengembangan .hcdev-training-event-status{display:inline-flex;width:max-content;max-width:100%;padding:4px 8px;border-radius:20px;background:#edf7f1;color:#28784f;font-size:10px;font-weight:750}
     #sectionHCPengembangan .hcdev-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
     #sectionHCPengembangan .hcdev-profile-grid>div,#sectionHCPengembangan .hcdev-summary-card{padding:12px;border:1px solid #e8eeee;border-radius:11px;background:#f9fcfb;min-width:0}
     #sectionHCPengembangan .hcdev-profile-grid small,#sectionHCPengembangan .hcdev-summary-card small{display:block;color:#7b8d91;font-size:10px;font-weight:700;margin-bottom:5px}
@@ -9682,7 +9694,9 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
                   <p>Pilih karyawan untuk melihat riwayat pelatihan dan komitmen ikatan dinas yang terhubung melalui NIK.</p>
                 </div>
                 <div class="hcdev-profile-select">
-                  <label for="hcDevEmployeeSelect">Pilih karyawan</label>
+                  <label for="hcDevEmployeeSearch">Cari nama atau NIK karyawan</label>
+                  <input id="hcDevEmployeeSearch" type="search" placeholder="Ketik nama karyawan atau NIK..." autocomplete="off" oninput="renderHCDevEmployeeOptions()" aria-label="Cari karyawan berdasarkan nama atau NIK">
+                  <label for="hcDevEmployeeSelect">Pilih hasil pencarian</label>
                   <select id="hcDevEmployeeSelect" onchange="renderHCDevEmployeeProfile()"><option value="">Pilih karyawan</option></select>
                 </div>
               </div>
@@ -10504,7 +10518,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       } else if (isHCDev) {
         document.body.classList.remove('monitoring-mode');
         switchHCDevPanel('dashboard');
-        loadExternalHCSheet(true);
+        loadExternalHCSheet(false);
       }
 
       if (window.refreshPortalInteractions) {
@@ -13704,8 +13718,12 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     // HC Pengembangan — integrasi dua arah dengan spreadsheet sumber.
     let hcDevData = {training:{headers:[],rows:[]},bonds:{headers:[],rows:[]}};
     let hcDevView = 'training', hcDevEditing = null;
+    let hcDevLoaded = false, hcDevLoading = false;
     function loadExternalHCSheet(force) {
       const status = document.getElementById('hcDevStatus');
+      if (hcDevLoaded && !force) return;
+      if (hcDevLoading) return;
+      hcDevLoading = true;
       if (status) status.textContent = 'Mengambil data dari spreadsheet...';
       if (!(window.google && google.script && google.script.run)) {
         if (status) status.textContent = 'Aplikasi harus dibuka melalui URL Web App Google Apps Script agar dapat terhubung ke spreadsheet.';
@@ -13714,9 +13732,13 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       google.script.run.withSuccessHandler(function(res){
         if (!res || !res.success) { if(status) status.textContent = (res && res.message) || 'Gagal membaca database.'; return; }
         hcDevData = {training:res.training,bonds:res.bonds};
-        updateHCDevMetrics(); renderHCDevTable(); renderHCDevEmployeeOptions(); renderHCDevEmployeeProfile();
-        if(status) status.textContent = 'Sinkronisasi berhasil · ' + new Date().toLocaleString('id-ID') + ' · perubahan tersimpan ke spreadsheet utama.';
-      }).withFailureHandler(function(err){if(status) status.textContent='Gagal terhubung: '+(err.message||err);}).getHCDevExternalData();
+        hcDevLoaded = true; hcDevLoading = false;
+        updateHCDevMetrics();
+        const tablePanel = document.getElementById('hcDevTablePanel');
+        if (tablePanel && tablePanel.style.display !== 'none') renderHCDevTable();
+        renderHCDevEmployeeOptions(); renderHCDevEmployeeProfile();
+        if(status) status.textContent = 'Data siap · '+(res.training.rows||[]).length.toLocaleString('id-ID')+' baris pelatihan · '+(res.bonds.rows||[]).length.toLocaleString('id-ID')+' baris ikatan dinas · '+new Date().toLocaleTimeString('id-ID');
+      }).withFailureHandler(function(err){hcDevLoading=false;if(status) status.textContent='Gagal terhubung: '+(err.message||err);}).getHCDevExternalData();
     }
     function setHCDevView(view){
       hcDevView=view;
@@ -13754,6 +13776,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const select = document.getElementById('hcDevEmployeeSelect');
       if (!select) return;
       const current = select.value;
+      const query = String((document.getElementById('hcDevEmployeeSearch') || {}).value || '').trim().toLocaleLowerCase('id-ID');
       const map = new Map();
       (hcDevData.training.rows || []).forEach(function(row) {
         const v = row.display || [];
@@ -13767,10 +13790,56 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         if (!nik) return;
         if (!map.has(nik)) map.set(nik, {nik:nik, nama:String(v[3] || '').trim(), unit:String(v[4] || '').trim(), jabatan:String(v[5] || '').trim()});
       });
-      const list = Array.from(map.values()).sort(function(a,b){return a.nama.localeCompare(b.nama,'id');});
-      select.innerHTML = '<option value="">Pilih karyawan ('+list.length.toLocaleString('id-ID')+' karyawan)</option>' +
+      const all = Array.from(map.values()).sort(function(a,b){return a.nama.localeCompare(b.nama,'id');});
+      const list = query ? all.filter(function(x){return (x.nama+' '+x.nik+' '+x.unit+' '+x.jabatan).toLocaleLowerCase('id-ID').includes(query);}) : all;
+      select.innerHTML = '<option value="">'+(query ? (list.length ? 'Pilih karyawan ('+list.length+' hasil)' : 'Tidak ada karyawan yang cocok') : 'Pilih karyawan ('+list.length.toLocaleString('id-ID')+' karyawan)')+'</option>' +
         list.map(function(x){return '<option value="'+escapeAttr(x.nik)+'">'+escapeHtml(x.nama||x.nik)+' · '+escapeHtml(x.nik)+'</option>';}).join('');
-      if (current && map.has(current)) select.value = current;
+      if (current && list.some(function(x){return x.nik===current;})) select.value = current;
+      else if (current) {
+        select.value = '';
+        renderHCDevEmployeeProfile();
+      }
+    }
+
+    function hcDevLineMap(value) {
+      const map = new Map();
+      hcDevNumberedLines(value).forEach(function(item){ map.set(Number(item.number), String(item.text || '').trim()); });
+      return map;
+    }
+    function hcDevTrainingEvents(row) {
+      const v = row.display || [];
+      const names = hcDevNumberedLines(v[6]);
+      if (!names.length) return [];
+      const providers = hcDevLineMap(v[7]);
+      const starts = hcDevLineMap(v[8]);
+      const ends = hcDevLineMap(v[9]);
+      const costs = hcDevLineMap(v[10]);
+      const certificates = hcDevLineMap(v[13]);
+      const expiry = hcDevLineMap(v[15]);
+      const statuses = hcDevLineMap(v[11]);
+      const statusText = String(v[11] || '').trim();
+      return names.map(function(item){
+        const n = Number(item.number);
+        return {
+          number:n, name:item.text, provider:providers.get(n)||'', start:starts.get(n)||'', end:ends.get(n)||'',
+          cost:costs.get(n)||'', status:statuses.get(n)||statusText, certificate:certificates.get(n)||'', expiry:expiry.get(n)||''
+        };
+      });
+    }
+    function hcDevTrainingEventHtml(item) {
+      const dateText = item.start ? (item.start + (item.end ? ' – ' + item.end : '')) : (item.end || 'Tanggal belum tersedia');
+      const meta = [
+        ['Penyelenggara', item.provider || 'Belum dicantumkan'],
+        ['Tanggal pelaksanaan', dateText],
+        ['Sertifikat / SK', item.certificate || 'Belum tersedia'],
+        ['Masa berlaku sertifikat (ED)', item.expiry || 'Belum dicantumkan']
+      ];
+      return '<article class="hcdev-training-event">' +
+        '<div class="hcdev-training-event-head"><div><span class="hcdev-training-event-number">Pelatihan ke-'+item.number+'</span><div class="hcdev-training-event-title">'+escapeHtml(item.name)+'</div></div>' +
+        (item.cost ? '<div class="hcdev-training-event-cost">'+escapeHtml(item.cost)+'</div>' : '') + '</div>' +
+        '<div class="hcdev-training-event-meta">'+meta.map(function(m){return '<div><small>'+m[0]+'</small><span>'+escapeHtml(m[1])+'</span></div>';}).join('')+'</div>' +
+        (item.status ? '<span class="hcdev-training-event-status">Status: '+escapeHtml(item.status)+'</span>' : '') +
+        '</article>';
     }
 
     function renderHCDevEmployeeProfile() {
@@ -13799,8 +13868,9 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       document.getElementById('hcDevProfileNIK').textContent=nik;
       document.getElementById('hcDevProfileUnit').textContent=unit;
       document.getElementById('hcDevProfileRole').textContent=role;
+      const trainingEvents=trainings.reduce(function(all,r){return all.concat(hcDevTrainingEvents(r));},[]);
       const totalCost=trainings.reduce(function(sum,r){return sum+hcMoney((r.values||[])[10]);},0);
-      document.getElementById('hcDevProfileTrainingCount').textContent=trainings.length.toLocaleString('id-ID');
+      document.getElementById('hcDevProfileTrainingCount').textContent=trainingEvents.length.toLocaleString('id-ID');
       document.getElementById('hcDevProfileTrainingCost').textContent='Rp '+totalCost.toLocaleString('id-ID');
       const activeBond=bonds.find(function(r){return /aktif/i.test(String((r.display||[])[15]||''));}) || bonds[0];
       document.getElementById('hcDevProfileBondStatus').textContent=activeBond ? (activeBond.display[15]||'Belum ditentukan') : 'Tidak ada data';
@@ -13808,10 +13878,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       document.getElementById('hcDevProfileTrainingMeta').textContent=trainings.length.toLocaleString('id-ID')+' catatan';
       document.getElementById('hcDevProfileBondMeta').textContent=bonds.length.toLocaleString('id-ID')+' catatan';
       const trainingList=document.getElementById('hcDevProfileTrainingList');
-      trainingList.innerHTML=trainings.length?trainings.map(function(r){
-        const v=r.display||[];
-        return '<div class="hcdev-profile-entry"><strong>'+escapeHtml(v[6]||'Nama pelatihan belum diisi')+'</strong><small>'+escapeHtml(v[7]||'Penyelenggara belum diisi')+' · '+escapeHtml(v[8]||'')+(v[9]?' – '+escapeHtml(v[9]):'')+'</small><small>Biaya: '+escapeHtml(v[10]||'—')+' · Status: '+escapeHtml(v[11]||'—')+'</small></div>';
-      }).join(''):'<div class="hcdev-empty">Belum ada riwayat pelatihan untuk karyawan ini.</div>';
+      trainingList.innerHTML=trainingEvents.length?trainingEvents.map(hcDevTrainingEventHtml).join(''):'<div class="hcdev-empty">Belum ada riwayat pelatihan untuk karyawan ini.</div>';
       const bondList=document.getElementById('hcDevProfileBondList');
       bondList.innerHTML=bonds.length?bonds.map(function(r){
         const v=r.display||[];
