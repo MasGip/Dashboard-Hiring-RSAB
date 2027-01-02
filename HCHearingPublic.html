@@ -45,3 +45,20 @@ $('reportForm').addEventListener('submit',async ev=>{ev.preventDefault();const b
 @media(max-width:700px){.brand .mark.brand-logo{width:132px;height:40px;min-width:132px}.consult-scene.abe-gif-scene{width:100%;min-width:0;height:145px;margin-top:0}.consult-scene.abe-gif-scene .abe-user-gif{max-height:145px}}
 @media(prefers-reduced-motion:reduce){.consult-scene.abe-gif-scene .abe-user-gif{animation:none!important}}
 </style>
+
+
+<style id="hc-hearing-visibility-safety-fix">
+/* Keep public HC Hearing content visible even if IntersectionObserver is unavailable
+   or the page is rendered inside an Apps Script frame with a different scroll root. */
+body .reveal,
+body .reveal.visible,
+body section.hero.reveal,
+body form#reportForm.reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+body form#reportForm {
+  display: block !important;
+}
+</style>
