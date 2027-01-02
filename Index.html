@@ -2911,9 +2911,21 @@
       border: 1px solid rgba(226,250,248,.08);
     }
     .app-shell .sidebar-subnav-link[aria-current="page"] {
-      background: rgba(89, 214, 205, .16);
-      border-color: rgba(145, 235, 226, .20);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+      color: #f2ffff;
+      background: linear-gradient(105deg, rgba(58, 205, 192, .30), rgba(35, 150, 155, .17));
+      border-color: rgba(145, 235, 226, .42);
+      box-shadow: inset 3px 0 0 #65e0d1, 0 5px 15px rgba(4, 35, 42, .16), inset 0 1px 0 rgba(255,255,255,.10);
+      transform: translateX(2px);
+    }
+    .app-shell .sidebar-subnav-link[aria-current="page"] .sidebar-subnav-icon {
+      color: #8ff5e6;
+    }
+    .hcdev-panel-transition {
+      animation: hcdevPanelReveal .34s cubic-bezier(.2,.75,.25,1) both;
+    }
+    @keyframes hcdevPanelReveal {
+      from { opacity: .55; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 760px) {
       #chartsSection .analytics-picker-menu { min-width: 0; left: 0; right: 0; }
@@ -8697,78 +8709,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
   justify-content: center;
 }
 </style>
-
-<style id="rsab-exclusive-module-navigation-fix">
-/* Each Portal HRD module occupies the content area alone. */
-#appShell[data-main-tab="tracking"] #sectionStokBaju,
-#appShell[data-main-tab="tracking"] #sectionLegalitasKesehatan,
-#appShell[data-main-tab="tracking"] #sectionPHK,
-#appShell[data-main-tab="tracking"] #sectionHCPengembangan,
-#appShell[data-main-tab="tracking"] #sectionHCHearing { display:none !important; }
-#appShell[data-main-tab="tracking"][data-subtab="documents"] #sectionTracking,
-#appShell[data-main-tab="tracking"][data-subtab="documents"] #sectionResignMonitoring { display:none !important; }
-#appShell[data-main-tab="tracking"][data-subtab="resign"] #sectionTracking,
-#appShell[data-main-tab="tracking"][data-subtab="resign"] #sectionEmployeeDocuments { display:none !important; }
-#appShell[data-main-tab="tracking"]:not([data-subtab="documents"]):not([data-subtab="resign"]) #sectionEmployeeDocuments,
-#appShell[data-main-tab="tracking"]:not([data-subtab="documents"]):not([data-subtab="resign"]) #sectionResignMonitoring { display:none !important; }
-#appShell[data-main-tab="tracking"][data-subtab="documents"] #sectionEmployeeDocuments { display:block !important; }
-#appShell[data-main-tab="tracking"][data-subtab="resign"] #sectionResignMonitoring { display:block !important; }
-#appShell[data-main-tab="stok"] #sectionTracking,
-#appShell[data-main-tab="stok"] #sectionEmployeeDocuments,
-#appShell[data-main-tab="stok"] #sectionResignMonitoring,
-#appShell[data-main-tab="stok"] #sectionLegalitasKesehatan,
-#appShell[data-main-tab="stok"] #sectionPHK,
-#appShell[data-main-tab="stok"] #sectionHCPengembangan,
-#appShell[data-main-tab="stok"] #sectionHCHearing { display:none !important; }
-#appShell[data-main-tab="stok"] #sectionStokBaju { display:block !important; }
-#appShell[data-main-tab="legalitas"] #sectionTracking,
-#appShell[data-main-tab="legalitas"] #sectionEmployeeDocuments,
-#appShell[data-main-tab="legalitas"] #sectionResignMonitoring,
-#appShell[data-main-tab="legalitas"] #sectionStokBaju,
-#appShell[data-main-tab="legalitas"] #sectionPHK,
-#appShell[data-main-tab="legalitas"] #sectionHCPengembangan,
-#appShell[data-main-tab="legalitas"] #sectionHCHearing { display:none !important; }
-#appShell[data-main-tab="legalitas"] #sectionLegalitasKesehatan { display:block !important; }
-#appShell[data-main-tab="phk"] #sectionTracking,
-#appShell[data-main-tab="phk"] #sectionEmployeeDocuments,
-#appShell[data-main-tab="phk"] #sectionResignMonitoring,
-#appShell[data-main-tab="phk"] #sectionStokBaju,
-#appShell[data-main-tab="phk"] #sectionLegalitasKesehatan,
-#appShell[data-main-tab="phk"] #sectionHCPengembangan,
-#appShell[data-main-tab="phk"] #sectionHCHearing { display:none !important; }
-#appShell[data-main-tab="phk"] #sectionPHK { display:block !important; }
-#appShell[data-main-tab="hcdev"] #sectionTracking,
-#appShell[data-main-tab="hcdev"] #sectionEmployeeDocuments,
-#appShell[data-main-tab="hcdev"] #sectionResignMonitoring,
-#appShell[data-main-tab="hcdev"] #sectionStokBaju,
-#appShell[data-main-tab="hcdev"] #sectionLegalitasKesehatan,
-#appShell[data-main-tab="hcdev"] #sectionPHK,
-#appShell[data-main-tab="hcdev"] #sectionHCHearing { display:none !important; }
-#appShell[data-main-tab="hcdev"] #sectionHCPengembangan { display:block !important; }
-#appShell[data-main-tab="hchearing"] #sectionTracking,
-#appShell[data-main-tab="hchearing"] #sectionEmployeeDocuments,
-#appShell[data-main-tab="hchearing"] #sectionResignMonitoring,
-#appShell[data-main-tab="hchearing"] #sectionStokBaju,
-#appShell[data-main-tab="hchearing"] #sectionLegalitasKesehatan,
-#appShell[data-main-tab="hchearing"] #sectionPHK,
-#appShell[data-main-tab="hchearing"] #sectionHCPengembangan { display:none !important; }
-#appShell[data-main-tab="hchearing"] #sectionHCHearing { display:block !important; }
-/* Tampilan modul eksklusif: banner sambutan hanya untuk halaman Tracking Hiring. */
-#appShell[data-main-tab]:not([data-main-tab="tracking"]) .welcome-card {
-  display: none !important;
-}
-
-/* Saat submenu Administrasi Karyawan aktif, seluruh modul lain tetap tersembunyi. */
-#appShell[data-main-tab="tracking"][data-subtab="documents"] #sectionTracking,
-#appShell[data-main-tab="tracking"][data-subtab="documents"] #sectionResignMonitoring {
-  display: none !important;
-}
-#appShell[data-main-tab="tracking"][data-subtab="documents"] #sectionEmployeeDocuments {
-  display: block !important;
-}
-
-</style>
-
 </head>
 <body>
     <div id="abeLoadingIntro" class="abe-loading-intro" role="status" aria-live="polite">
@@ -8885,11 +8825,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
             <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"></path></svg>
           </span>
           <span class="sidebar-link-copy"><strong>Perhitungan PHK</strong><small>Pengajuan &amp; kompensasi</small></span>
-          <span class="sidebar-link-arrow" aria-hidden="true">›</span>
-        </button>
-        <button class="sidebar-link" data-tab="hchearing" onclick="switchMainTab('hchearing')" title="HC Hearing" aria-label="HC Hearing">
-          <span class="sidebar-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 0 1 12 0c0 3.5-2 5-3 6.5-.8 1.2-1 2.5-1 3a2 2 0 0 1-4 0"></path><path d="M10 8.5a2 2 0 0 1 4 0c0 1.5-.5 2-1.5 3"></path></svg></span>
-          <span class="sidebar-link-copy"><strong>HC Hearing</strong><small>Pengaduan rahasia pegawai</small></span>
           <span class="sidebar-link-arrow" aria-hidden="true">›</span>
         </button>
 </nav>
@@ -9598,45 +9533,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
           </div>
         </section>
 
-
-        <section id="sectionHCHearing" class="hc-hearing-admin-page" style="display:none;" aria-label="HC Hearing">
-          <style>
-            #sectionHCHearing{color:var(--text,#173b35)}
-            .hch-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px}
-            .hch-card{background:#fff;border:1px solid #e0e6eb;border-radius:16px;padding:19px;box-shadow:0 8px 24px rgba(32,51,66,.07);color:#203342}
-            .hch-card h3{margin:0 0 8px;font-size:16px;color:#203b4a}.hch-muted{color:#71808c;font-size:12px;line-height:1.55}
-            .hch-qr{width:180px;height:180px;object-fit:contain;border:1px solid #e1e9e5;border-radius:12px;padding:8px;background:#fff}
-            .hch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hch-btn{border:0;border-radius:9px;padding:10px 14px;background:#1b6572;color:#fff;font-weight:700;cursor:pointer;transition:background .18s,transform .18s}.hch-btn:hover{background:#154e5a;transform:translateY(-1px)}.hch-btn.secondary{background:#edf2f5;color:#315465;border:1px solid #dce5ea}
-            .hch-table-wrap{overflow:auto;margin-top:12px}.hch-table{width:100%;border-collapse:collapse;font-size:12px}.hch-table th,.hch-table td{padding:10px;border-bottom:1px solid #e5ece8;text-align:left;vertical-align:top}.hch-table th{background:#f1f5f7;color:#385567}
-            .hch-pin-row{display:flex;gap:8px;max-width:420px}.hch-pin-row input{flex:1;min-width:0;border:1px solid #d3dce3;border-radius:9px;padding:10px;color:#203342;background:#fff}
-            @media(max-width:760px){.hch-grid{grid-template-columns:1fr}.hch-qr{width:150px;height:150px}}
-            /* HC Hearing: scroll reveal, tactile click feedback, and ABE consultation scene */
-            #sectionHCHearing .hch-reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
-            #sectionHCHearing .hch-reveal.hch-in{opacity:1;transform:translate3d(0,0,0)}
-            #sectionHCHearing .hch-card{position:relative;overflow:hidden;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
-            #sectionHCHearing .hch-card:hover{transform:translateY(-4px);border-color:#a8c9ce;box-shadow:0 16px 34px rgba(21,59,75,.12)}
-            #sectionHCHearing .hch-btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .18s ease,box-shadow .2s ease,background .2s ease}
-            #sectionHCHearing .hch-btn:active{transform:translateY(1px) scale(.98)}
-            #sectionHCHearing .hch-ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.42);transform:scale(0);animation:hchRipple .58s ease-out forwards;z-index:0}
-            @keyframes hchRipple{to{transform:scale(4);opacity:0}}
-            @media(prefers-reduced-motion:reduce){#sectionHCHearing .hch-reveal{opacity:1;transform:none;transition:none}.hch-abe,.hch-abe-arm,.hch-chat-bubble{animation:none}}
-
-            /* ABE asli dari aset RS Awal Bros: pose berganti secara halus */
-          </style>
-          <div class="hch-grid">
-            <div class="hch-card hch-reveal"><h3>Barcode pelaporan pegawai</h3><p class="hch-muted">Gunakan satu QR Code bersama. Tempelkan di area pegawai atau bagikan melalui kanal internal. QR membuka halaman pelaporan anonim.</p><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><img id="hchQrImage" class="hch-qr" alt="QR Code HC Hearing" /><div style="min-width:180px;flex:1"><div class="hch-muted">Alamat halaman pelaporan</div><div id="hchPublicUrl" style="font-size:12px;word-break:break-all;margin:6px 0">Memuat alamat...</div><div class="hch-actions"><button class="hch-btn" type="button" onclick="hchCopyPublicUrl()">Salin tautan</button><button class="hch-btn secondary" type="button" onclick="hchOpenPublicForm()">Buka formulir</button></div></div></div><p class="hch-muted" style="margin-top:12px">Catatan: QR bersama tidak membuktikan status kepegawaian. Siapa pun yang memperoleh tautannya secara teknis dapat membuka formulir. Karena itu QR perlu dibagikan terbatas melalui lingkungan internal.</p></div>
-            <div class="hch-card hch-reveal"><h3>Panel pemeriksaan HC</h3><p class="hch-muted">Akses daftar laporan memerlukan PIN administrator HC. PIN administrator terdiri dari 6 digit. PIN awal ditampilkan pada Log eksekusi saat inisialisasi. Untuk membuat PIN baru, pemilik project dapat menjalankan fungsi resetHCHearingAdminPin() di Apps Script. Masukkan PIN di sini untuk membuka daftar laporan.</p><div class="hch-pin-row"><input id="hchAdminPin" type="password" placeholder="PIN administrator HC (6 digit)" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"><button class="hch-btn" type="button" onclick="hchLoadAdminDashboard()">Buka</button></div><div id="hchAdminMessage" class="hch-muted" style="margin-top:10px">Belum ada data yang dimuat.</div></div>
-          </div>
-          <div class="hch-card hch-reveal" style="margin-top:16px"><h3>Daftar pengaduan</h3><p class="hch-muted">Identitas ditampilkan hanya sebagai nama samaran dan inisial. Jangan menyalin atau membagikan isi laporan di luar petugas yang berwenang.</p><div id="hchAdminTable" class="hch-table-wrap"><div class="hch-muted">Masukkan PIN administrator untuk memuat laporan.</div></div></div>
-          <script>
-          (function(){
-            const root=document.getElementById('sectionHCHearing'); if(!root||root.dataset.motionReady==='1')return; root.dataset.motionReady='1';
-            const reveal=()=>{const items=root.querySelectorAll('.hch-reveal:not(.hch-observed)');if(!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('hch-in'));return;}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hch-in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});items.forEach(el=>{el.classList.add('hch-observed');io.observe(el);});};
-            root.addEventListener('click',ev=>{const btn=ev.target.closest('.hch-btn');if(!btn)return;const rect=btn.getBoundingClientRect(),size=Math.max(rect.width,rect.height),r=document.createElement('span');r.className='hch-ripple';r.style.width=r.style.height=size+'px';r.style.left=(ev.clientX-rect.left-size/2)+'px';r.style.top=(ev.clientY-rect.top-size/2)+'px';btn.appendChild(r);setTimeout(()=>r.remove(),650);});
-            window.hchInitMotion=reveal; setTimeout(reveal,80);
-          })();
-          </script>
-        </section>
 
         <section id="sectionPHK" class="phk-page" style="display:none;" aria-label="Perhitungan Kompensasi PHK">
           <div class="phk-hero">
@@ -10561,12 +10457,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     }
 
     function switchMainTab(tab) {
-      // Setiap perpindahan menu membuka modul dari bagian paling atas, bukan
-      // meneruskan posisi scroll atau tampilan modul sebelumnya.
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-
       document.querySelectorAll('.sidebar-link').forEach(btn => {
         const active = btn.dataset.tab === tab;
         btn.classList.toggle('active', active);
@@ -10582,7 +10472,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const isLegalitas = tab === 'legalitas';
       const isPHK = tab === 'phk';
       const isHCDev = tab === 'hcdev';
-      const isHCHearing = tab === 'hchearing';
 
       // Submenu Tracking Hiring hanya terbuka pada modul Tracking Hiring.
       const trackingParentButton = document.querySelector('.sidebar-link[data-tab="tracking"]');
@@ -10599,11 +10488,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const legalitasSection = document.getElementById('sectionLegalitasKesehatan');
       const phkSection = document.getElementById('sectionPHK');
       const hcDevSection = document.getElementById('sectionHCPengembangan');
-      const hcHearingSection = document.getElementById('sectionHCHearing');
 
-      // Reset semua modul terlebih dahulu agar konten dari menu sebelumnya tidak tertinggal.
-      [trackingSection, stockSection, resignSection, employeeDocumentsSection, legalitasSection, phkSection, hcDevSection, hcHearingSection]
-        .forEach(section => { if (section) section.style.display = 'none'; });
       if (trackingSection) trackingSection.style.display = isTracking ? 'block' : 'none';
       if (stockSection) stockSection.style.display = isStock ? 'block' : 'none';
       if (resignSection) resignSection.style.display = 'none';
@@ -10611,8 +10496,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       if (legalitasSection) legalitasSection.style.display = isLegalitas ? 'block' : 'none';
       if (phkSection) phkSection.style.display = isPHK ? 'block' : 'none';
       if (hcDevSection) hcDevSection.style.display = isHCDev ? 'block' : 'none';
-      if (hcHearingSection) hcHearingSection.style.display = isHCHearing ? 'block' : 'none';
-      if (isHCHearing && typeof window.hchInitMotion === 'function') setTimeout(window.hchInitMotion, 100);
 
       const toolbarTracking = document.getElementById('toolbarTracking');
       const toolbarStock = document.getElementById('toolbarStock');
@@ -10622,7 +10505,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const heading = document.getElementById('pageHeading');
       const subheading = document.getElementById('pageSubheading');
       if (heading) {
-        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : (isLegalitas ? 'Legalitas Karyawan' : (isPHK ? 'Perhitungan PHK' : (isHCHearing ? 'HC Hearing' : 'Pengembangan Human Capital'))));
+        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : (isLegalitas ? 'Legalitas Karyawan' : (isPHK ? 'Perhitungan PHK' : 'Pengembangan Human Capital')));
       }
       if (subheading) {
         subheading.textContent = isTracking
@@ -10633,11 +10516,11 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
               ? 'Monitoring kepatuhan STR dan SIP tenaga kesehatan berdasarkan jabatan dan unit kerja.'
               : (isPHK
                 ? 'Pengajuan, perhitungan kompensasi, persetujuan, dan dokumen PHK.'
-                : (isHCHearing ? 'Kanal pengaduan anonim dan monitoring tindak lanjut pegawai.' : 'Monitoring pelatihan, pengembangan kompetensi, sertifikat, dan ikatan dinas karyawan.'))));
+                : 'Monitoring pelatihan, pengembangan kompetensi, sertifikat, dan ikatan dinas karyawan.')));
       }
 
       replayNavPulse(document.querySelector(`.sidebar-link[data-tab="${tab}"]`));
-      const activeSection = isTracking ? trackingSection : (isStock ? stockSection : (isLegalitas ? legalitasSection : (isPHK ? phkSection : (isHCHearing ? hcHearingSection : hcDevSection))));
+      const activeSection = isTracking ? trackingSection : (isStock ? stockSection : (isLegalitas ? legalitasSection : (isPHK ? phkSection : hcDevSection)));
       replayPortalView(activeSection);
       toggleAppSidebar(false);
 
@@ -10663,9 +10546,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         document.body.classList.remove('monitoring-mode');
         switchHCDevPanel('dashboard');
         loadExternalHCSheet(false);
-      } else if (isHCHearing) {
-        document.body.classList.remove('monitoring-mode');
-        hchLoadPublicUrl();
       }
 
       if (window.refreshPortalInteractions) {
@@ -10770,11 +10650,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     }
 
     function switchTrackingSubView(view) {
-      // Submenu Tracking juga merupakan tampilan terpisah dan selalu dimulai dari atas.
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-
       const appShellForSubnav = document.getElementById('appShell');
       if (appShellForSubnav) appShellForSubnav.dataset.mainTab = 'tracking';
       const trackingParentButton = document.querySelector('.sidebar-link[data-tab="tracking"]');
@@ -10784,7 +10659,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const isResign = view === 'resign';
       const isDocuments = view === 'documents';
       const isCandidates = !isMonitoring && !isResign && !isDocuments;
-      if (appShellForSubnav) appShellForSubnav.dataset.subtab = isDocuments ? 'documents' : (isResign ? 'resign' : (isMonitoring ? 'monitoring' : 'candidates'));
 
       const section = document.getElementById('sectionTracking');
       const chartsSection = document.getElementById('chartsSection');
@@ -13911,17 +13785,41 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       renderHCDevTable();
     }
     function switchHCDevPanel(panel) {
+      if (!['dashboard','training','bond'].includes(panel)) panel = 'dashboard';
       const dashboard = document.getElementById('hcDevDashboardPanel');
       const table = document.getElementById('hcDevTablePanel');
       const isDashboard = panel === 'dashboard';
       if (dashboard) dashboard.style.display = isDashboard ? 'block' : 'none';
       if (table) table.style.display = isDashboard ? 'none' : 'block';
+
       ['dashboard','training','bond'].forEach(function(key) {
-        const tab = document.getElementById(key === 'dashboard' ? 'hcTabDashboard' : (key === 'training' ? 'hcTabTraining' : 'hcTabBond'));
-        if (tab) tab.classList.toggle('active', panel === key);
-        const nav = document.getElementById(key === 'dashboard' ? 'hcSubnavDashboard' : (key === 'training' ? 'hcSubnavTraining' : 'hcSubnavBond'));
-        if (nav) nav.classList.toggle('active', panel === key);
+        const tabId = key === 'dashboard' ? 'hcTabDashboard' : (key === 'training' ? 'hcTabTraining' : 'hcTabBond');
+        const navId = key === 'dashboard' ? 'hcSubnavDashboard' : (key === 'training' ? 'hcSubnavTraining' : 'hcSubnavBond');
+        const tab = document.getElementById(tabId);
+        const nav = document.getElementById(navId);
+        const active = panel === key;
+        if (tab) {
+          tab.classList.toggle('active', active);
+          if (active) tab.setAttribute('aria-selected','true');
+          else tab.setAttribute('aria-selected','false');
+        }
+        if (nav) {
+          nav.classList.toggle('active', active);
+          if (active) nav.setAttribute('aria-current','page');
+          else nav.removeAttribute('aria-current');
+        }
       });
+
+      const activeNav = document.getElementById(panel === 'dashboard' ? 'hcSubnavDashboard' : (panel === 'training' ? 'hcSubnavTraining' : 'hcSubnavBond'));
+      const activePanel = isDashboard ? dashboard : table;
+      replayNavPulse(activeNav);
+      replayPortalView(activePanel);
+      if (activePanel) {
+        activePanel.classList.remove('hcdev-panel-transition');
+        void activePanel.offsetWidth;
+        activePanel.classList.add('hcdev-panel-transition');
+      }
+
       if (!isDashboard) {
         setHCDevView(panel);
         const title = document.getElementById('hcDevTableTitle');
@@ -13934,6 +13832,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         renderHCDevEmployeeOptions();
         renderHCDevEmployeeProfile();
       }
+      if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
     }
 
     function renderHCDevEmployeeOptions() {
@@ -14211,7 +14110,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
 
     window.addEventListener('DOMContentLoaded', function () {
       const appShell = document.getElementById('appShell');
-      if (appShell) { appShell.dataset.mainTab = 'tracking'; appShell.dataset.subtab = 'candidates'; }
+      if (appShell) appShell.dataset.mainTab = 'tracking';
       try {
         const savedSidebarState = localStorage.getItem('portalSidebarCollapsed');
         if (savedSidebarState === '1' && window.innerWidth > 920) toggleDesktopSidebar(true);
@@ -16298,36 +16197,6 @@ function phkCancel(id) {
     }, { passive: true });
   }
 })();
-
-    // HC HEARING — public anonymous reporting URL and restricted HC dashboard.
-    let hchPublicUrlCache = '';
-    function hchLoadPublicUrl(){
-      const target=document.getElementById('hchPublicUrl');
-      if(!target) return;
-      if(typeof google==='undefined'||!google.script||!google.script.run){target.textContent='URL hanya tersedia saat dibuka melalui Web App Apps Script.';return;}
-      google.script.run.withSuccessHandler(function(url){
-        hchPublicUrlCache=String(url||''); target.textContent=hchPublicUrlCache||'URL belum tersedia';
-        const qr=document.getElementById('hchQrImage'); if(qr&&hchPublicUrlCache) qr.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(hchPublicUrlCache);
-      }).withFailureHandler(function(err){target.textContent='Gagal memuat URL: '+(err&&err.message?err.message:err);}).getHCHearingPublicUrl();
-    }
-    function hchOpenPublicForm(){ if(hchPublicUrlCache) window.open(hchPublicUrlCache,'_blank','noopener'); else hchLoadPublicUrl(); }
-    function hchCopyPublicUrl(){ if(!hchPublicUrlCache){hchLoadPublicUrl();return;} if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(hchPublicUrlCache);} }
-    function hchLoadAdminDashboard(){
-      const pin=(document.getElementById('hchAdminPin')||{}).value||'';
-      const msg=document.getElementById('hchAdminMessage'); const table=document.getElementById('hchAdminTable');
-      if(msg) msg.textContent='Memuat laporan...';
-      google.script.run.withSuccessHandler(function(data){
-        if(msg) msg.textContent='Berhasil memuat '+data.length+' laporan.';
-        if(!table)return;
-        if(!data.length){table.innerHTML='<div class="hch-muted">Belum ada laporan masuk.</div>';return;}
-        let html='<table class="hch-table"><thead><tr><th>Kode</th><th>Nama samaran / inisial</th><th>Kategori</th><th>Tanggal</th><th>Prioritas</th><th>Status</th><th>Bukti</th><th>Ubah status</th></tr></thead><tbody>';
-        data.forEach(function(r){html+='<tr><td>'+hchEsc(r.code)+'</td><td>'+hchEsc(r.alias)+' / '+hchEsc(r.initials)+'</td><td>'+hchEsc(r.category)+'</td><td>'+hchEsc(r.createdAt)+'</td><td>'+hchEsc(r.priority)+'</td><td>'+hchEsc(r.status)+'</td><td>'+(r.evidence||[]).map(function(f){return '<a href="'+hchEsc(f.url)+'" target="_blank" rel="noopener">'+hchEsc(f.name)+'</a>';}).join('<br>')+'</td><td><select aria-label="Status" onchange="hchUpdateStatus(\''+hchEsc(r.code)+'\',this.value)"><option '+(r.status==='Baru'?'selected':'')+'>Baru</option><option '+(r.status==='Ditinjau'?'selected':'')+'>Ditinjau</option><option '+(r.status==='Dalam Pemeriksaan'?'selected':'')+'>Dalam Pemeriksaan</option><option '+(r.status==='Menunggu Klarifikasi'?'selected':'')+'>Menunggu Klarifikasi</option><option '+(r.status==='Selesai'?'selected':'')+'>Selesai</option></select></td></tr>';});
-        table.innerHTML=html+'</tbody></table>';
-      }).withFailureHandler(function(err){if(msg)msg.textContent='Gagal: '+(err&&err.message?err.message:err);}).getHCHearingAdminReports(pin);
-    }
-    function hchUpdateStatus(code,status){const pin=(document.getElementById('hchAdminPin')||{}).value||'';google.script.run.withSuccessHandler(function(){hchLoadAdminDashboard();}).withFailureHandler(function(err){alert('Gagal memperbarui status: '+(err&&err.message?err.message:err));}).updateHCHearingReportStatus(pin,code,status);}
-    function hchEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-
 </script>
 
 </body>
