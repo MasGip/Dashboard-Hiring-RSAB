@@ -9602,8 +9602,6 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         <section id="sectionHCHearing" class="hc-hearing-admin-page" style="display:none;" aria-label="HC Hearing">
           <style>
             #sectionHCHearing{color:var(--text,#173b35)}
-            .hch-hero{background:linear-gradient(120deg,#073f35,#0c6b4e);color:#fff;border-radius:18px;padding:25px;display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:16px}
-            .hch-hero h2{font-size:24px;margin:5px 0 8px}.hch-hero p{margin:0;color:#d4eee4;max-width:680px;font-size:13px;line-height:1.6}
             .hch-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px}
             .hch-card{background:#fff;border:1px solid #e0e6eb;border-radius:16px;padding:19px;box-shadow:0 8px 24px rgba(32,51,66,.07);color:#203342}
             .hch-card h3{margin:0 0 8px;font-size:16px;color:#203b4a}.hch-muted{color:#71808c;font-size:12px;line-height:1.55}
@@ -9611,7 +9609,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
             .hch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hch-btn{border:0;border-radius:9px;padding:10px 14px;background:#1b6572;color:#fff;font-weight:700;cursor:pointer;transition:background .18s,transform .18s}.hch-btn:hover{background:#154e5a;transform:translateY(-1px)}.hch-btn.secondary{background:#edf2f5;color:#315465;border:1px solid #dce5ea}
             .hch-table-wrap{overflow:auto;margin-top:12px}.hch-table{width:100%;border-collapse:collapse;font-size:12px}.hch-table th,.hch-table td{padding:10px;border-bottom:1px solid #e5ece8;text-align:left;vertical-align:top}.hch-table th{background:#f1f5f7;color:#385567}
             .hch-pin-row{display:flex;gap:8px;max-width:420px}.hch-pin-row input{flex:1;min-width:0;border:1px solid #d3dce3;border-radius:9px;padding:10px;color:#203342;background:#fff}
-            @media(max-width:760px){.hch-grid{grid-template-columns:1fr}.hch-hero{align-items:flex-start;flex-direction:column}.hch-qr{width:150px;height:150px}}
+            @media(max-width:760px){.hch-grid{grid-template-columns:1fr}.hch-qr{width:150px;height:150px}}
             /* HC Hearing: scroll reveal, tactile click feedback, and ABE consultation scene */
             #sectionHCHearing .hch-reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
             #sectionHCHearing .hch-reveal.hch-in{opacity:1;transform:translate3d(0,0,0)}
@@ -9621,47 +9619,9 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
             #sectionHCHearing .hch-btn:active{transform:translateY(1px) scale(.98)}
             #sectionHCHearing .hch-ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.42);transform:scale(0);animation:hchRipple .58s ease-out forwards;z-index:0}
             @keyframes hchRipple{to{transform:scale(4);opacity:0}}
-            .hch-hero{background:radial-gradient(circle at 76% 48%,rgba(87,190,194,.22),transparent 28%),linear-gradient(118deg,#153b4b 0%,#1b5967 56%,#216777 100%);min-height:205px;overflow:hidden}
-            .hch-hero-copy{position:relative;z-index:2;max-width:68%}
-            .hch-consult-scene{position:relative;width:300px;min-width:260px;height:190px;perspective:700px;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
-            .hch-scene-glow{position:absolute;width:190px;height:150px;bottom:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(110,232,224,.24),transparent 70%);filter:blur(4px)}
-            .hch-abe{position:absolute;left:42px;bottom:13px;width:92px;height:145px;transform-style:preserve-3d;animation:hchAbeFloat 4s ease-in-out infinite}
-            .hch-abe-head{position:absolute;left:8px;top:0;width:78px;height:67px;border-radius:24px 24px 20px 20px;background:linear-gradient(145deg,#fff 0%,#dce9ed 62%,#a9c2cb 100%);border:3px solid #d4f2f1;box-shadow:inset -7px -6px 10px #9eb8c0, inset 5px 5px 9px #fff,0 10px 18px #082c3b66;transform:rotateY(-12deg)}
-            .hch-abe-face{position:absolute;inset:13px 10px 15px;border-radius:13px;background:linear-gradient(145deg,#0a3547,#0e6170);box-shadow:inset 0 0 10px #021d2c;display:flex;align-items:center;justify-content:center;gap:13px}
-            .hch-abe-eye{width:9px;height:13px;border-radius:50%;background:#71f4e4;box-shadow:0 0 9px #71f4e4}
-            .hch-abe-smile{position:absolute;bottom:7px;left:27px;width:17px;height:7px;border-bottom:2px solid #71f4e4;border-radius:0 0 15px 15px}
-            .hch-abe-ear{position:absolute;top:21px;width:10px;height:22px;border-radius:7px;background:linear-gradient(90deg,#28a9b5,#d9f6f1);box-shadow:0 2px 4px #092c3b55}.hch-abe-ear.left{left:-8px}.hch-abe-ear.right{right:-8px}
-            .hch-abe-body{position:absolute;top:68px;left:14px;width:68px;height:67px;border-radius:18px 18px 13px 13px;background:linear-gradient(110deg,#fff,#dce8eb 65%,#a9c1c8);border:2px solid #d8f0ef;box-shadow:inset -5px -4px 8px #9db6bf,0 7px 13px #062c3c55}
-            .hch-abe-coat{position:absolute;left:18px;top:8px;width:30px;height:44px;border-left:2px solid #9bb9c0;border-right:2px solid #9bb9c0;clip-path:polygon(0 0,50% 17%,100% 0,83% 100%,17% 100%);background:#f8ffff}
-            .hch-abe-cross{position:absolute;right:10px;top:17px;color:#1694a0;font-size:14px;font-weight:900}
-            .hch-abe-arm{position:absolute;right:-12px;top:76px;width:35px;height:13px;border-radius:12px;background:linear-gradient(#f9ffff,#9fbac2);transform-origin:5px 6px;transform:rotate(-32deg);animation:hchAbeGesture 2.8s ease-in-out infinite}
-            .hch-abe-arm:after{content:'';position:absolute;right:-5px;top:-4px;width:14px;height:14px;border-radius:50%;background:#dcebef;border:2px solid #fff}
-            .hch-patient{position:absolute;right:35px;bottom:13px;width:86px;height:108px;transform:rotateY(-8deg);filter:drop-shadow(0 8px 8px #062c3b33)}
-            .hch-patient-head{position:absolute;top:0;left:29px;width:35px;height:38px;border-radius:48% 48% 44% 44%;background:linear-gradient(135deg,#d8a17e,#98634e);box-shadow:inset -4px -3px 5px #754b3e}
-            .hch-patient-hair{position:absolute;top:-3px;left:28px;width:37px;height:17px;border-radius:50% 50% 25% 25%;background:#263d4a}
-            .hch-patient-body{position:absolute;top:35px;left:13px;width:68px;height:65px;border-radius:24px 24px 10px 10px;background:linear-gradient(120deg,#d7e6ec,#8baebc);box-shadow:inset -6px -5px 8px #7196a4}
-            .hch-patient-arm{position:absolute;top:49px;left:3px;width:39px;height:12px;border-radius:10px;background:#c7dce3;transform:rotate(24deg)}
-            .hch-chat-bubble{position:absolute;right:3px;top:2px;padding:8px 11px;border:1px solid #d4e8e9;border-radius:12px 12px 3px 12px;background:#f8ffff;color:#31596a;font-size:10px;line-height:1.35;font-weight:750;box-shadow:0 7px 17px #082e3c26;animation:hchBubble 3.8s ease-in-out infinite}
-            .hch-chat-bubble:after{content:'';position:absolute;bottom:-5px;right:15px;width:9px;height:9px;background:#f8ffff;border-right:1px solid #d4e8e9;border-bottom:1px solid #d4e8e9;transform:rotate(45deg)}
-            .hch-scene-label{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #70c7c6aa;background:#103f50cc;color:#d8ffff;border-radius:99px;padding:4px 10px;font-size:8px;letter-spacing:.8px;font-weight:800}
-            @keyframes hchAbeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
-            @keyframes hchAbeGesture{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(-55deg)}}
-            @keyframes hchBubble{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-4px);opacity:1}}
-            @media(max-width:760px){.hch-hero{flex-direction:column;align-items:flex-start}.hch-hero-copy{max-width:100%}.hch-consult-scene{width:100%;min-width:0;height:175px;transform:scale(.92);transform-origin:center top;margin-top:6px}}
             @media(prefers-reduced-motion:reduce){#sectionHCHearing .hch-reveal{opacity:1;transform:none;transition:none}.hch-abe,.hch-abe-arm,.hch-chat-bubble{animation:none}}
 
             /* ABE asli dari aset RS Awal Bros: pose berganti secara halus */
-            #sectionHCHearing .hch-abe-image-sequence{position:absolute;left:22px;bottom:7px;width:150px;height:174px;display:block;transform-style:preserve-3d;animation:hchAbeFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(4,35,48,.22))}
-            #sectionHCHearing .hch-abe-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:hchAbePose 12s ease-in-out infinite;will-change:opacity,transform}
-            #sectionHCHearing .hch-abe-pose.pose-1{animation-delay:0s}
-            #sectionHCHearing .hch-abe-pose.pose-2{animation-delay:-3s}
-            #sectionHCHearing .hch-abe-pose.pose-3{animation-delay:-6s}
-            #sectionHCHearing .hch-abe-pose.pose-4{animation-delay:-9s}
-            @keyframes hchAbePose{0%{opacity:0;transform:translateY(5px) scale(.97)}3%,19%{opacity:1;transform:translateY(0) scale(1)}24%,100%{opacity:0;transform:translateY(-3px) scale(1.015)}}
-            #sectionHCHearing .hch-patient{animation:hchPatientListen 4.2s ease-in-out infinite;transform-origin:bottom center}
-            @keyframes hchPatientListen{0%,100%{transform:rotateY(-8deg) translateY(0)}50%{transform:rotateY(-4deg) translateY(-2px)}}
-            @media(max-width:760px){#sectionHCHearing .hch-abe-image-sequence{left:calc(50% - 145px);width:135px;height:158px}}
-            @media(prefers-reduced-motion:reduce){#sectionHCHearing .hch-abe-image-sequence,#sectionHCHearing .hch-abe-pose,#sectionHCHearing .hch-patient{animation:none!important}#sectionHCHearing .hch-abe-pose.pose-1{opacity:1}}
           </style>
           <div class="hch-grid">
             <div class="hch-card hch-reveal"><h3>Barcode pelaporan pegawai</h3><p class="hch-muted">Gunakan satu QR Code bersama. Tempelkan di area pegawai atau bagikan melalui kanal internal. QR membuka halaman pelaporan anonim.</p><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><img id="hchQrImage" class="hch-qr" alt="QR Code HC Hearing" /><div style="min-width:180px;flex:1"><div class="hch-muted">Alamat halaman pelaporan</div><div id="hchPublicUrl" style="font-size:12px;word-break:break-all;margin:6px 0">Memuat alamat...</div><div class="hch-actions"><button class="hch-btn" type="button" onclick="hchCopyPublicUrl()">Salin tautan</button><button class="hch-btn secondary" type="button" onclick="hchOpenPublicForm()">Buka formulir</button></div></div></div><p class="hch-muted" style="margin-top:12px">Catatan: QR bersama tidak membuktikan status kepegawaian. Siapa pun yang memperoleh tautannya secara teknis dapat membuka formulir. Karena itu QR perlu dibagikan terbatas melalui lingkungan internal.</p></div>
