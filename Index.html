@@ -8501,6 +8501,201 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       background:rgba(177,53,78,.16) !important;
       border-color:rgba(255,130,153,.28) !important;
     }
+
+    /* Administrasi Karyawan — tetap berada di bawah submenu Tracking Hiring */
+    .employee-documents-page { width:100%; min-width:0; }
+    .employee-documents-hero {
+      display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
+      padding:22px 24px; margin-bottom:14px; border:1px solid var(--border);
+      border-radius:20px; background:var(--bg-card);
+    }
+    .employee-documents-eyebrow {
+      color:var(--text-muted); font-size:10px; font-weight:800;
+      letter-spacing:.13em; margin-bottom:8px;
+    }
+    .employee-documents-hero h2 {
+      margin:0 0 6px; color:var(--text-main); font-size:clamp(19px,2vw,25px);
+      font-weight:800; letter-spacing:-.03em;
+    }
+    .employee-documents-hero p {
+      margin:0; color:var(--text-secondary); font-size:13px; line-height:1.6;
+    }
+    .employee-documents-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+    .employee-doc-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 15px}
+    .employee-doc-type{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--bg-card);color:var(--text-main);cursor:pointer;min-width:0;transition:border-color .18s,background .18s}
+    .employee-doc-type.is-active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--bg-card));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 12%,transparent)}
+    .employee-doc-type-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:12px;background:var(--bg-soft,var(--bg-card));color:var(--primary);font-size:12px;font-weight:900;letter-spacing:.02em}
+    .employee-doc-type strong,.employee-doc-type small{display:block}.employee-doc-type strong{font-size:13px}.employee-doc-type small{margin-top:4px;color:var(--text-muted);font-size:10px;line-height:1.4}.employee-doc-type-check{margin-left:auto;opacity:0;color:var(--primary);font-weight:900}.employee-doc-type.is-active .employee-doc-type-check{opacity:1}
+    .employee-doc-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,.8fr);gap:15px;align-items:start}
+    .employee-doc-form-card,.employee-doc-side-card{min-width:0;padding:20px;border:1px solid var(--border);border-radius:17px;background:var(--bg-card)}
+    .employee-doc-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.employee-doc-step{font-size:9px;font-weight:900;letter-spacing:.13em;color:var(--text-muted)}.employee-doc-card-heading h3{margin:5px 0;font-size:20px;color:var(--text-main)}.employee-doc-card-heading p{margin:0;color:var(--text-muted);font-size:12px}.employee-doc-lock{white-space:nowrap;padding:6px 9px;border-radius:8px;background:rgba(16,145,112,.1);color:#13866c;font-size:10px;font-weight:800}
+    .employee-doc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.employee-doc-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--text-main);font-size:11px;font-weight:750}.employee-doc-field b{color:#d34c5c}.employee-doc-field input,.employee-doc-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input,var(--bg-card));color:var(--text-main);font:inherit;font-size:12px;outline:none}.employee-doc-field input:focus,.employee-doc-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}.employee-doc-field textarea{resize:vertical}.employee-doc-field small{font-size:9px;line-height:1.45;color:var(--text-muted);font-weight:500}.employee-doc-full{grid-column:1/-1}.employee-doc-pb-pkwt,.employee-doc-pb,.employee-doc-ol{display:none}.employee-documents-page[data-doc-type="pb"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="pb"] .employee-doc-pb,.employee-documents-page[data-doc-type="pkwt"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="ol"] .employee-doc-ol{display:flex}.employee-documents-page[data-doc-type="ol"] .employee-doc-pb-pkwt,.employee-documents-page[data-doc-type="ol"] .employee-doc-pb,.employee-documents-page[data-doc-type="pb"] .employee-doc-ol,.employee-documents-page[data-doc-type="pkwt"] .employee-doc-pb{display:none}.employee-doc-allowance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}.employee-doc-allowance>div{padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg-soft,var(--bg-card))}.employee-doc-allowance span,.employee-doc-allowance strong,.employee-doc-allowance small{display:block}.employee-doc-allowance span{font-size:10px;color:var(--text-muted)}.employee-doc-allowance strong{margin:6px 0 3px;font-size:15px;color:var(--text-main)}.employee-doc-allowance small{font-size:9px;color:var(--text-muted)}.employee-doc-gross{border-color:color-mix(in srgb,var(--primary) 35%,var(--border))!important}.employee-doc-gross strong{color:var(--primary)!important}.employee-doc-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.employee-doc-reset,.employee-doc-generate{min-height:42px;padding:0 15px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer}.employee-doc-reset{border:1px solid var(--border);background:transparent;color:var(--text-main)}.employee-doc-generate{border:0;background:var(--primary);color:white}.employee-doc-form-message{margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--bg-soft,var(--bg-card));color:var(--text-muted);font-size:10px;line-height:1.5}.employee-doc-side-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--primary) 10%,var(--bg-card));color:var(--primary);font-size:22px}.employee-doc-side-card h3{margin:12px 0 6px;color:var(--text-main);font-size:15px}.employee-doc-side-card p,.employee-doc-side-card li{color:var(--text-muted);font-size:11px;line-height:1.6}.employee-doc-side-card ul{padding-left:17px}.employee-doc-side-card li{margin:5px 0}.employee-doc-backend-note{display:flex;flex-direction:column;gap:5px;margin-top:16px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft,var(--bg-card))}.employee-doc-backend-note strong{font-size:10px;color:var(--text-main)}.employee-doc-backend-note span{font-size:10px;line-height:1.5;color:var(--text-muted)}
+    @media(max-width:900px){.employee-doc-layout{grid-template-columns:minmax(0,1fr)}.employee-doc-side-card{display:none}}
+    @media(max-width:760px){.employee-documents-hero{align-items:stretch;flex-direction:column;padding:17px}.employee-documents-open{width:100%}.employee-doc-type-grid{grid-template-columns:1fr;gap:8px}.employee-doc-type{padding:11px}.employee-doc-form-card{padding:14px}.employee-doc-card-heading{flex-direction:column}.employee-doc-fields{grid-template-columns:1fr}.employee-doc-full{grid-column:auto}.employee-doc-allowance{grid-template-columns:1fr}.employee-doc-actions{flex-direction:column-reverse}.employee-doc-actions button{width:100%}}
+
+
+
+    /* MOBILE STABILITY PATCH — prevent focus zoom, layout thrash and viewport flicker. */
+    @media (max-width: 920px) {
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        scroll-behavior: auto !important;
+      }
+      body {
+        min-width: 0 !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+        overscroll-behavior-x: none;
+      }
+      #appShell {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        overflow: visible !important;
+        contain: layout style;
+      }
+      #appShell > .main-shell,
+      #appShell.sidebar-collapsed > .main-shell {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      /* 16px prevents automatic browser zoom when a field receives focus. */
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      select,
+      textarea,
+      [contenteditable="true"] {
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+        scroll-margin-block: 88px;
+      }
+      button, a, input, select, textarea {
+        touch-action: manipulation;
+      }
+      input, select, textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      /* Avoid transform/animation repaint flashes on touch devices. */
+      .ux-tilt-card,
+      .ux-tilt-card.ux-tilt-active,
+      .ux-magnetic,
+      .ux-spotlight-glow {
+        transform: none !important;
+        translate: none !important;
+        transition: none !important;
+        animation: none !important;
+        will-change: auto !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .employee-documents-frame-wrap,
+      .hcdev-frame-wrap {
+        height: auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+
+    /* Master departemen/jabatan dan aturan nomor surat administrasi karyawan */
+    #sectionEmployeeDocuments #edDepartemen,
+    #sectionEmployeeDocuments #edJabatan {
+      width:100%; min-width:0; min-height:42px; padding:10px 12px;
+      border:1px solid var(--border); border-radius:10px;
+      background:var(--bg-card); color:var(--text-main); font:inherit;
+    }
+    #sectionEmployeeDocuments #edJabatan:disabled { opacity:.65; cursor:not-allowed; }
+    .employee-doc-numbering {
+      display:flex; flex-direction:column; gap:5px; margin-top:14px;
+      padding:12px 14px; border:1px solid var(--border); border-radius:12px;
+      background:var(--bg-card); color:var(--text-secondary); font-size:12px; line-height:1.5;
+    }
+    .employee-doc-numbering strong { color:var(--text-main); font-size:12px; }
+    .employee-doc-numbering small { color:var(--text-muted); font-size:11px; }
+
+
+    /* Pengembangan Human Capital: dashboard, database pelatihan, dan ikatan dinas */
+    #sectionHCPengembangan{padding-bottom:28px}
+    #sectionHCPengembangan .hcdev-toolbar{display:flex;gap:8px;flex-wrap:wrap}
+    #sectionHCPengembangan .hcdev-toolbar .btn,#sectionHCPengembangan .hcdev-table-actions .btn{white-space:nowrap}
+    #sectionHCPengembangan .hcdev-statusbar{margin:0 0 14px;padding:10px 13px;border:1px solid #dcebe8;border-radius:11px;background:#f4faf8;color:#55716e;font-size:11px}
+    #sectionHCPengembangan .hcdev-panel-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+    #sectionHCPengembangan .hcdev-panel-tab{border:1px solid #dce7e8;background:#fff;color:#52686d;border-radius:10px;padding:10px 14px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+    #sectionHCPengembangan .hcdev-panel-tab.active{background:#e8f6f3;color:#087c73;border-color:#8fcfc4}
+    #sectionHCPengembangan .hcdev-profile-card,#sectionHCPengembangan .hcdev-data-card{background:#fff;border:1px solid #e4ecee;border-radius:16px;padding:16px;box-shadow:0 8px 22px rgba(22,55,62,.045)}
+    #sectionHCPengembangan .hcdev-profile-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+    #sectionHCPengembangan .hcdev-profile-heading h3,#sectionHCPengembangan .hcdev-data-card h3,#sectionHCPengembangan .hcdev-table-toolbar h3{margin:4px 0;color:#183c44;font-size:15px;font-weight:800}
+    #sectionHCPengembangan .hcdev-profile-heading p,#sectionHCPengembangan .hcdev-table-toolbar p{margin:3px 0;color:#7a8c91;font-size:11px}
+    #sectionHCPengembangan .hcdev-profile-select{min-width:260px;display:grid;gap:5px}
+    #sectionHCPengembangan .hcdev-profile-select label{font-size:11px;font-weight:750;color:#60757a}
+    #sectionHCPengembangan .hcdev-profile-select select,#sectionHCPengembangan .hcdev-table-actions input{min-height:40px;border:1px solid #dce6e8;border-radius:9px;padding:8px 11px;background:#fff;color:#253d43;font:inherit;font-size:12px;min-width:0}
+    #sectionHCPengembangan .hcdev-profile-select input{min-height:40px;width:100%;border:1px solid #dce6e8;border-radius:9px;padding:8px 11px;background:#fff;color:#253d43;font:inherit;font-size:12px;min-width:0}
+    #sectionHCPengembangan .hcdev-profile-select input:focus,#sectionHCPengembangan .hcdev-profile-select select:focus{outline:2px solid rgba(17,145,132,.18);border-color:#159889}
+    #sectionHCPengembangan .hcdev-training-event{padding:13px;border:1px solid #dcebe8;border-left:4px solid #159889;border-radius:12px;background:linear-gradient(135deg,#fbfefd,#f5faf9);display:grid;gap:9px}
+    #sectionHCPengembangan .hcdev-training-event-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    #sectionHCPengembangan .hcdev-training-event-number{display:inline-flex;padding:4px 8px;border-radius:20px;background:#e5f5f1;color:#087c73;font-size:10px;font-weight:800;white-space:nowrap}
+    #sectionHCPengembangan .hcdev-training-event-title{font-size:12px;font-weight:800;color:#20464b;line-height:1.55}
+    #sectionHCPengembangan .hcdev-training-event-cost{font-size:12px;font-weight:800;color:#087c73;text-align:right;white-space:nowrap}
+    #sectionHCPengembangan .hcdev-training-event-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    #sectionHCPengembangan .hcdev-training-event-meta>div{padding:8px;border:1px solid #e9f0ef;border-radius:8px;background:#fff;min-width:0}
+    #sectionHCPengembangan .hcdev-training-event-meta small{display:block;margin:0 0 3px;color:#829196;font-size:9px;font-weight:750;text-transform:uppercase;letter-spacing:.03em}
+    #sectionHCPengembangan .hcdev-training-event-meta span{display:block;color:#405b60;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+    #sectionHCPengembangan .hcdev-training-event-status{display:inline-flex;width:max-content;max-width:100%;padding:4px 8px;border-radius:20px;background:#edf7f1;color:#28784f;font-size:10px;font-weight:750}
+    #sectionHCPengembangan .hcdev-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+    #sectionHCPengembangan .hcdev-profile-grid>div,#sectionHCPengembangan .hcdev-summary-card{padding:12px;border:1px solid #e8eeee;border-radius:11px;background:#f9fcfb;min-width:0}
+    #sectionHCPengembangan .hcdev-profile-grid small,#sectionHCPengembangan .hcdev-summary-card small{display:block;color:#7b8d91;font-size:10px;font-weight:700;margin-bottom:5px}
+    #sectionHCPengembangan .hcdev-profile-grid strong{display:block;color:#1d4148;font-size:12px;overflow-wrap:anywhere}
+    #sectionHCPengembangan .hcdev-profile-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+    #sectionHCPengembangan .hcdev-summary-card strong{display:block;color:#087f76;font-size:16px;overflow-wrap:anywhere}
+    #sectionHCPengembangan .hcdev-profile-lists{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+    #sectionHCPengembangan .hcdev-data-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+    #sectionHCPengembangan .hcdev-data-card-head span{font-size:10px;color:#7d8d91}
+    #sectionHCPengembangan .hcdev-profile-list{display:grid;gap:8px;max-height:440px;overflow:auto}
+    #sectionHCPengembangan .hcdev-profile-entry{padding:10px;border:1px solid #edf1f2;border-radius:10px;background:#fcfefe}
+    #sectionHCPengembangan .hcdev-profile-entry strong{display:block;font-size:11px;color:#24464d;line-height:1.5}
+    #sectionHCPengembangan .hcdev-profile-entry small{display:block;margin-top:4px;color:#74878b;font-size:10px;line-height:1.5}
+    #sectionHCPengembangan .hcdev-empty{padding:18px;text-align:center;color:#829196;font-size:11px}
+    #sectionHCPengembangan .hcdev-table-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    #sectionHCPengembangan .hcdev-table-actions{display:flex;gap:8px;flex-wrap:wrap}
+    #sectionHCPengembangan .hcdev-table-actions input{min-width:240px}
+    #sectionHCPengembangan .hcdev-table-wrap{overflow:auto;max-height:68vh;border:1px solid #e4ecee;border-radius:12px;background:#fff}
+    #sectionHCPengembangan .hcdev-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1150px;font-size:11px}
+    #sectionHCPengembangan .hcdev-table th{position:sticky;top:0;z-index:2;background:#173f5e;color:#fff;text-align:left;padding:11px 10px;white-space:nowrap}
+    #sectionHCPengembangan .hcdev-table td{padding:9px 10px;border-bottom:1px solid #edf1f2;vertical-align:top;max-width:280px;line-height:1.5}
+    #sectionHCPengembangan .hcdev-table tr:hover td{background:#f7fbfa}
+    #sectionHCPengembangan .hcdev-row-action{border:1px solid #b8dcd5;background:#eff9f6;color:#087c73;border-radius:7px;padding:6px 9px;font-size:10px;font-weight:750;cursor:pointer}
+    #sectionHCPengembangan .hcdev-modal-backdrop{display:none;position:fixed;inset:0;z-index:120;background:rgba(9,29,36,.5);padding:18px;overflow:auto;align-items:center;justify-content:center}
+    #sectionHCPengembangan .hcdev-modal-box{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 22px 60px rgba(0,0,0,.2)}
+    #sectionHCPengembangan .hcdev-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #sectionHCPengembangan .hcdev-field label{display:block;font-size:11px;font-weight:750;margin-bottom:5px;color:#52676c}
+    #sectionHCPengembangan .hcdev-field input{width:100%;min-width:0;min-height:38px;border:1px solid #dce6e8;border-radius:8px;padding:8px 10px;font:inherit;font-size:12px}
+    #sectionHCPengembangan .hcdev-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+    @media(max-width:760px){
+      #sectionHCPengembangan .hcdev-profile-grid,#sectionHCPengembangan .hcdev-profile-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #sectionHCPengembangan .hcdev-profile-lists{grid-template-columns:1fr}
+      #sectionHCPengembangan .hcdev-profile-select{width:100%;min-width:0}
+      #sectionHCPengembangan .hcdev-table-actions,#sectionHCPengembangan .hcdev-table-actions input{width:100%}
+      #sectionHCPengembangan .hcdev-modal-backdrop{padding:8px}
+      #sectionHCPengembangan .hcdev-form-grid{grid-template-columns:1fr}
+    }
+
+
+/* FIX: modal HC Development berada di luar #sectionHCPengembangan.
+   Sembunyikan secara global sampai fungsi openHCDevForm membukanya. */
+#hcDevModal.hcdev-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(9, 29, 36, .52);
+  padding: 18px;
+  overflow: auto;
+  align-items: center;
+  justify-content: center;
+}
 </style>
 </head>
 <body>
@@ -8571,6 +8766,31 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
           <button type="button" class="sidebar-subnav-link" id="subnavResignMonitoring" onclick="switchTrackingSubView('resign')" title="Monitoring Resign" aria-label="Monitoring Resign">
             <span class="sidebar-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19c.5-3 2.5-4.7 5.5-4.7s5 1.7 5.5 4.7"></path><path d="M16 8h5M18.5 5.5v5"></path></svg></span>
             <span class="sidebar-subnav-label">Monitoring Resign</span>
+          </button>
+          <button type="button" class="sidebar-subnav-link" id="subnavEmployeeDocuments" onclick="switchTrackingSubView('documents')" title="Administrasi Karyawan" aria-label="Administrasi Karyawan">
+            <span class="sidebar-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.75h8l4 4V20.25H6z"></path><path d="M14 3.75v4h4M9 12h6M9 15.5h6"></path></svg></span>
+            <span class="sidebar-subnav-label">Administrasi Karyawan</span>
+          </button>
+        </div>
+        <button class="sidebar-link" data-tab="hcdev" aria-controls="hcPengembanganSubnav" aria-expanded="false" onclick="switchMainTab('hcdev')" title="Pengembangan Human Capital" aria-label="Pengembangan Human Capital">
+          <span class="sidebar-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5h16M6 16V8m6 8V4m6 12v-5"></path><path d="M4 6.5 8 4l4 2 6-3"></path></svg>
+          </span>
+          <span class="sidebar-link-copy"><strong>Pengembangan HC</strong><small>Diklat &amp; ikatan dinas</small></span>
+          <span class="sidebar-link-arrow" aria-hidden="true">⌄</span>
+        </button>
+        <div class="sidebar-subnav" id="hcPengembanganSubnav" aria-label="Submenu Pengembangan Human Capital">
+          <button type="button" class="sidebar-subnav-link active" id="hcSubnavDashboard" onclick="switchHCDevPanel('dashboard')" aria-current="page" title="Dashboard Monitoring">
+            <span class="sidebar-subnav-icon" aria-hidden="true">▦</span>
+            <span class="sidebar-subnav-label">Dashboard Monitoring</span>
+          </button>
+          <button type="button" class="sidebar-subnav-link" id="hcSubnavTraining" onclick="switchHCDevPanel('training')" title="Database Pelatihan">
+            <span class="sidebar-subnav-icon" aria-hidden="true">▤</span>
+            <span class="sidebar-subnav-label">Database Pelatihan</span>
+          </button>
+          <button type="button" class="sidebar-subnav-link" id="hcSubnavBond" onclick="switchHCDevPanel('bond')" title="Ikatan Dinas">
+            <span class="sidebar-subnav-icon" aria-hidden="true">◷</span>
+            <span class="sidebar-subnav-label">Ikatan Dinas</span>
           </button>
         </div>
         <button class="sidebar-link" data-tab="stok" onclick="switchMainTab('stok')" title="Stok Baju" aria-label="Stok Baju">
@@ -8939,6 +9159,73 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     <!-- =====================================================================
          TAB 2: STOK BAJU ("Stock Dan Monitoring Baju")
          ===================================================================== -->
+    <!-- ADMINISTRASI KARYAWAN: form generator dokumen, bukan tampilan spreadsheet -->
+    <section id="sectionEmployeeDocuments" class="employee-documents-page" style="display:none;" aria-label="Administrasi Karyawan">
+      <div class="employee-documents-hero">
+        <div>
+          <div class="employee-documents-eyebrow">HUMAN CAPITAL · DOCUMENT GENERATOR</div>
+          <h2>Administrasi Karyawan</h2>
+          <p>Buat Offering Letter, Perjanjian Bersama, dan PKWT menggunakan template Word resmi RS Awal Bros.</p>
+        </div>
+        <a class="employee-documents-open" href="https://docs.google.com/spreadsheets/d/1oNX88fNrAn6hKwAj1d0hFMw0HcuTa2ESOfD3Uk-CiP8/edit" target="_blank" rel="noopener noreferrer">Buka Database <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="employee-doc-type-grid" role="group" aria-label="Pilih jenis dokumen">
+        <button type="button" class="employee-doc-type is-active" data-doc-type="ol" onclick="selectEmployeeDocumentType('ol')">
+          <span class="employee-doc-type-icon">OL</span><span><strong>Offering Letter</strong><small>Penawaran kompensasi karyawan baru</small></span><span class="employee-doc-type-check">✓</span>
+        </button>
+        <button type="button" class="employee-doc-type" data-doc-type="pb" onclick="selectEmployeeDocumentType('pb')">
+          <span class="employee-doc-type-icon">PB</span><span><strong>Perjanjian Bersama</strong><small>Perjanjian kerja sementara</small></span><span class="employee-doc-type-check">✓</span>
+        </button>
+        <button type="button" class="employee-doc-type" data-doc-type="pkwt" onclick="selectEmployeeDocumentType('pkwt')">
+          <span class="employee-doc-type-icon">PK</span><span><strong>PKWT</strong><small>Perjanjian kerja waktu tertentu</small></span><span class="employee-doc-type-check">✓</span>
+        </button>
+      </div>
+
+      <div class="employee-doc-layout">
+        <div class="employee-doc-form-card">
+          <div class="employee-doc-card-heading"><div><span class="employee-doc-step">FORM PENGISIAN</span><h3 id="employeeDocFormTitle">Offering Letter</h3><p id="employeeDocFormDesc">Isi data yang diperlukan untuk membuat Offering Letter.</p></div><span class="employee-doc-lock">Template resmi terkunci</span></div>
+          <form id="employeeDocumentForm" onsubmit="return submitEmployeeDocumentForm(event)">
+            <div class="employee-doc-fields">
+              <label class="employee-doc-field"><span>Nama lengkap <b>*</b></span><input id="edNama" name="nama" autocomplete="name" required placeholder="Nama sesuai identitas"></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>NIK / Nomor Induk Karyawan <b>*</b></span><input id="edNik" name="nik" required placeholder="Masukkan NIK"></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tempat lahir <b>*</b></span><input id="edTempatLahir" name="tempatLahir" required placeholder="Tempat lahir"></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal lahir <b>*</b></span><input id="edTanggalLahir" name="tanggalLahir" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt employee-doc-full"><span>Alamat <b>*</b></span><textarea id="edAlamat" name="alamat" rows="2" required placeholder="Alamat lengkap sesuai identitas"></textarea></label>
+              <label class="employee-doc-field"><span>Departemen / Divisi <b>*</b></span><select id="edDepartemen" name="departemen" required onchange="updateEmployeeJobOptions()"><option value="">Pilih departemen</option><option value="Keperawatan">Keperawatan</option><option value="Penunjang Medis">Penunjang Medis</option><option value="Pelayanan Medis">Pelayanan Medis</option></select></label>
+              
+              <label class="employee-doc-field"><span>Jabatan / Posisi <b>*</b></span><select id="edJabatan" name="jabatan" required disabled><option value="">Pilih departemen terlebih dahulu</option></select></label>
+              <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk orientasi <b>*</b></span><input id="edTanggalOrientasi" name="tanggalOrientasi" type="date" required></label>
+              <label class="employee-doc-field employee-doc-ol"><span>Tanggal masuk efektif <b>*</b></span><input id="edTanggalEfektif" name="tanggalEfektif" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal mulai kerja / kontrak <b>*</b></span><input id="edTanggalMulai" name="tanggalMulai" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal berakhir <b>*</b></span><input id="edTanggalAkhir" name="tanggalAkhir" type="date" required></label>
+              <label class="employee-doc-field employee-doc-pb"><span>Tanggal dokumen PB <b>*</b></span><input id="edTanggalDokumen" name="tanggalDokumen" type="date" required><small>Tanggal dokumen dipisahkan dari tanggal mulai kerja untuk keperluan administrasi/backdate.</small></label>
+              <label class="employee-doc-field employee-doc-pb-pkwt"><span>Tanggal pembuatan perjanjian <b>*</b></span><input id="edTanggalPerjanjian" name="tanggalPerjanjian" type="date" required><small>Bulan dan tahun pada nomor surat mengikuti tanggal pembuatan perjanjian, bukan tanggal mulai kontrak.</small></label>
+              <label class="employee-doc-field employee-doc-pay"><span>Gaji pokok / Upah (Rp) <b>*</b></span><input id="edGajiPokok" name="gajiPokok" type="number" min="0" step="1" inputmode="numeric" placeholder="Masukkan nominal" required></label>
+            </div>
+            <div class="employee-doc-allowance employee-doc-ol employee-doc-pay-summary">
+              <div><span>Tunjangan makan</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
+              <div><span>Tunjangan transport</span><strong>Rp400.000</strong><small>Tetap · tidak dapat diubah</small></div>
+              <div class="employee-doc-gross"><span>Total gross per bulan</span><strong id="edTotalGross">Rp0</strong><small>Gaji pokok + tunjangan tetap</small></div>
+            </div>
+            <div class="employee-doc-numbering" id="employeeDocNumberingInfo" aria-live="polite">
+              <strong>Aturan nomor surat</strong>
+              <span id="employeeDocNumberingText">PB: nomor urut global. PKWT: nomor urut per departemen; seluruh jabatan dalam departemen yang sama melanjutkan urutan yang sama.</span>
+              <small>Nomor final dialokasikan server saat dokumen berhasil dibuat agar tidak terjadi nomor ganda.</small>
+            </div>
+            <div class="employee-doc-actions"><button type="reset" class="employee-doc-reset" onclick="window.setTimeout(()=>selectEmployeeDocumentType(window.employeeDocumentType||'ol'),0)">Kosongkan Form</button><button type="submit" class="employee-doc-generate"><span aria-hidden="true">▤</span> Siapkan Dokumen Word</button></div>
+            <div id="employeeDocFormMessage" class="employee-doc-form-message" role="status" aria-live="polite">Pilih jenis dokumen, lalu isi kolom yang ditandai wajib.</div>
+          </form>
+        </div>
+        <aside class="employee-doc-side-card">
+          <div class="employee-doc-side-icon">▤</div><h3>Template Word resmi</h3>
+          <p>Dokumen yang dihasilkan harus menggunakan file master OL, PB, atau PKWT yang sudah ditetapkan RS Awal Bros.</p>
+          <ul><li>Format dan tata letak dipertahankan.</li><li>Redaksi, pasal, dan nomor dokumen tidak ditulis ulang.</li><li>Hanya field data yang diizinkan yang diisi.</li><li>Hasil akhir berupa file Word (.docx) untuk diperiksa dan dicetak.</li></ul>
+          <div class="employee-doc-backend-note"><strong>Integrasi generator</strong><span>Form ini adalah antarmuka input. Pembuatan dan penyimpanan DOCX memerlukan fungsi server-side Google Apps Script yang memetakan data ke tiga template Word master.</span></div>
+        </aside>
+      </div>
+    </section>
+
     <section id="sectionStokBaju" style="display:none;">
       <div class="summary-strip" id="stockSummaryStrip"></div>
 
@@ -9381,9 +9668,114 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
           </div>
         </section>
 
+
+        <section id="sectionHCPengembangan" class="hcdev-page" style="display:none;" aria-label="Pengembangan Human Capital">
+          <div class="hcdev-hero">
+            <div class="hcdev-hero-copy">
+              <div class="hcdev-hero-icon" aria-hidden="true">▦</div>
+              <div>
+                <div class="hcdev-eyebrow">HUMAN CAPITAL · LEARNING & DEVELOPMENT</div>
+                <h2 class="hcdev-title">Pengembangan Human Capital</h2>
+                <p class="hcdev-description">Monitoring riwayat pelatihan, pengembangan kompetensi, sertifikat, dan komitmen ikatan dinas karyawan RS Awal Bros.</p>
+              </div>
+            </div>
+            <div class="hcdev-toolbar">
+              <button type="button" class="btn" onclick="loadExternalHCSheet(true)">↻ Sinkronkan Data</button>
+              <button type="button" class="btn" onclick="exportHCDevEmployeeReport()">Ekspor Rekap Karyawan</button>
+              <a class="btn" href="https://docs.google.com/spreadsheets/d/1pmKQJcT8NHMTKtGg76HoM7Gcq3_yn5IN1hfRU6WS03k/edit?gid=1519333017#gid=1519333017" target="_blank" rel="noopener">Buka Spreadsheet ↗</a>
+            </div>
+          </div>
+
+          <div class="hcdev-statusbar" id="hcDevStatus" role="status" aria-live="polite">Menyiapkan koneksi database Pengembangan Human Capital...</div>
+
+          <div class="hcdev-metrics">
+            <div class="hcdev-metric"><small>Data Riwayat Pelatihan</small><strong id="hcMetricTraining">—</strong><span>Baris data pada master pelatihan</span></div>
+            <div class="hcdev-metric"><small>Data Ikatan Dinas</small><strong id="hcMetricBond">—</strong><span>Komitmen ikatan dinas tercatat</span></div>
+            <div class="hcdev-metric"><small>Total Biaya Pelatihan</small><strong id="hcMetricCost">—</strong><span>Akumulasi biaya pada database pelatihan</span></div>
+          </div>
+
+          <div class="hcdev-panel-tabs" role="tablist" aria-label="Menu Pengembangan Human Capital">
+            <button type="button" id="hcTabDashboard" class="hcdev-panel-tab active" onclick="switchHCDevPanel('dashboard')">Dashboard Monitoring</button>
+            <button type="button" id="hcTabTraining" class="hcdev-panel-tab" onclick="switchHCDevPanel('training')">Database Pelatihan</button>
+            <button type="button" id="hcTabBond" class="hcdev-panel-tab" onclick="switchHCDevPanel('bond')">Ikatan Dinas</button>
+          </div>
+
+          <div id="hcDevDashboardPanel" class="hcdev-dashboard-panel">
+            <div class="hcdev-profile-card">
+              <div class="hcdev-profile-heading">
+                <div>
+                  <div class="hcdev-eyebrow">EMPLOYEE COMPETENCY PROFILE</div>
+                  <h3>Profil Pelatihan Karyawan</h3>
+                  <p>Pilih karyawan untuk melihat riwayat pelatihan dan komitmen ikatan dinas yang terhubung melalui NIK.</p>
+                </div>
+                <div class="hcdev-profile-select">
+                  <label for="hcDevEmployeeSearch">Cari nama atau NIK karyawan</label>
+                  <input id="hcDevEmployeeSearch" type="search" placeholder="Ketik nama karyawan atau NIK..." autocomplete="off" oninput="renderHCDevEmployeeOptions()" aria-label="Cari karyawan berdasarkan nama atau NIK">
+                  <label for="hcDevEmployeeSelect">Pilih hasil pencarian</label>
+                  <select id="hcDevEmployeeSelect" onchange="renderHCDevEmployeeProfile()"><option value="">Pilih karyawan</option></select>
+                </div>
+              </div>
+              <div class="hcdev-profile-grid">
+                <div><small>Nama Karyawan</small><strong id="hcDevProfileName">—</strong></div>
+                <div><small>NIK</small><strong id="hcDevProfileNIK">—</strong></div>
+                <div><small>Unit Kerja</small><strong id="hcDevProfileUnit">—</strong></div>
+                <div><small>Bagian / Jabatan</small><strong id="hcDevProfileRole">—</strong></div>
+              </div>
+            </div>
+            <div class="hcdev-profile-summary-grid">
+              <div class="hcdev-summary-card"><small>Riwayat Pelatihan</small><strong id="hcDevProfileTrainingCount">0</strong></div>
+              <div class="hcdev-summary-card"><small>Total Biaya Pelatihan</small><strong id="hcDevProfileTrainingCost">Rp 0</strong></div>
+              <div class="hcdev-summary-card"><small>Ikatan Dinas</small><strong id="hcDevProfileBondStatus">—</strong></div>
+              <div class="hcdev-summary-card"><small>Berakhir Ikatan</small><strong id="hcDevProfileBondEnd">—</strong></div>
+            </div>
+            <div class="hcdev-profile-lists">
+              <div class="hcdev-data-card">
+                <div class="hcdev-data-card-head"><h3>Riwayat Pelatihan</h3><span id="hcDevProfileTrainingMeta">Pilih karyawan</span></div>
+                <div id="hcDevProfileTrainingList" class="hcdev-profile-list"><div class="hcdev-empty">Pilih karyawan untuk melihat riwayat pelatihan.</div></div>
+              </div>
+              <div class="hcdev-data-card">
+                <div class="hcdev-data-card-head"><h3>Ikatan Dinas</h3><span id="hcDevProfileBondMeta">Pilih karyawan</span></div>
+                <div id="hcDevProfileBondList" class="hcdev-profile-list"><div class="hcdev-empty">Pilih karyawan untuk melihat data ikatan dinas.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="hcDevTablePanel" class="hcdev-table-panel" style="display:none;">
+            <div class="hcdev-table-toolbar">
+              <div>
+                <h3 id="hcDevTableTitle">Database Pelatihan</h3>
+                <p id="hcDevTableDescription">Kelola dan telusuri data riwayat pelatihan karyawan.</p>
+              </div>
+              <div class="hcdev-table-actions">
+                <input id="hcDevSearch" type="search" placeholder="Cari NIK, nama, pelatihan, unit..." oninput="renderHCDevTable()" aria-label="Cari database"/>
+                <button type="button" class="btn" onclick="openHCDevForm(null)">＋ Tambah Data</button>
+                <button type="button" class="btn" onclick="exportHCDevCsv()">Ekspor CSV</button>
+              </div>
+            </div>
+            <div class="hcdev-table-wrap">
+              <table class="hcdev-table">
+                <thead id="hcDevTableHead"></thead>
+                <tbody id="hcDevTableBody"><tr><td>Memuat database...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
 </main>
     </div><!-- /.main-shell -->
   </div><!-- /.app-shell -->
+
+  <div class="hcdev-modal-backdrop" id="hcDevModal" role="dialog" aria-modal="true" aria-labelledby="hcDevModalTitle">
+    <div class="hcdev-modal-box">
+      <h3 id="hcDevModalTitle">Tambah Data</h3>
+      <div id="hcDevFormFields" class="hcdev-form-grid"></div>
+      <div class="hcdev-modal-actions">
+        <button type="button" class="btn" onclick="closeHCDevForm()">Batal</button>
+        <button type="button" class="btn btn-primary" id="hcDevSaveBtn" onclick="saveHCDevForm()">Simpan ke Spreadsheet</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- =========================================================================
        MODAL EDIT / TAMBAH KANDIDAT (DROPDOWN LIST SESUAI SPREADSHEET)
@@ -10067,24 +10459,31 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const isStock = tab === 'stok';
       const isLegalitas = tab === 'legalitas';
       const isPHK = tab === 'phk';
+      const isHCDev = tab === 'hcdev';
 
       // Submenu Tracking Hiring hanya terbuka pada modul Tracking Hiring.
       const trackingParentButton = document.querySelector('.sidebar-link[data-tab="tracking"]');
       if (trackingParentButton) {
         trackingParentButton.setAttribute('aria-expanded', isTracking ? 'true' : 'false');
       }
+      const hcDevParentButton = document.querySelector('.sidebar-link[data-tab="hcdev"]');
+      if (hcDevParentButton) hcDevParentButton.setAttribute('aria-expanded', isHCDev ? 'true' : 'false');
 
       const trackingSection = document.getElementById('sectionTracking');
       const stockSection = document.getElementById('sectionStokBaju');
       const resignSection = document.getElementById('sectionResignMonitoring');
+      const employeeDocumentsSection = document.getElementById('sectionEmployeeDocuments');
       const legalitasSection = document.getElementById('sectionLegalitasKesehatan');
       const phkSection = document.getElementById('sectionPHK');
+      const hcDevSection = document.getElementById('sectionHCPengembangan');
 
       if (trackingSection) trackingSection.style.display = isTracking ? 'block' : 'none';
       if (stockSection) stockSection.style.display = isStock ? 'block' : 'none';
       if (resignSection) resignSection.style.display = 'none';
+      if (employeeDocumentsSection) employeeDocumentsSection.style.display = 'none';
       if (legalitasSection) legalitasSection.style.display = isLegalitas ? 'block' : 'none';
       if (phkSection) phkSection.style.display = isPHK ? 'block' : 'none';
+      if (hcDevSection) hcDevSection.style.display = isHCDev ? 'block' : 'none';
 
       const toolbarTracking = document.getElementById('toolbarTracking');
       const toolbarStock = document.getElementById('toolbarStock');
@@ -10094,7 +10493,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const heading = document.getElementById('pageHeading');
       const subheading = document.getElementById('pageSubheading');
       if (heading) {
-        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : (isLegalitas ? 'Legalitas Kesehatan' : 'Perhitungan PHK'));
+        heading.textContent = isTracking ? 'Tracking Hiring' : (isStock ? 'Stok Baju' : (isLegalitas ? 'Legalitas Karyawan' : (isPHK ? 'Perhitungan PHK' : 'Pengembangan Human Capital')));
       }
       if (subheading) {
         subheading.textContent = isTracking
@@ -10103,11 +10502,13 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
             ? 'Pantau ketersediaan, distribusi, dan pergerakan inventaris.'
             : (isLegalitas
               ? 'Monitoring kepatuhan STR dan SIP tenaga kesehatan berdasarkan jabatan dan unit kerja.'
-              : 'Pengajuan, perhitungan kompensasi, persetujuan, dan dokumen PHK.'));
+              : (isPHK
+                ? 'Pengajuan, perhitungan kompensasi, persetujuan, dan dokumen PHK.'
+                : 'Monitoring pelatihan, pengembangan kompetensi, sertifikat, dan ikatan dinas karyawan.')));
       }
 
       replayNavPulse(document.querySelector(`.sidebar-link[data-tab="${tab}"]`));
-      const activeSection = isTracking ? trackingSection : (isStock ? stockSection : (isLegalitas ? legalitasSection : phkSection));
+      const activeSection = isTracking ? trackingSection : (isStock ? stockSection : (isLegalitas ? legalitasSection : (isPHK ? phkSection : hcDevSection)));
       replayPortalView(activeSection);
       toggleAppSidebar(false);
 
@@ -10129,6 +10530,10 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         }
         if (typeof loadPHKPortalData === 'function') loadPHKPortalData();
         if (window.refreshPortalInteractions) requestAnimationFrame(window.refreshPortalInteractions);
+      } else if (isHCDev) {
+        document.body.classList.remove('monitoring-mode');
+        switchHCDevPanel('dashboard');
+        loadExternalHCSheet(false);
       }
 
       if (window.refreshPortalInteractions) {
@@ -10154,6 +10559,84 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       externalHCSheetLoaded = true;
     }
 
+    // Administrasi Karyawan: field form mengikuti template yang dipilih.
+    window.employeeDocumentType = 'ol';
+    // Master jabatan yang telah dikonfirmasi HC. Penomoran PKWT memakai DEPARTEMEN,
+    // bukan jabatan; karena itu semua jabatan dalam departemen yang sama berbagi counter.
+    const EMPLOYEE_DEPARTMENT_JOBS = {
+      'Keperawatan': ['Perawat'],
+      'Penunjang Medis': [
+        'Perawat Gigi', 'Perawat Anestesi', 'Penata Anestesi', 'Radiologi',
+        'Apoteker', 'Asisten Apoteker', 'Fisioterapis'
+      ],
+      'Pelayanan Medis': ['Dokter Umum / GP', 'Dokter MPP']
+    };
+
+    function updateEmployeeJobOptions(preserveValue) {
+      const dept = document.getElementById('edDepartemen');
+      const job = document.getElementById('edJabatan');
+      if (!dept || !job) return;
+      const previous = preserveValue ? job.value : '';
+      const jobs = EMPLOYEE_DEPARTMENT_JOBS[dept.value] || [];
+      job.innerHTML = '';
+      const first = document.createElement('option');
+      first.value = '';
+      first.textContent = dept.value ? 'Pilih jabatan' : 'Pilih departemen terlebih dahulu';
+      job.appendChild(first);
+      jobs.forEach(function(name) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        job.appendChild(option);
+      });
+      job.disabled = jobs.length === 0;
+      if (previous && jobs.indexOf(previous) !== -1) job.value = previous;
+    }
+
+    function selectEmployeeDocumentType(type) {
+      const root = document.getElementById('sectionEmployeeDocuments');
+      if (!root) return;
+      window.employeeDocumentType = type;
+      root.dataset.docType = type;
+      document.querySelectorAll('.employee-doc-type').forEach(btn => btn.classList.toggle('is-active', btn.dataset.docType === type));
+      const title = document.getElementById('employeeDocFormTitle');
+      const desc = document.getElementById('employeeDocFormDesc');
+      const labels = {ol:['Offering Letter','Isi data penempatan dan kompensasi calon karyawan.'],pb:['Perjanjian Bersama','Isi identitas karyawan dan periode kerja sementara.'],pkwt:['PKWT','Isi identitas karyawan dan periode kontrak kerja.']};
+      if (title) title.textContent = labels[type][0];
+      if (desc) desc.textContent = labels[type][1];
+      root.querySelectorAll('[required]').forEach(el => { el.required = el.closest('.employee-doc-ol') ? type==='ol' : (el.closest('.employee-doc-pb') ? type==='pb' : (el.closest('.employee-doc-pb-pkwt') ? type!=='ol' : true)); });
+      const agreementDate = document.getElementById('edTanggalPerjanjian');
+      if (agreementDate) agreementDate.required = type === 'pkwt';
+      const pbDate = document.getElementById('edTanggalDokumen');
+      if (pbDate) pbDate.required = type === 'pb';
+      updateEmployeeDocGross();
+      updateEmployeeJobOptions(true);
+      const numbering = document.getElementById('employeeDocNumberingText');
+      if (numbering) numbering.textContent = type === 'pb'
+        ? 'PB: satu nomor urut global untuk seluruh departemen dan jabatan dalam tahun yang sama.'
+        : (type === 'pkwt'
+          ? 'PKWT: satu nomor urut untuk setiap departemen dalam tahun yang sama. Semua jabatan di departemen tersebut melanjutkan urutan yang sama.'
+          : 'OL: nomor surat mengikuti ketentuan yang sudah tercantum pada template OL.');
+      const msg = document.getElementById('employeeDocFormMessage');
+      if (msg) msg.textContent = 'Form ' + labels[type][0] + ' aktif. Hanya data yang diperlukan untuk dokumen ini yang ditampilkan.';
+    }
+    function updateEmployeeDocGross() {
+      const input = document.getElementById('edGajiPokok');
+      const out = document.getElementById('edTotalGross');
+      if (!input || !out) return;
+      const n = Math.max(0, Number(input.value) || 0) + 800000;
+      out.textContent = 'Rp' + n.toLocaleString('id-ID');
+    }
+    document.addEventListener('input', function(e){ if (e.target && e.target.id==='edGajiPokok') updateEmployeeDocGross(); });
+    function submitEmployeeDocumentForm(event) {
+      event.preventDefault();
+      const form = document.getElementById('employeeDocumentForm');
+      if (!form || !form.reportValidity()) return false;
+      const message = document.getElementById('employeeDocFormMessage');
+      if (message) message.textContent = 'Data sudah lolos pemeriksaan formulir. Generator DOCX belum dapat dijalankan sampai fungsi server-side Google Apps Script dan lokasi tiga template master dihubungkan. Tidak ada dokumen contoh atau template pengganti yang dibuat.';
+      return false;
+    }
+
     function switchTrackingSubView(view) {
       const appShellForSubnav = document.getElementById('appShell');
       if (appShellForSubnav) appShellForSubnav.dataset.mainTab = 'tracking';
@@ -10162,12 +10645,14 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
 
       const isMonitoring = view === 'monitoring';
       const isResign = view === 'resign';
-      const isCandidates = !isMonitoring && !isResign;
+      const isDocuments = view === 'documents';
+      const isCandidates = !isMonitoring && !isResign && !isDocuments;
 
       const section = document.getElementById('sectionTracking');
       const chartsSection = document.getElementById('chartsSection');
       const monthlySection = document.getElementById('monthlyMonitoringSection');
       const resignSection = document.getElementById('sectionResignMonitoring');
+      const documentsSection = document.getElementById('sectionEmployeeDocuments');
       const toolbar = document.getElementById('toolbarTracking');
       const stockToolbar = document.getElementById('toolbarStock');
       const heading = document.getElementById('pageHeading');
@@ -10176,13 +10661,17 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       const candidateSubnav = document.getElementById('subnavCandidateList');
       const monitoringSubnav = document.getElementById('subnavMonthlyMonitoring');
       const resignSubnav = document.getElementById('subnavResignMonitoring');
+      const documentsSubnav = document.getElementById('subnavEmployeeDocuments');
 
       document.body.classList.toggle('monitoring-mode', isMonitoring);
       if (section) {
         section.classList.toggle('monitoring-mode', isMonitoring);
-        section.style.display = isResign ? 'none' : 'block';
+        // Daftar kandidat hanya tampil pada submenu Daftar Kandidat.
+        // Sembunyikan juga saat Monitoring Resign maupun Administrasi Karyawan.
+        section.style.display = (isResign || isDocuments) ? 'none' : 'block';
       }
       if (resignSection) resignSection.style.display = isResign ? 'block' : 'none';
+      if (documentsSection) documentsSection.style.display = isDocuments ? 'block' : 'none';
 
       if (chartsSection) chartsSection.style.display = isMonitoring ? 'block' : (isCandidates && chartsVisible ? 'block' : 'none');
       if (monthlySection) monthlySection.style.display = isMonitoring ? 'block' : 'none';
@@ -10201,24 +10690,33 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         if (isResign) resignSubnav.setAttribute('aria-current', 'page');
         else resignSubnav.removeAttribute('aria-current');
       }
+      if (documentsSubnav) {
+        if (isDocuments) documentsSubnav.setAttribute('aria-current', 'page');
+        else documentsSubnav.removeAttribute('aria-current');
+      }
 
       if (heading) {
-        heading.textContent = isResign ? 'Monitoring Karyawan Resign'
-          : (isMonitoring ? 'Monitoring Rekrutmen Bulanan' : 'Tracking Hiring');
+        heading.textContent = isDocuments ? 'Administrasi Karyawan'
+          : (isResign ? 'Monitoring Karyawan Resign'
+          : (isMonitoring ? 'Monitoring Rekrutmen Bulanan' : 'Tracking Hiring'));
       }
       if (subheading) {
-        subheading.textContent = isResign
-          ? 'Pantau data exit interview, tren tanggal terakhir kerja, unit terdampak, dan alasan pengunduran diri.'
-          : (isMonitoring
-            ? 'Rekap seluruh jabatan berdasarkan bulan lamaran, hasil seleksi, dan perkembangan kandidat.'
-            : 'Kelola proses seleksi dan perjalanan kandidat.');
+        subheading.textContent = isDocuments
+          ? 'Kelola database administrasi dan dokumen karyawan baru.'
+          : (isResign
+            ? 'Pantau data exit interview, tren tanggal terakhir kerja, unit terdampak, dan alasan pengunduran diri.'
+            : (isMonitoring
+              ? 'Rekap seluruh jabatan berdasarkan bulan lamaran, hasil seleksi, dan perkembangan kandidat.'
+              : 'Kelola proses seleksi dan perjalanan kandidat.'));
       }
 
-      const activeSubnav = isResign ? resignSubnav : (isMonitoring ? monitoringSubnav : candidateSubnav);
+      const activeSubnav = isDocuments ? documentsSubnav : (isResign ? resignSubnav : (isMonitoring ? monitoringSubnav : candidateSubnav));
       replayNavPulse(activeSubnav);
-      replayPortalView(isResign ? resignSection : (isMonitoring ? monthlySection : section));
+      replayPortalView(isDocuments ? documentsSection : (isResign ? resignSection : (isMonitoring ? monthlySection : section)));
 
-      if (isResign) {
+      if (isDocuments) {
+        selectEmployeeDocumentType(window.employeeDocumentType || 'ol');
+      } else if (isResign) {
         // Render/read data only after the resign dashboard is visible.
         requestAnimationFrame(function () {
           if (typeof loadResignDashboard === 'function') loadResignDashboard(false);
@@ -11659,7 +12157,7 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         `KOHORT ${periodLabel}: ${cohortAll.length} pelamar berdasarkan Tanggal Lamaran; setelah filter jabatan: ${cohort.length}. ` +
         `Cakupan grafik, KPI status, dan analitik jabatan: ${monthlyChartScope === 'all' ? 'seluruh periode (' + chartRows.length + ' kandidat)' : 'bulan terpilih (' + chartRows.length + ' kandidat)'}. Tombol cakupan mengubah grafik sekaligus seluruh KPI status/riwayat; kartu Total Kandidat dan Onboarding Seluruh Periode selalu mengikuti Tracking Hiring. Kartu Pelamar Bulan Terpilih dan tabel rekap tetap mengikuti kohort tanggal lamaran. ` +
         `Grafik dan kartu STATUS memakai cakupan yang sama; seluruh kategori status (termasuk lainnya/belum ditentukan) harus berjumlah tepat ${chartRows.length} kandidat. ` +
-        `Hasil Psikotes Tercatat dihitung hanya dari kolom I yang terisi selain Tidak Mengerjakan; Tidak Mengerjakan dan Belum Ada Hasil ditampilkan terpisah. Lolos Wawancara dihitung hanya jika kolom L berisi Lolos/Lulus; Onboarding dihitung dari status terkini kolom H. Data kosong tidak disimpulkan dari tahapan lanjutan. ` +
+        `Hasil Psikotes Tercatat dihitung hanya dari kolom I yang terisi selain Tidak Mengerjakan; Lolos Wawancara dihitung hanya jika kolom L berisi Lolos/Lulus; Onboarding dihitung dari status terkini kolom H. Data kosong tidak disimpulkan dari tahapan lanjutan. ` +
         `${candidatesWithoutApplicationDate} kandidat tidak memiliki Tanggal Lamaran yang terbaca dan tidak masuk kohort bulanan. Jabatan yang sama digabung lintas unit/bagian; filter jabatan membatasi kohort pada jabatan yang dipilih.`;
       renderMonthlyKpis(metrics, chartMetrics, totalAllCandidates, onboardingAllPeriod);
       renderMonthlyCharts(chartRows, chartMetrics, cohort, year);
@@ -13246,8 +13744,12 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
     // HC Pengembangan — integrasi dua arah dengan spreadsheet sumber.
     let hcDevData = {training:{headers:[],rows:[]},bonds:{headers:[],rows:[]}};
     let hcDevView = 'training', hcDevEditing = null;
+    let hcDevLoaded = false, hcDevLoading = false;
     function loadExternalHCSheet(force) {
       const status = document.getElementById('hcDevStatus');
+      if (hcDevLoaded && !force) return;
+      if (hcDevLoading) return;
+      hcDevLoading = true;
       if (status) status.textContent = 'Mengambil data dari spreadsheet...';
       if (!(window.google && google.script && google.script.run)) {
         if (status) status.textContent = 'Aplikasi harus dibuka melalui URL Web App Google Apps Script agar dapat terhubung ke spreadsheet.';
@@ -13256,9 +13758,13 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       google.script.run.withSuccessHandler(function(res){
         if (!res || !res.success) { if(status) status.textContent = (res && res.message) || 'Gagal membaca database.'; return; }
         hcDevData = {training:res.training,bonds:res.bonds};
-        updateHCDevMetrics(); renderHCDevTable();
-        if(status) status.textContent = 'Sinkronisasi berhasil · ' + new Date().toLocaleString('id-ID') + ' · perubahan tersimpan ke spreadsheet utama.';
-      }).withFailureHandler(function(err){if(status) status.textContent='Gagal terhubung: '+(err.message||err);}).getHCDevExternalData();
+        hcDevLoaded = true; hcDevLoading = false;
+        updateHCDevMetrics();
+        const tablePanel = document.getElementById('hcDevTablePanel');
+        if (tablePanel && tablePanel.style.display !== 'none') renderHCDevTable();
+        renderHCDevEmployeeOptions(); renderHCDevEmployeeProfile();
+        if(status) status.textContent = 'Data siap · '+(res.training.rows||[]).length.toLocaleString('id-ID')+' baris pelatihan · '+(res.bonds.rows||[]).length.toLocaleString('id-ID')+' baris ikatan dinas · '+new Date().toLocaleTimeString('id-ID');
+      }).withFailureHandler(function(err){hcDevLoading=false;if(status) status.textContent='Gagal terhubung: '+(err.message||err);}).getHCDevExternalData();
     }
     function setHCDevView(view){
       hcDevView=view;
@@ -13266,6 +13772,146 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
       document.getElementById('hcTabBond').classList.toggle('active',view==='bond');
       renderHCDevTable();
     }
+    function switchHCDevPanel(panel) {
+      const dashboard = document.getElementById('hcDevDashboardPanel');
+      const table = document.getElementById('hcDevTablePanel');
+      const isDashboard = panel === 'dashboard';
+      if (dashboard) dashboard.style.display = isDashboard ? 'block' : 'none';
+      if (table) table.style.display = isDashboard ? 'none' : 'block';
+      ['dashboard','training','bond'].forEach(function(key) {
+        const tab = document.getElementById(key === 'dashboard' ? 'hcTabDashboard' : (key === 'training' ? 'hcTabTraining' : 'hcTabBond'));
+        if (tab) tab.classList.toggle('active', panel === key);
+        const nav = document.getElementById(key === 'dashboard' ? 'hcSubnavDashboard' : (key === 'training' ? 'hcSubnavTraining' : 'hcSubnavBond'));
+        if (nav) nav.classList.toggle('active', panel === key);
+      });
+      if (!isDashboard) {
+        setHCDevView(panel);
+        const title = document.getElementById('hcDevTableTitle');
+        const desc = document.getElementById('hcDevTableDescription');
+        if (title) title.textContent = panel === 'training' ? 'Database Pelatihan' : 'Master Ikatan Dinas';
+        if (desc) desc.textContent = panel === 'training'
+          ? 'Riwayat pelatihan, biaya, kelulusan, dan sertifikat karyawan.'
+          : 'Monitoring komitmen, masa berlaku, sisa ikatan, dan nilai penalti karyawan.';
+      } else {
+        renderHCDevEmployeeOptions();
+        renderHCDevEmployeeProfile();
+      }
+    }
+
+    function renderHCDevEmployeeOptions() {
+      const select = document.getElementById('hcDevEmployeeSelect');
+      if (!select) return;
+      const current = select.value;
+      const query = String((document.getElementById('hcDevEmployeeSearch') || {}).value || '').trim().toLocaleLowerCase('id-ID');
+      const map = new Map();
+      (hcDevData.training.rows || []).forEach(function(row) {
+        const v = row.display || [];
+        const nik = String(v[1] || '').trim();
+        if (!nik) return;
+        if (!map.has(nik)) map.set(nik, {nik:nik, nama:String(v[2] || '').trim(), unit:String(v[3] || '').trim(), jabatan:String(v[4] || '').trim()});
+      });
+      (hcDevData.bonds.rows || []).forEach(function(row) {
+        const v = row.display || [];
+        const nik = String(v[2] || '').trim();
+        if (!nik) return;
+        if (!map.has(nik)) map.set(nik, {nik:nik, nama:String(v[3] || '').trim(), unit:String(v[4] || '').trim(), jabatan:String(v[5] || '').trim()});
+      });
+      const all = Array.from(map.values()).sort(function(a,b){return a.nama.localeCompare(b.nama,'id');});
+      const list = query ? all.filter(function(x){return (x.nama+' '+x.nik+' '+x.unit+' '+x.jabatan).toLocaleLowerCase('id-ID').includes(query);}) : all;
+      select.innerHTML = '<option value="">'+(query ? (list.length ? 'Pilih karyawan ('+list.length+' hasil)' : 'Tidak ada karyawan yang cocok') : 'Pilih karyawan ('+list.length.toLocaleString('id-ID')+' karyawan)')+'</option>' +
+        list.map(function(x){return '<option value="'+escapeAttr(x.nik)+'">'+escapeHtml(x.nama||x.nik)+' · '+escapeHtml(x.nik)+'</option>';}).join('');
+      if (current && list.some(function(x){return x.nik===current;})) select.value = current;
+      else if (current) {
+        select.value = '';
+        renderHCDevEmployeeProfile();
+      }
+    }
+
+    function hcDevLineMap(value) {
+      const map = new Map();
+      hcDevNumberedLines(value).forEach(function(item){ map.set(Number(item.number), String(item.text || '').trim()); });
+      return map;
+    }
+    function hcDevTrainingEvents(row) {
+      const v = row.display || [];
+      const names = hcDevNumberedLines(v[6]);
+      if (!names.length) return [];
+      const providers = hcDevLineMap(v[7]);
+      const starts = hcDevLineMap(v[8]);
+      const ends = hcDevLineMap(v[9]);
+      const costs = hcDevLineMap(v[10]);
+      const certificates = hcDevLineMap(v[13]);
+      const expiry = hcDevLineMap(v[15]);
+      const statuses = hcDevLineMap(v[11]);
+      const statusText = String(v[11] || '').trim();
+      return names.map(function(item){
+        const n = Number(item.number);
+        return {
+          number:n, name:item.text, provider:providers.get(n)||'', start:starts.get(n)||'', end:ends.get(n)||'',
+          cost:costs.get(n)||'', status:statuses.get(n)||statusText, certificate:certificates.get(n)||'', expiry:expiry.get(n)||''
+        };
+      });
+    }
+    function hcDevTrainingEventHtml(item) {
+      const dateText = item.start ? (item.start + (item.end ? ' – ' + item.end : '')) : (item.end || 'Tanggal belum tersedia');
+      const meta = [
+        ['Penyelenggara', item.provider || 'Belum dicantumkan'],
+        ['Tanggal pelaksanaan', dateText],
+        ['Sertifikat / SK', item.certificate || 'Belum tersedia'],
+        ['Masa berlaku sertifikat (ED)', item.expiry || 'Belum dicantumkan']
+      ];
+      return '<article class="hcdev-training-event">' +
+        '<div class="hcdev-training-event-head"><div><span class="hcdev-training-event-number">Pelatihan ke-'+item.number+'</span><div class="hcdev-training-event-title">'+escapeHtml(item.name)+'</div></div>' +
+        (item.cost ? '<div class="hcdev-training-event-cost">'+escapeHtml(item.cost)+'</div>' : '') + '</div>' +
+        '<div class="hcdev-training-event-meta">'+meta.map(function(m){return '<div><small>'+m[0]+'</small><span>'+escapeHtml(m[1])+'</span></div>';}).join('')+'</div>' +
+        (item.status ? '<span class="hcdev-training-event-status">Status: '+escapeHtml(item.status)+'</span>' : '') +
+        '</article>';
+    }
+
+    function renderHCDevEmployeeProfile() {
+      const select = document.getElementById('hcDevEmployeeSelect');
+      if (!select) return;
+      const nik = String(select.value || '').trim();
+      const ids = ['hcDevProfileName','hcDevProfileNIK','hcDevProfileUnit','hcDevProfileRole'];
+      if (!nik) {
+        ids.forEach(function(id){const el=document.getElementById(id);if(el)el.textContent='—';});
+        ['hcDevProfileTrainingCount','hcDevProfileTrainingCost'].forEach(function(id){const el=document.getElementById(id);if(el)el.textContent=id.endsWith('Cost')?'Rp 0':'0';});
+        ['hcDevProfileBondStatus','hcDevProfileBondEnd'].forEach(function(id){const el=document.getElementById(id);if(el)el.textContent='—';});
+        const t=document.getElementById('hcDevProfileTrainingList'),b=document.getElementById('hcDevProfileBondList');
+        if(t)t.innerHTML='<div class="hcdev-empty">Pilih karyawan untuk melihat riwayat pelatihan.</div>';
+        if(b)b.innerHTML='<div class="hcdev-empty">Pilih karyawan untuk melihat data ikatan dinas.</div>';
+        ['hcDevProfileTrainingMeta','hcDevProfileBondMeta'].forEach(function(id){const el=document.getElementById(id);if(el)el.textContent='Pilih karyawan';});
+        return;
+      }
+      const trainings=(hcDevData.training.rows||[]).filter(function(r){return String((r.display||[])[1]||'').trim()===nik;});
+      const bonds=(hcDevData.bonds.rows||[]).filter(function(r){return String((r.display||[])[2]||'').trim()===nik;});
+      const trainingFirst = trainings[0] && trainings[0].display;
+      const bondFirst = bonds[0] && bonds[0].display;
+      const name=(trainingFirst && trainingFirst[2]) || (bondFirst && bondFirst[3]) || '—';
+      const unit=(trainingFirst && trainingFirst[3]) || (bondFirst && bondFirst[4]) || '—';
+      const role=(trainingFirst && trainingFirst[4]) || (bondFirst && bondFirst[5]) || '—';
+      document.getElementById('hcDevProfileName').textContent=name;
+      document.getElementById('hcDevProfileNIK').textContent=nik;
+      document.getElementById('hcDevProfileUnit').textContent=unit;
+      document.getElementById('hcDevProfileRole').textContent=role;
+      const trainingEvents=trainings.reduce(function(all,r){return all.concat(hcDevTrainingEvents(r));},[]);
+      const totalCost=trainings.reduce(function(sum,r){return sum+hcMoney((r.values||[])[10]);},0);
+      document.getElementById('hcDevProfileTrainingCount').textContent=trainingEvents.length.toLocaleString('id-ID');
+      document.getElementById('hcDevProfileTrainingCost').textContent='Rp '+totalCost.toLocaleString('id-ID');
+      const activeBond=bonds.find(function(r){return /aktif/i.test(String((r.display||[])[15]||''));}) || bonds[0];
+      document.getElementById('hcDevProfileBondStatus').textContent=activeBond ? (activeBond.display[15]||'Belum ditentukan') : 'Tidak ada data';
+      document.getElementById('hcDevProfileBondEnd').textContent=activeBond ? (activeBond.display[12]||'—') : '—';
+      document.getElementById('hcDevProfileTrainingMeta').textContent=trainings.length.toLocaleString('id-ID')+' catatan';
+      document.getElementById('hcDevProfileBondMeta').textContent=bonds.length.toLocaleString('id-ID')+' catatan';
+      const trainingList=document.getElementById('hcDevProfileTrainingList');
+      trainingList.innerHTML=trainingEvents.length?trainingEvents.map(hcDevTrainingEventHtml).join(''):'<div class="hcdev-empty">Belum ada riwayat pelatihan untuk karyawan ini.</div>';
+      const bondList=document.getElementById('hcDevProfileBondList');
+      bondList.innerHTML=bonds.length?bonds.map(function(r){
+        const v=r.display||[];
+        return '<div class="hcdev-profile-entry"><strong>'+escapeHtml(v[6]||'Program ikatan dinas')+'</strong><small>'+escapeHtml(v[1]||'No. SK belum tersedia')+' · '+escapeHtml(v[7]||'')+'</small><small>Periode: '+escapeHtml(v[11]||'—')+' sampai '+escapeHtml(v[12]||'—')+'</small><small>Biaya: '+escapeHtml(v[9]||'—')+' · Penalti: '+escapeHtml(v[14]||'—')+' · Status: '+escapeHtml(v[15]||'—')+'</small></div>';
+      }).join(''):'<div class="hcdev-empty">Tidak ada catatan ikatan dinas untuk karyawan ini.</div>';
+    }
+
     function hcMoney(v){
       if(typeof v==='number') return isFinite(v)?v:0;
       const text=String(v||''); let total=0, found=false;
@@ -13433,11 +14079,11 @@ html[data-theme="dark"] .phk-status.done{background:rgba(15,132,137,.2);color:#8
         if (savedSidebarState === '1' && window.innerWidth > 920) toggleDesktopSidebar(true);
       } catch (e) {}
       window.addEventListener('resize', function () {
-        if (window.innerWidth <= 920 && appShell) {
+        if (((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) <= 920 && appShell) {
           appShell.classList.remove('sidebar-collapsed');
           const collapseButton = document.getElementById('sidebarCollapseToggle');
           if (collapseButton) collapseButton.setAttribute('aria-expanded', 'true');
-        } else if (window.innerWidth > 920 && appShell) {
+        } else if (((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) > 920 && appShell) {
           try {
             if (localStorage.getItem('portalSidebarCollapsed') === '1') appShell.classList.add('sidebar-collapsed');
           } catch (e) {}
@@ -14124,7 +14770,7 @@ function addMagnetic() {
   if (!shell) return;
 
   function syncLayoutMode() {
-    var mobile = window.innerWidth <= 920;
+    var mobile = ((window.screen && window.screen.width) ? window.screen.width : window.innerWidth) <= 920;
     if (mobile) {
       shell.classList.remove('sidebar-collapsed');
       if (toggle) {
@@ -15482,6 +16128,38 @@ function phkCancel(id) {
       phkUpdatePreview();
     });
 
+</script>
+
+
+<script>
+/* MOBILE VIEWPORT GUARD — ignore virtual-keyboard and pinch-zoom resize noise. */
+(function () {
+  'use strict';
+  var lastLayoutWidth = document.documentElement.clientWidth;
+  var resizeQueued = false;
+  function stableWidth() {
+    return (window.screen && window.screen.width) ? window.screen.width : document.documentElement.clientWidth;
+  }
+  function onResize() {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    window.requestAnimationFrame(function () {
+      resizeQueued = false;
+      var nextWidth = stableWidth();
+      // Height-only changes are normal when the mobile keyboard opens/closes.
+      if (Math.abs(nextWidth - lastLayoutWidth) < 2) return;
+      lastLayoutWidth = nextWidth;
+      document.documentElement.classList.toggle('portal-mobile-layout', nextWidth <= 920);
+    });
+  }
+  document.documentElement.classList.toggle('portal-mobile-layout', stableWidth() <= 920);
+  window.addEventListener('resize', onResize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () {
+      // Intentionally do not resize/rebuild the app when the on-screen keyboard appears.
+    }, { passive: true });
+  }
+})();
 </script>
 
 </body>
